@@ -1,10 +1,4 @@
-# This public repository contains only the production portfolio site.
-/*
-!/.gitignore
-!/site/
-
-# Local-only prototypes and review pages.
-/site/bios/
-/site/contact-sheet/
-/site/cuts/
-/site/study/
+# Local files only; all static production-preview assets are committed at the repo root.
+.DS_Store
+node_modules/
+.vite/
