@@ -19,7 +19,7 @@
   display: block;
 }
 .operator > strong {
-  font: 400 clamp(42px, 6.8cqw, 79px) / 1.02 var(--serif);
+  font: 610 clamp(32.34px, 5.24cqw, 60.83px) / 1.02 var(--display);
   letter-spacing: -0.03em;
   display: block;
   margin: 22px 0 32px;

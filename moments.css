@@ -204,7 +204,7 @@
   text-align: center;
 }
 .phrases span {
-  font: italic 400 1.55em/1.06 var(--serif);
+  font: 610 1.19em/1.06 var(--display);
   transition: color 0.25s, transform 0.3s;
 }
 .scene[data-frame="1"] .values > label:nth-child(1) span,
@@ -289,7 +289,7 @@
 }
 .manual strong {
   display: block;
-  font: 400 1.9em/0.98 var(--serif);
+  font: 610 1.46em/0.98 var(--display);
   margin: 0.5em 0 0.8em;
   letter-spacing: -0.026em;
 }

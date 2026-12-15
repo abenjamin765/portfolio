@@ -1,0 +1,484 @@
+.name img {
+  border-radius: 100%;
+  width: 46px;
+  height: 46px;
+}
+.name {
+  gap: 13px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+.lede {
+  display: grid;
+  grid-template-columns: 57% 40%;
+  justify-content: space-between;
+  align-items: end;
+  padding: clamp(44px, 4.5vw, 72px) 0 clamp(38px, 3.5vw, 54px);
+}
+.lede h1 {
+  font-size: min(4.23vw, 62px);
+  margin: 20px 0 0;
+  line-height: 1.07;
+  font-weight: 660;
+  letter-spacing: -0.059em;
+}
+.lede h1 em {
+  display: inline;
+  color: #9f391c;
+  letter-spacing: inherit;
+}
+.lede .opening {
+  font-size: clamp(17px, 1.35vw, 20px);
+}
+.lede .availability {
+  margin: 16px 0 -6px;
+}
+.evidence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.plate {
+  --gutter: clamp(28px, 2.7vw, 42px);
+  padding: calc(var(--gutter) * 0.83) var(--gutter) 0;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  min-width: 0;
+  min-height: min(29vw, 424px);
+}
+.plate:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/assets/noise.png) repeat;
+  opacity: 0.19;
+  mix-blend-mode: soft-light;
+  z-index: -1;
+}
+.evidence .roster {
+  width: auto;
+  inset: auto;
+  transform: none;
+  padding: 0;
+}
+.roster-card {
+  background: #fba875;
+  color: #261d17;
+}
+.plate > a:first-child {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.plate > a:first-child:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.plate:has(> a:first-child:focus-visible) {
+  outline: 3px solid #387fe8;
+  outline-offset: 4px;
+}
+.plate > a:first-child:focus-visible {
+  outline: 0;
+}
+.direct {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  right: var(--gutter);
+  top: calc(var(--gutter) * 0.83 - 10px);
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 610;
+}
+.direct svg {
+  transform: rotate(-45deg);
+  width: 17px;
+}
+.direct:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.training {
+  background: #17332c;
+  color: #fbf8ee;
+}
+.eyeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.eyeline {
+  min-height: 24px;
+  padding-right: 102px;
+}
+.plate h2 {
+  font-size: clamp(25px, 2.42vw, 36px);
+  margin: 20px 0 13px;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.plate p {
+  font-size: clamp(16px, 1.22vw, 18px);
+  max-width: 50ch;
+  margin-bottom: 25px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.artifact {
+  position: relative;
+  height: min(13.6vw, 201px);
+  margin-top: auto;
+}
+.artifact img {
+  position: absolute;
+  top: 0;
+  left: 5%;
+  width: 90%;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 22px 40px #5e290632;
+  transition: transform 0.35s;
+}
+.plate:hover img {
+  transform: translateY(-7px);
+}
+.expansion {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6%;
+  padding: 0 0 5%;
+  color: #d2eba9;
+}
+.cohort {
+  width: 21%;
+}
+.cohort:last-child {
+  width: 55%;
+}
+.group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.group svg {
+  width: 100%;
+}
+.cohort:last-child .group {
+  grid-template-columns: repeat(8, 1fr);
+}
+.cohort span {
+  display: block !important;
+  text-align: center;
+  margin-top: 14px;
+  font-size: clamp(12px, 1.05vw, 16px);
+  font-weight: 530;
+  color: #f5f8e9;
+  white-space: nowrap;
+}
+.drawn {
+  width: 12%;
+  margin-bottom: 6%;
+  fill: none;
+  stroke: #faf9f3;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.career {
+  margin-top: clamp(60px, 6.5vw, 100px);
+}
+.sample.home-depot .stage {
+  max-width: 320px;
+}
+.program {
+  padding: 6%;
+  border: 1px solid #a6beaa70;
+  border-radius: 12px;
+  text-align: center;
+  background: #1e3c33;
+}
+.mentor .program figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font:
+    640 18px/1.2 DM,
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0 0 30px;
+  border-bottom: 1px solid #a6beaa70;
+  padding-bottom: 20px;
+}
+.program figcaption span {
+  font-size: 14px;
+  font-weight: 450;
+}
+.origins,
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 5px;
+}
+.origins > div {
+  flex: 1;
+  font-size: clamp(13px, 1.1vw, 16px);
+}
+.origins > span,
+.progress span {
+  color: #d0eba7;
+  font-size: 24px;
+}
+.origins b {
+  display: block;
+  font:
+    620 clamp(20px, 2vw, 32px)/1.15 DM, sans-serif;
+  letter-spacing: -0.04em;
+  margin-bottom: 6px;
+}
+.junction {
+  width: 92%;
+  fill: none;
+  stroke: #c1d6ba;
+  stroke-width: 1.6;
+  margin: 14px 0 10px;
+}
+.six {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.six .cohort {
+  width: auto;
+  color: #d2eba9;
+}
+.six .cohort .group {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.six svg {
+  max-width: 34px;
+}
+.six .cohort span {
+  font:
+    620 clamp(22px, 2.1vw, 34px)/1.15 DM, sans-serif;
+  letter-spacing: -0.04em;
+  margin-top: 9px;
+}
+.six > span {
+  font-size: 15px;
+}
+.progress {
+  margin-top: 25px;
+  background: #132f27;
+  border-radius: 5px;
+  padding: 14px 4%;
+  font-size: clamp(14px, 1.25vw, 19px);
+}
+@media (max-width: 1120px) {
+  .lede {
+    align-items: center;
+    grid-template-columns: 56% 41%;
+  }
+  .lede .opening {
+    font-size: 16px;
+  }
+  .lede .availability {
+    font-size: 13px;
+    gap: 0 12px;
+    margin-top: 9px;
+  }
+  .plate {
+    --gutter: 24px;
+  }
+  .plate h2 {
+    font-size: 2.55vw;
+  }
+  .plate p {
+    font-size: 16px;
+  }
+  .artifact {
+    height: 15vw;
+  }
+  .eyeline {
+    font-size: 11px;
+  }
+  .cohort span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 870px) {
+  header {
+    border: 0;
+    padding-bottom: 0;
+  }
+  .name img {
+    width: 36px;
+    height: 36px;
+  }
+  .lede {
+    padding: 35px 0;
+  }
+  .lede .availability {
+    display: flex;
+  }
+  .evidence {
+    gap: 16px;
+  }
+  .plate {
+    --gutter: 20px;
+  }
+  .plate h2 {
+    font-size: 24px;
+  }
+  .plate p {
+    font-size: 15px;
+  }
+  .eyeline {
+    font-size: 10px;
+  }
+  .direct {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .eyeline {
+    padding-right: 83px;
+    letter-spacing: 0.04em;
+  }
+  .cohort span {
+    font-size: 11px;
+  }
+  .artifact img {
+    width: 100%;
+    left: 0;
+  }
+  .expansion {
+    padding: 7% 0 9%;
+  }
+  .lede h1 {
+    font-size: 4.2vw;
+  }
+}
+@media (max-width: 700px) {
+  .name {
+    gap: 8px;
+  }
+  .lede,
+  .evidence {
+    display: block;
+  }
+  .lede {
+    padding: 32px 0 24px;
+  }
+  .lede h1 {
+    font-size: 7.48vw;
+    margin: 13px 0 19px;
+  }
+  .lede .opening {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .lede .availability {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .plate {
+    --gutter: 6%;
+    border-radius: 12px;
+  }
+  .plate + .plate {
+    margin-top: 16px;
+  }
+  .plate h2 {
+    font-size: min(5.65vw, 33px);
+    margin: 14px 0 10px;
+  }
+  .plate p {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .eyeline {
+    font-size: 10px;
+  }
+  .artifact {
+    height: 31vw;
+  }
+  .expansion {
+    padding: 3% 0 8%;
+  }
+  .cohort span {
+    font-size: 12px;
+  }
+  .career {
+    margin-top: 50px;
+  }
+}
+@media (max-width: 410px) {
+  .lede .availability {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .lede .opening {
+    font-size: 16px;
+  }
+  .name img {
+    width: 32px;
+    height: 32px;
+  }
+  .plate p {
+    font-size: 15px;
+  }
+  .cohort span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 460px) {
+  .mentor .program figcaption {
+    font-size: 15px;
+  }
+  .program figcaption span,
+  .six > span {
+    font-size: 13px;
+  }
+  .progress {
+    font-size: 13px;
+    padding: 10px 0;
+    gap: 3px;
+  }
+  .progress span {
+    font-size: 16px;
+  }
+  .eyeline {
+    letter-spacing: 0.01em;
+  }
+}
+@media (max-width: 360px) {
+  .lede .availability {
+    display: block;
+  }
+  .eyeline {
+    letter-spacing: 0.035em;
+  }
+  .name img {
+    width: 27px;
+    height: 27px;
+  }
+  .plate p {
+    font-size: 15px;
+  }
+}

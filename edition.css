@@ -318,7 +318,7 @@
   padding-top: clamp(50px, 6vw, 98px);
 }
 .front .workbar h2 {
-  font: 400 clamp(44px, 5vw, 76px) / 1 var(--serif);
+  font: 610 clamp(33.88px, 3.85vw, 58.52px) / 1 var(--display);
   letter-spacing: -0.036em;
 }
 .front .workbar sup {
@@ -388,7 +388,7 @@
 }
 .front .index-words h3,
 .other h2 {
-  font: 400 clamp(39px, 4vw, 66px) / 1.02 var(--serif);
+  font: 610 clamp(30.03px, 3.08vw, 50.82px) / 1.02 var(--display);
   letter-spacing: -0.03em;
   margin: 18px 0;
 }
@@ -454,7 +454,7 @@
 }
 .case-start h1 {
   margin: 20px auto 24px;
-  font-size: clamp(58px, 6.7vw, 100px);
+  font-size: clamp(44px, 5.2vw, 78px);
   line-height: 0.99;
   text-wrap: balance;
 }
@@ -547,7 +547,7 @@
 }
 .frame strong:not(.berry-desc *) {
   display: block;
-  font: 400 clamp(44px, 5.1vw, 78px) / 1.01 var(--serif);
+  font: 610 clamp(33.88px, 3.93vw, 60.06px) / 1.01 var(--display);
   letter-spacing: -0.032em;
   text-wrap: balance;
   margin: 16px 0 22px;
@@ -845,7 +845,7 @@
     margin: 24px 0 32px;
   }
   .case-start h1 {
-    font-size: clamp(46px, 12vw, 72px);
+    font-size: clamp(32px, 9vw, 56px);
     margin: 14px 0 18px;
   }
   .case-start p {
