@@ -356,6 +356,9 @@ h2 {
   mix-blend-mode: multiply;
 }
 #home-depot .firm img {
+  /* Preserve the white lettering while matching the other monochrome marks. */
+  filter: grayscale(1) brightness(0.75) contrast(2);
+  mix-blend-mode: normal;
   max-height: 58px;
 }
 #amazon .firm img {

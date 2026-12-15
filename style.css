@@ -968,9 +968,6 @@ footer a {
     animation: none !important;
     scroll-behavior: auto !important;
   }
-  .replay {
-    display: none;
-  }
 }
 @media print {
   .top,
