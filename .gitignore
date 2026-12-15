@@ -1,0 +1,10 @@
+# This public repository contains only the production portfolio site.
+/*
+!/.gitignore
+!/site/
+
+# Local-only prototypes and review pages.
+/site/bios/
+/site/contact-sheet/
+/site/cuts/
+/site/study/
