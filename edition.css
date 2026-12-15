@@ -966,3 +966,27 @@
     letter-spacing: -0.03em;
   }
 }
+
+/* Keep the first interaction and its rationale together on wide screens. */
+@media (min-width: 1024px) {
+  .case-pair {
+    display: grid;
+    grid-template-columns: 42% 53%;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 42px;
+  }
+  .case-pair .case-start {
+    text-align: left;
+    margin: 0;
+  }
+  .case-pair .case-start h1 {
+    font-size: clamp(42px, 4.1vw, 64px);
+    line-height: 1.05;
+    margin: 18px 0 22px;
+  }
+  .case-pair .case-start p { text-wrap: pretty; }
+  .case-pair .caption { margin: 15px auto 0; max-width: 48ch; }
+  .case-pair .visual { padding: 7% 5%; }
+  .case-pair .shot.indeed .stage { max-width: 420px; }
+}

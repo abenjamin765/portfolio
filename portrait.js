@@ -11,24 +11,13 @@ document.querySelector(".roster").addEventListener("click", (event) => {
   if (event.currentTarget.hash === location.hash) showEntry();
 });
 
-// Keep StageShow off the critical path. Shared playback coordinates motion and replay.
-let loaded = false;
-for (const entry of document.querySelectorAll(".entry:has(.shot)")) {
-  entry.addEventListener("toggle", async () => {
-    if (loaded || !entry.open) return;
-    loaded = true;
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = "/assets/film.css";
-    const styled = new Promise((resolve) => {
-      css.onload = css.onerror = resolve;
-    });
-    document.head.append(css);
-    const [{ playVisible }] = await Promise.all([
-      import("/playback.js"),
-      styled,
-    ]);
-    playVisible(document.querySelector(".career"));
-  });
-}
+// Visible career examples share one playback queue with the expandable story.
 showEntry();
+const career = document.querySelector(".career");
+const observer = new IntersectionObserver(async (entries) => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  observer.disconnect();
+  const { playVisible } = await import("/playback.js");
+  playVisible(career);
+}, { rootMargin: "650px" });
+observer.observe(career);

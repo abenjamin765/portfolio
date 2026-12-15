@@ -676,8 +676,3 @@
     gap: 3%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .cut .replay {
-    display: none;
-  }
-}

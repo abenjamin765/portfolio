@@ -99,8 +99,18 @@ export function playVisible(root) {
     btn.onclick = () => {
       const wasPlaying = active === el;
       finish();
-      if (!wasPlaying) start(el);
-      else next();
+      if (wasPlaying) {
+        next();
+        return;
+      }
+      // The control below a tall demo can be visible while its first step is offscreen.
+      const shot = el.closest(".shot");
+      if (shot) {
+        const bounds = shot.getBoundingClientRect();
+        if (bounds.top < 0 || bounds.bottom > innerHeight)
+          shot.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+      start(el);
     };
     if (el.querySelector(".values")) {
       const inputs = Array.from(el.querySelectorAll("input"));
