@@ -558,3 +558,36 @@ h4 {
     padding: 16px 18px;
   }
 }
+
+/* ---------- Decision vignettes ----------
+   Two shots in a row are a pair, not a grid: one leads wide and close, the other answers narrow.
+   Shared height keeps the pair on one horizon; UI scales with its frame (cqw), so the wide shot is the closer one. */
+@media (min-width: 901px) {
+  .case .spread:has(> .moment:nth-child(2):last-child):not(:has(> .moment-wide)) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 54px clamp(20px, 2vw, 32px);
+  }
+  .case .spread.flip:has(> .moment:nth-child(2):last-child):not(:has(> .moment-wide)) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .case .spread:has(> .moment:nth-child(2):last-child):not(:has(> .moment-wide)) .cut {
+    aspect-ratio: auto;
+    height: clamp(380px, 33vw, 500px);
+  }
+  .case .spread:has(> .moment:nth-child(2):last-child):not(:has(> .moment-wide)) .cut > .scene {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+@media (min-width: 901px) {
+  /* The lead (wide) shot is the close-up: let its interface grow past the default cap. */
+  .case .spread:not(.flip):has(> .moment:nth-child(2):last-child):not(:has(> .moment-wide)) > .moment:first-child .cut > .scene,
+  .case .spread.flip:has(> .moment:nth-child(2):last-child):not(:has(> .moment-wide)) > .moment:last-child .cut > .scene {
+    font-size: clamp(16px, 3.1cqw, 26px);
+  }
+}
+
+/* Indeed hero: saturated brand field so it doesn't echo Renaissance's pale panel */
+.case .story-indeed .case-pair .visual.indeed {
+  background: radial-gradient(120% 90% at 70% 10%, #2d63d4, var(--brand) 60%, #0f3a92);
+}
