@@ -518,3 +518,43 @@ h4 {
 .site-head + .storytop {
   border-top: 0;
 }
+
+/* Smallest phones: keep name and contact on one row, and give every nav item air. */
+@media (max-width: 380px) {
+  .site-head {
+    flex-wrap: wrap;
+  }
+  .site-head .name {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .site-head .name img {
+    width: 30px;
+    height: 30px;
+  }
+  .site-head .contact {
+    padding: 0 12px;
+    min-height: 34px;
+    font-size: 13px;
+  }
+  .site-head .contact svg {
+    display: none;
+  }
+  .site-head nav {
+    font-size: 12.5px;
+    gap: 8px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Speaker notes on a phone: a sheet above the progress bar, not a card over the headline. */
+@media (max-width: 600px) {
+  #speaker-note {
+    inset: auto 3% 64px 3%;
+    width: auto;
+    max-height: 38vh;
+    overflow: auto;
+    font-size: 15px;
+    padding: 16px 18px;
+  }
+}
