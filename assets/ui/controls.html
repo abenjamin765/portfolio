@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Shapes UI playback controls</title>
+<link rel="stylesheet" href="demo.css">
+<script>
+const skin = location.search === '?tactile' ? 'tactile' : 'lucent'
+document.documentElement.dataset.collection = skin
+const theme = document.createElement("link")
+theme.rel = "stylesheet"
+theme.href = skin + ".css"
+document.head.append(theme)
+</script>
+<style>
+body {padding:clamp(12px,5vw,48px)}
+[data-collection] .demo-card.panel {padding:clamp(16px,5vw,28px);width:min(100%,26rem)}
+.head {display:flex;justify-content:space-between;font-weight:700}
+#volume {width:100%;margin:6px 0 12px}
+output {font-variant-numeric:tabular-nums}
+</style>
+<main class="demo-card sh-surface panel">
+<div class="head"><label for="volume">Volume</label><output for="volume">60%</output></div>
+<input class="sh-slider" id="volume" type="range" min="0" max="100" step="5" value="60">
+<div class="sh-settings">
+<div class="sh-setting"><label class="sh-setting-label" for="tint">Tint with artwork</label><input class="sh-switch" id="tint" type="checkbox" role="switch" checked></div>
+<div class="sh-setting"><label class="sh-setting-label" for="remaining">Show time remaining</label><input class="sh-switch" id="remaining" type="checkbox" role="switch"></div>
+</div>
+</main>
+<script type="module">
+import {createSlider} from './slider/slider.js'
+const volume = document.querySelector('#volume')
+createSlider(volume, {format: n => n + '%'})
+volume.oninput = () => document.querySelector('output').value = volume.value + '%'
+</script>
+</html>
