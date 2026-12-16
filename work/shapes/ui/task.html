@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofread pages 1–32 · Shapes UI</title>
+<script>
+  const skin = location.search === '?lucent' ? 'lucent' : 'tactile'
+  document.documentElement.className = skin
+  const sheet = document.createElement('link')
+  sheet.rel = 'stylesheet'
+  sheet.href = 'dist/' + skin + '.css'
+  document.head.append(sheet)
+</script>
+<style>
+  body.sh-page { display:grid; place-items:center; padding:24px; --field:#2433e6; --deep:#121a7a }
+  .lucent body.sh-page { background: #22193e url(/assets/after.webp) 35% 45% / auto 170%; position:relative; isolation:isolate }
+  .lucent body:before { content:""; position:absolute; inset:0; backdrop-filter:blur(27px); background:#120b2638; z-index:-1 }
+  main.sh-card { width:min(100%,380px); gap:18px }
+  .owner, .line, label {display:flex; align-items:center; gap:10px}
+  .line {width:100%;justify-content:space-between;font-size:14px}
+  .owner {font-size:15px}
+  .sh-avatar {--tone:#ffd23f}
+  h1.sh-card-title {margin:0;font-size:clamp(22px,6vw,28px);letter-spacing:-.04em}
+  label {cursor:pointer;min-height:36px}
+  .steps,.sh-button {width:100%}
+  .steps {border-block:1px solid color-mix(in srgb,currentColor 20%,transparent);padding-block:12px}
+  label:has(:checked) span {text-decoration:line-through;opacity:.72}
+  @media(max-width:380px){body.sh-page{padding:14px}main.sh-card{padding:20px;gap:14px}}
+</style>
+<body class="sh-page">
+<main class="sh-card">
+  <div class="line"><strong>Halden report</strong>Thu 11 Dec · 2h</div>
+  <h1 class="sh-card-title">Proofread pages 1–32</h1>
+  <div class="owner"><span class="sh-avatar" aria-hidden="true">MO</span>Mira Okafor</div>
+  <div class="steps">
+    <label><input class="sh-checkbox" type="checkbox" checked><span>Print pages 1–32</span></label>
+    <label><input class="sh-checkbox" type="checkbox"><span>Check names</span></label>
+    <label><input class="sh-checkbox" type="checkbox"><span>Check figures</span></label>
+  </div>
+  <div class="line" aria-live="polite"><strong id="status">Open</strong><span id="count">1 of 3 steps</span></div>
+  <button class="sh-button">Finish task</button>
+</main>
+<script>
+  const checks = [...document.querySelectorAll('input')]
+  const button = document.querySelector('button')
+  let done = false
+  function render(state) {
+    done = state.done
+    checks.forEach((check,i) => check.checked = state.steps[i])
+    document.querySelector('#status').textContent = done ? 'Finished' : 'Open'
+    document.querySelector('#count').textContent = state.steps.filter(Boolean).length + ' of 3 steps'
+    button.textContent = done ? 'Reopen task' : 'Finish task'
+  }
+  function update() {
+    const state = { done, steps: checks.map(c => c.checked) }
+    render(state)
+    parent.postMessage({type:'task',state},location.origin)
+  }
+  button.onclick = () => { done = !done; update() }
+  document.onchange = update
+  window.onmessage = e => {
+    if(e.origin === location.origin && e.source === parent && e.data.type === 'task') render(e.data.state)
+  }
+  parent.postMessage({type:'ready'},location.origin)
+</script>
+</body>
+</html>
