@@ -990,3 +990,41 @@
   .case-pair .visual { padding: 7% 5%; }
   .case-pair .shot.indeed .stage { max-width: 420px; }
 }
+
+.sponsor-proof {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4%;
+  padding: 4%;
+  border-radius: 16px;
+  background: #e9effb;
+}
+.sponsor-proof figure { min-width: 0; }
+.sponsor-proof .enlarge {
+  display: block;
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px #233e7114;
+}
+.sponsor-proof img { display: block; width: 100%; }
+.sponsor-proof figcaption { margin-top: 18px; max-width: 54ch; font-size: 16px; }
+.sponsor-proof strong { display: block; margin-bottom: 6px; font-size: 1.15em; }
+@media (max-width: 700px) {
+  .sponsor-proof { grid-template-columns: 100%; gap: 32px; padding: 6%; }
+  .sponsor-proof figure:first-child .enlarge { max-width: 240px; margin: auto; }
+}
+.sponsor-proof .enlarge { cursor: zoom-in; position: relative; }
+.sponsor-proof img { height: auto; }
+
+.shipped-prompt .enlarge {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+  border-radius: 14px;
+}
+.shipped-prompt img { width: 100%; height: auto; }
+.shipped-prompt .enlarge:after { top: 4px; bottom: auto; right: 6px; width: 26px; height: 26px; }

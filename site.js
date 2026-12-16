@@ -70,6 +70,8 @@ function display() {
     slide.hidden = i !== current;
     jumps[i].setAttribute("aria-current", i === current ? "step" : "false");
   });
+  const note = document.getElementById("speaker-note");
+  if (note) note.textContent = slides[current].dataset.note;
   $(".slides").style.setProperty(
     "--enter-x",
     current < previous ? "-18px" : "18px"
@@ -119,6 +121,28 @@ if (slides.length) {
     }
   });
   const f = $(".fullscreen");
+  if (slides.every(slide => slide.dataset.note)) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "notes-toggle";
+    toggle.textContent = "Notes";
+    toggle.setAttribute("aria-label", "Notes for the speaker");
+    toggle.setAttribute("aria-controls", "speaker-note");
+    toggle.setAttribute("aria-expanded", "false");
+    const note = document.createElement("aside");
+    note.id = "speaker-note";
+    note.hidden = true;
+    note.setAttribute("aria-live", "polite");
+    f.before(toggle);
+    document.body.append(note);
+    toggle.onclick = () => {
+      note.hidden = !note.hidden;
+      toggle.setAttribute("aria-expanded", String(!note.hidden));
+    };
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !note.hidden && !$("dialog[open]")) toggle.click();
+    });
+  }
   f.hidden = !document.fullscreenEnabled;
   f.onclick = () =>
     document.fullscreenElement
@@ -134,7 +158,7 @@ if (slides.length) {
 
 // Let a presenter inspect the original evidence without losing the slide.
 for (const image of all(
-  ".v-board > img, .v-kit > img, .compare img, .concepts img"
+  ".v-board > img, .v-kit > img, .compare img, .concepts img, .sponsor-proof img, .shipped-prompt img"
 )) {
   const open = document.createElement("button");
   open.className = "enlarge";

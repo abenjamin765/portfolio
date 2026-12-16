@@ -985,3 +985,40 @@ footer a {
     break-inside: avoid;
   }
 }
+
+.deck .decktop .notes-toggle {
+  font: 580 14px DM, sans-serif;
+  padding-inline: 8px;
+}
+.decktop .notes-toggle[aria-expanded="true"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#speaker-note {
+  position: fixed;
+  z-index: 10;
+  inset: min(9vh, 74px) 3% auto auto;
+  width: min(94%, 400px);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px #0002;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+}
+@media(max-width: 520px) {
+  .decktop > span { display: none; }
+  #speaker-note { top: 56px; }
+}
+
+/* Leave a full touch target around each progress mark. */
+@media (max-width: 640px) {
+  .deckbottom { width: 100%; gap: 4px; }
+  .deckbottom nav { width: min(64%, 330px); gap: 0; }
+  .deckbottom nav a { min-width: 24px; padding: 0 2px; }
+  .deckbottom output { font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 365px) {
+  .deckbottom output { position: absolute; clip-path: inset(50%); }
+  .deckbottom nav { width: calc(100% - 96px); }
+}
