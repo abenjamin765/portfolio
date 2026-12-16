@@ -512,3 +512,9 @@ h4 {
 .case .visual:is(.v-parcel, .v-teacher) > img {
   max-height: 320px;
 }
+
+/* The header already draws the rule; the page's own top bar shouldn't draw a second one beneath it. */
+.site-head ~ main .storytop,
+.site-head + .storytop {
+  border-top: 0;
+}
