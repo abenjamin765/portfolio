@@ -223,7 +223,7 @@ h4 {
     margin: 0 4px 0 0;
     align-self: center;
   }
-  #work :is(.entry, .feature-row) .firm .role { flex-basis: auto; }
+  #work :is(.entry, .feature-row) .firm .role { flex-basis: 100%; } /* logo + year, then role — same on every row */
   #work .entry .decision { padding-top: 0; }
   #work .entry .more { margin-top: 0; }
 }
