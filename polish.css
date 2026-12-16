@@ -171,50 +171,61 @@ h4 {
   transition: background 0.3s;
 }
 
-/* Employer marks: equal optical weight, not equal pixel height. */
-.firm img,
-.feature-row .firm img {
-  height: 26px;
-  max-height: none;
+/* Employer column: one lockup for every row. Mark sits on a shared baseline in one ink,
+   then year, then role. Heights are optical: thin wordmarks run taller, the solid badge smaller. */
+#work { --hl: clamp(23px, 2.1vw, 32px); --mark-slot: calc(var(--hl) * .92); } /* = headline baseline */
+#renaissance { --mark-h: 19px; }
+#indeed      { --mark-h: 25px; }
+#redfin      { --mark-h: 21px; }
+#home-depot  { --mark-h: 30px; }
+#snap        { --mark-h: 21px; }
+#amazon      { --mark-h: 27px; --mark-drop: 5px; } /* smile hangs below the baseline */
+#work :is(.entry, .feature-row) .firm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+#work :is(.entry, .feature-row) .firm > img {
+  display: block;
+  height: var(--mark-h, 24px);
   width: auto;
   max-width: none;
+  max-height: none;
+  margin: calc(var(--mark-slot) - var(--mark-h, 24px) + var(--mark-drop, 0px)) 0 calc(12px - var(--mark-drop, 0px));
+  transform: none;
+  /* every brand color → the same near-black ink; white knocks out to the page */
+  filter: grayscale(1) brightness(.8) contrast(5);
+  mix-blend-mode: multiply;
+  opacity: .82;
 }
-#renaissance .firm img {
-  height: 22px;
+#work :is(.entry, .feature-row) .firm > span {
+  white-space: normal;
+  font-size: 13px;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-#indeed .firm img {
-  height: 25px;
-}
-#redfin .firm img {
-  height: 25px;
-}
-#snap .firm img {
-  width: auto;
-  height: 23px;
-}
-#amazon .firm img {
-  height: 30px;
-  transform: translateY(3px);
-}
-#home-depot .firm img,
-#home-depot.feature-row .firm img {
-  height: 40px;
-}
-@media (max-width: 540px) {
-  .firm img,
-  .feature-row .firm img {
-    height: 20px;
+#work :is(.entry, .feature-row) .firm > span:not(.role) { color: var(--ink, #1f1f1c); }
+#work .entry summary { align-items: start; }
+#work .entry .decision { padding-top: 0; }
+#work .entry .more { align-self: start; margin-top: calc(var(--hl) * .6 - 22px); }
+#work .feature-row .firm { margin-bottom: 4px; }
+@media (max-width: 700px) {
+  #work { --mark-slot: 24px; }
+  #work :is(.entry, .feature-row) .firm { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  #work :is(.entry, .feature-row) .firm > img {
+    height: calc(var(--mark-h, 24px) * .8);
+    margin: 0 4px 0 0;
+    align-self: center;
   }
-  #renaissance .firm img {
-    height: 17px;
-  }
-  #amazon .firm img {
-    height: 24px;
-  }
-  #home-depot .firm img,
-  #home-depot.feature-row .firm img {
-    height: 32px;
-  }
+  #work :is(.entry, .feature-row) .firm .role { flex-basis: auto; }
+  #work .entry .decision { padding-top: 0; }
+  #work .entry .more { margin-top: 0; }
 }
 
 /* Career section opener: the heading carries the section, the rule anchors the ledger below. */
