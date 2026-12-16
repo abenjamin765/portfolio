@@ -1,0 +1,560 @@
+/* Final craft pass. Loaded last on every page so the earlier layers stay recoverable.
+   One header, one measure, one set of type relationships across home, cases, About and decks. */
+
+:root {
+  --measure: 64ch;
+  --ink-soft: #3f433e;
+  --hair: #dcdcd2;
+}
+
+/* ---------- Shared frame ---------- */
+.wrap {
+  width: min(88%, 1296px);
+}
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+::selection {
+  background: #f8c9b6;
+  color: #1e1d19;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* One header for every browsable page: portrait, name, the same five destinations, contact. */
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3vw;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line, var(--rule));
+  font-weight: 560;
+}
+.site-head a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+}
+.site-head .name {
+  font-size: 23px;
+  letter-spacing: -0.045em;
+  font-weight: 760;
+  gap: 13px;
+  margin-right: auto;
+}
+.site-head .name img {
+  width: 46px;
+  height: 46px;
+  border-radius: 100%;
+  transition: none;
+}
+.site-head .name:hover img {
+  rotate: none;
+}
+.site-head nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.55vw, 45px);
+  font-size: 16px;
+  letter-spacing: -0.017em;
+}
+.site-head nav a {
+  position: relative;
+}
+.site-head nav a:hover {
+  text-decoration: none;
+}
+/* A drawn rule rather than a browser underline: it appears from the left and marks the current page. */
+.site-head nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.site-head nav a:hover::after,
+.site-head nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+.site-head .contact {
+  border-radius: 40px;
+  background: var(--ink);
+  color: white;
+  padding: 2px 20px;
+  min-height: 46px;
+  transition: background 0.18s;
+}
+.site-head .contact svg {
+  transform: rotate(-45deg);
+  transition: transform 0.22s;
+}
+.site-head .contact:hover {
+  background: #a73511;
+}
+.site-head .contact:hover svg {
+  transform: rotate(-45deg) translateX(2px);
+}
+@media (max-width: 870px) {
+  .site-head {
+    flex-wrap: wrap;
+    border: 0;
+    padding-bottom: 0;
+    row-gap: 6px;
+  }
+  .site-head .name img {
+    width: 36px;
+    height: 36px;
+  }
+  .site-head nav {
+    order: 3;
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line, var(--rule));
+  }
+  .site-head nav a::after {
+    bottom: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .site-head {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .site-head .name {
+    font-size: 20px;
+    gap: 10px;
+  }
+  .site-head .contact {
+    padding: 0 14px;
+    min-height: 38px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .site-head .contact svg {
+    width: 16px;
+    height: 16px;
+  }
+  .site-head nav {
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ---------- Homepage ---------- */
+
+/* Frame the music library on its title and first row of records instead of slicing the sidebar. */
+.sleeve img {
+  object-position: 0 0;
+}
+.sleeve {
+  transition: background 0.3s;
+}
+
+/* Employer marks: equal optical weight, not equal pixel height. */
+.firm img,
+.feature-row .firm img {
+  height: 26px;
+  max-height: none;
+  width: auto;
+  max-width: none;
+}
+#renaissance .firm img {
+  height: 22px;
+}
+#indeed .firm img {
+  height: 25px;
+}
+#redfin .firm img {
+  height: 25px;
+}
+#snap .firm img {
+  width: auto;
+  height: 23px;
+}
+#amazon .firm img {
+  height: 30px;
+  transform: translateY(3px);
+}
+#home-depot .firm img,
+#home-depot.feature-row .firm img {
+  height: 40px;
+}
+@media (max-width: 540px) {
+  .firm img,
+  .feature-row .firm img {
+    height: 20px;
+  }
+  #renaissance .firm img {
+    height: 17px;
+  }
+  #amazon .firm img {
+    height: 24px;
+  }
+  #home-depot .firm img,
+  #home-depot.feature-row .firm img {
+    height: 32px;
+  }
+}
+
+/* Career section opener: the heading carries the section, the rule anchors the ledger below. */
+.career .section-title {
+  padding-bottom: 26px;
+}
+.career .section-title h2 {
+  font-size: clamp(38px, 3.6vw, 56px);
+  letter-spacing: -0.052em;
+  line-height: 1.02;
+}
+
+/* Feature rows: let the shot sit close to the story it proves, without a tall empty plate. */
+.feature-row .sample {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* The program diagram and the ledger of practices keep their dark room; refine the joins. */
+.practice a {
+  transition: background 0.2s;
+}
+
+/* Independent covers: a close, cropped view of the product rather than a small card on a field. */
+.studies .cover {
+  overflow: hidden;
+}
+.studies .cover img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.studies .cover:hover img {
+  transform: scale(1.025);
+}
+
+/* ---------- Small details everywhere ---------- */
+.links a svg:last-child,
+.inline svg,
+.availability a svg {
+  transition: transform 0.2s;
+}
+.links a:hover svg:last-child,
+.inline:hover svg,
+.availability a:hover svg {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Slideshows ----------
+   Quieter chrome so the slide owns the room; subject-led compositions instead of one split for every idea. */
+.deck .decktop,
+.deck .deckbottom {
+  border: 0;
+}
+.deck .decktop {
+  position: relative;
+  font-size: 14px;
+}
+.deck .decktop > span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--sub);
+  font-weight: 500;
+}
+.deck .decktop .notes-toggle {
+  margin-left: auto;
+  margin-right: 4px;
+  color: var(--sub);
+  border-radius: 40px;
+  padding-inline: 14px;
+  transition: background 0.18s, color 0.18s;
+}
+.deck .decktop .notes-toggle:hover,
+.deck .decktop .notes-toggle[aria-expanded="true"] {
+  background: #ecebe3;
+  color: var(--ink);
+  text-decoration: none;
+}
+.deck .decktop a,
+.deck .decktop .fullscreen {
+  color: var(--sub);
+  transition: color 0.18s;
+}
+.deck .decktop a:hover,
+.deck .decktop .fullscreen:hover {
+  color: var(--ink);
+}
+#speaker-note {
+  font-size: 17px;
+  line-height: 1.5;
+  padding: 22px 24px;
+  border-radius: 14px;
+}
+#speaker-note::before {
+  content: "Speaker note";
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.deck .deckbottom nav a:after {
+  height: 3px;
+  transition: background 0.3s;
+}
+.deck .deckbottom output {
+  font-variant-numeric: tabular-nums;
+  color: var(--sub);
+}
+.deck .slide h1 {
+  letter-spacing: -0.055em;
+}
+.deck .slide p {
+  line-height: 1.38;
+}
+
+@media (min-width: 900px) and (min-height: 560px) {
+  /* Opening slide: a title card. The story's first claim at poster scale. */
+  .deck .slides > .slide:first-child {
+    grid-template-columns: 5fr 6fr;
+  }
+  .deck .slides > .slide:first-child h1 {
+    font-size: clamp(52px, min(6.4vw, 11vh), 116px);
+    line-height: 0.98;
+    letter-spacing: -0.062em;
+  }
+
+  /* Interaction shots: the film leads, the line of copy follows. */
+  .deck .slide.slide-shot,
+  .deck .slide-shot:has(.home) {
+    grid-template-columns: 6.4fr 3.6fr;
+  }
+  .deck .slide.slide-shot > .visual,
+  .deck .slide.slide-shot > .split-plate {
+    order: -1;
+  }
+
+  /* Results: the number is the slide. */
+  .deck .slide.slide-result,
+  .deck .slide.slide-follow,
+  .deck .slide.slide-scale:not(:first-child) {
+    grid-template-columns: 6.4fr 3.6fr;
+  }
+  .deck .slide.slide-result > :last-child,
+  .deck .slide.slide-follow > :last-child,
+  .deck .slide.slide-scale:not(:first-child) > :last-child {
+    order: -1;
+  }
+}
+
+/* ---------- About ----------
+   A printed portrait holds the left page while the letter reads down the right. */
+.about-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 110px);
+  align-items: start;
+  padding: clamp(40px, 5vw, 80px) 0 clamp(60px, 7vw, 120px);
+}
+.about-portrait {
+  position: sticky;
+  top: 28px;
+  margin: 0;
+}
+.about-portrait img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  rotate: -1.2deg;
+  box-shadow: 0 1px 0 #0000000d, 0 24px 48px -28px #3a1a0a66;
+}
+.about-portrait figcaption {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--sub);
+  letter-spacing: -0.01em;
+}
+.about-spread .bio {
+  max-width: 40em;
+  padding: 0;
+}
+.about-spread .bio .eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.about-spread .bio h1 {
+  font-size: clamp(40px, 4.4vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  margin: 18px 0 30px;
+}
+.about-spread .bio > p:first-of-type {
+  font-size: clamp(20px, 1.7vw, 25px);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+.about-spread .bio p {
+  margin: 0 0 18px;
+  max-width: none;
+}
+/* Section heads read as chapter titles, not a second set of page titles. */
+.about-spread .bio h2 {
+  font-size: clamp(24px, 2vw, 31px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-weight: 620;
+  margin: clamp(52px, 5vw, 76px) 0 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+.about-spread .bio p a {
+  text-decoration-color: #c2beb4;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.18s;
+}
+.about-spread .bio p a:hover {
+  text-decoration-color: var(--orange);
+}
+.about-spread .bio .pill {
+  margin-top: 28px;
+}
+@media (max-width: 820px) {
+  .about-spread {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .about-portrait {
+    position: static;
+    width: min(62%, 300px);
+  }
+  .about-portrait figcaption {
+    display: none;
+  }
+}
+
+/* Green Loom cover: the product record up close on the brand's own green, running off the edge like a print crop. */
+.studies .retail {
+  background: radial-gradient(120% 90% at 50% 0%, #1f5a48, #123a2f 75%);
+  place-items: start center;
+}
+.studies .retail img {
+  width: 58%;
+  margin-top: 8.5%;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 34px 70px -24px #000a, 0 0 0 1px #ffffff14;
+}
+/* Orbit: midnight is the product's rule, so the frame is midnight too. */
+#orbit .orbit-frames {
+  background: radial-gradient(90% 80% at 72% 18%, #4a3f86 0%, #241f4a 48%, #14122a 100%);
+}
+#orbit .orbit-frames img {
+  box-shadow: 0 30px 60px -18px #000c, 0 0 0 1px #ffffff1a;
+}
+
+/* ---------- Case studies ---------- */
+
+/* Order Up: the receipt is the evidence. Print it large and let it feed out of the top of the frame. */
+.case .story-home .visual.v-steps {
+  padding: 0 5% clamp(36px, 3.4vw, 52px);
+  place-items: start center;
+  background: #f3e2cd;
+}
+.case .story-home .v-steps .steps {
+  max-width: 480px;
+  font-size: clamp(16px, 1.45vw, 21px);
+  padding: clamp(44px, 4vw, 64px) clamp(28px, 2.6vw, 40px) 30px;
+  transform: rotate(-2.4deg);
+  margin-top: -28px;
+  box-shadow: 0 30px 50px -26px #6a3d1240, 0 2px 0 #0000000a;
+  clip-path: none;
+  background:
+    linear-gradient(#fffdf8, #fffdf8) padding-box;
+  -webkit-mask: radial-gradient(7px at 50% 100%, #0000 98%, #000) 50% / 14px 100% repeat-x;
+  mask: radial-gradient(7px at 50% 100%, #0000 98%, #000) 50% / 14px 100% repeat-x;
+}
+
+/* Spot illustrations sit on the page like editorial spots, not inside a second container. */
+.case .visual:is(.v-parcel, .v-teacher) {
+  background: none;
+  padding: 0;
+}
+.case .visual:is(.v-parcel, .v-teacher) > img {
+  max-height: 320px;
+}
+
+/* The header already draws the rule; the page's own top bar shouldn't draw a second one beneath it. */
+.site-head ~ main .storytop,
+.site-head + .storytop {
+  border-top: 0;
+}
+
+/* Smallest phones: keep name and contact on one row, and give every nav item air. */
+@media (max-width: 380px) {
+  .site-head {
+    flex-wrap: wrap;
+  }
+  .site-head .name {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .site-head .name img {
+    width: 30px;
+    height: 30px;
+  }
+  .site-head .contact {
+    padding: 0 12px;
+    min-height: 34px;
+    font-size: 13px;
+  }
+  .site-head .contact svg {
+    display: none;
+  }
+  .site-head nav {
+    font-size: 12.5px;
+    gap: 8px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Speaker notes on a phone: a sheet above the progress bar, not a card over the headline. */
+@media (max-width: 600px) {
+  #speaker-note {
+    inset: auto 3% 64px 3%;
+    width: auto;
+    max-height: 38vh;
+    overflow: auto;
+    font-size: 15px;
+    padding: 16px 18px;
+  }
+}
