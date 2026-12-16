@@ -548,3 +548,11 @@ header {
   .feature-row .sample { padding-inline: 3%; }
   .feature-row .note { padding-inline: 4%; }
 }
+
+#snap .firm img { width: 118px; height: auto; }
+.snap-story { align-items: start; }
+.snap-story h3 { font-size: 1.28em; line-height: 1.2; margin-bottom: 12px; }
+.studies .token-link { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .snap-story { flex-direction: column; gap: 12px; }
+}

@@ -1,0 +1,162 @@
+/* A stopped StageShow is a product still. Do not cover data with a parked cursor. */
+.ss-stage[data-still] .ss-cursor,
+:is(.shot, .cut):has(.replay[data-state="replay"]) .ss-cursor {
+  visibility: hidden;
+}
+
+/* Frame the entire refresh decision, including the button and its lower edge. */
+.shot.indeed .jr-t-row {
+  top: 18px !important;
+  height: auto !important;
+}
+.shot.indeed .jr-req:has(.jr-check[data-on]) {
+  background: #f1faf5;
+}
+.shot.indeed .jr-req .jr-check[data-on] ~ span:last-child {
+  color: #155736;
+  font-weight: 700;
+}
+.shot.indeed .jr-req span:last-child,
+.story-indeed .market,
+.story-home .math-card {
+  font-variant-numeric: tabular-nums;
+}
+.story-indeed .market > div:last-child .eyeline {
+  position: static;
+  display: block;
+  color: #424242;
+}
+.story-indeed .market > div:last-child {
+  border-radius: 12px;
+  background: white;
+  padding: 1.05em 1.25em;
+  box-shadow: var(--shade);
+}
+.story-indeed .market .public-job {
+  padding: 0;
+  box-shadow: none;
+}
+.story-indeed .linkage {
+  line-height: 1.5;
+}
+.story-indeed .moment :is(.cut-fresh, .cut-duplicates) {
+  aspect-ratio: auto;
+  min-height: clamp(360px, 34vw, 510px);
+}
+.story-indeed :is(.cut-fresh, .cut-duplicates) .scene {
+  min-height: max-content;
+  padding-block: max(24px, 8%) max(62px, 11%);
+  aspect-ratio: auto;
+}
+
+/* Distinguish the newly split unit from the full-price line without moving either. */
+.shot.home .ou-row[data-own]:has(.ou-disc[data-show]) {
+  background: #eef8ee;
+  box-shadow: inset 4px 0 #297243;
+}
+.shot.home .ou-disc[data-show] {
+  color: #175c30;
+  font-weight: 600;
+}
+.shot.home .ou .pm-btn--solid {
+  background: #bd4800;
+}
+.story-home .values span {
+  min-height: 44px;
+}
+.story-home .values input {
+  min-height: 26px;
+  font-size: max(16px, 1em);
+}
+.story-home .values label span:focus-within {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+.case .cut .replay {
+  min-height: 40px;
+  min-width: 76px;
+  justify-content: center;
+}
+.case .cut .replay:focus-visible {
+  outline: 3px solid #1258a0;
+  box-shadow: 0 0 0 7px white;
+}
+
+/* Frame the same overdue order in both original product concepts.
+   The zoom dialog retains each full, uncropped image. */
+.story-shapes .concepts .enlarge {
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: var(--shade);
+  background: white;
+}
+.story-shapes .concepts .enlarge img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  width: 223%;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.story-shapes .concepts > div + div .enlarge img {
+  width: 144%;
+}
+.story-shapes .concepts > div:first-of-type .enlarge::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 54% auto auto 1%;
+  width: 44%;
+  height: 23%;
+  border-radius: 4px;
+  outline: 2px solid #b04332;
+}
+.story-shapes .lab-print strong {
+  justify-self: start;
+  padding: .18em .5em;
+  border-radius: 5px;
+  letter-spacing: 0;
+}
+.story-shapes .lab-print strong[data-pass="false"] {
+  background: #ffe3df;
+  color: #8a251d;
+}
+.story-shapes .lab-print strong[data-pass="true"] {
+  background: #dceddf;
+  color: #13452b;
+}
+.story-shapes .lab-controls button {
+  min-height: 44px;
+}
+.story-shapes .probe input[type="range"] {
+  height: 44px;
+  margin-block: 0;
+  cursor: ew-resize;
+}
+@container (max-width: 460px) {
+  .story-indeed .market,
+  .story-indeed .duplicate-stack {
+    width: 97%;
+    font-size: max(14px, 1em);
+  }
+  .story-home .values { gap: 2%; }
+  .story-home .values span { padding: .38em; }
+  .story-home .cut-math .phrases span {
+    font-size: clamp(12px, 3.9cqw, 17px);
+    white-space: normal;
+  }
+  .story-home .cut-math .scene { padding-bottom: 56px; }
+}
+@media (max-width: 760px) {
+  .story-shapes .concepts .enlarge { aspect-ratio: 1.45; }
+  .story-shapes .concepts .enlarge img { width: 273%; }
+  .story-shapes .concepts > div + div .enlarge img { width: 161%; }
+  .story-shapes .concepts > div:first-of-type .enlarge::before {
+    top: 58%;
+    height: 24%;
+    width: 54%;
+  }
+}

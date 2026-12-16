@@ -138,8 +138,8 @@ export function playVisible(root) {
         if (i >= 0) el.dataset.frame = i + 1;
         const words = [
           values[0] + "% off",
-          "$" + Number(values[1]) + " off",
-          "Make it $" + Number(values[2]),
+          "$" + values[1].replace(/\.00$/, "") + " off",
+          "Make it $" + values[2].replace(/\.00$/, ""),
         ];
         phrases.forEach((s, j) => (s.textContent = words[j]));
       };

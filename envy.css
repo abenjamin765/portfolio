@@ -1,0 +1,71 @@
+/* Selected values from Envy color/nv-color.css. */
+.nv-demo[data-nv-appearance="light"][data-nv-contrast="standard"] {
+  --nv-color-bg-grouped: #f2f2f7;
+  --nv-color-surface: #ffffff;
+  --nv-color-label: #1d1d1f;
+  --nv-color-label-secondary: #5f5f65;
+  --nv-color-separator: #c6c6c8;
+  --nv-color-success: #007c2d;
+  --nv-color-success-soft: #e6f6ea;
+}
+.nv-demo[data-nv-appearance="dark"][data-nv-contrast="standard"] {
+  --nv-color-bg-grouped: #000000;
+  --nv-color-surface: #1c1c1e;
+  --nv-color-label: #ffffff;
+  --nv-color-label-secondary: #c1c1c8;
+  --nv-color-separator: #38383a;
+  --nv-color-success: #33d35a;
+  --nv-color-success-soft: #10301a;
+}
+.nv-demo[data-nv-appearance="light"][data-nv-contrast="more"] {
+  --nv-color-bg-grouped: #ebebf0;
+  --nv-color-surface: #ffffff;
+  --nv-color-label: #000000;
+  --nv-color-label-secondary: #48484c;
+  --nv-color-separator: #8e8e93;
+  --nv-color-success: #00581d;
+  --nv-color-success-soft: #d9f1df;
+}
+.nv-demo[data-nv-appearance="dark"][data-nv-contrast="more"] {
+  --nv-color-bg-grouped: #000000;
+  --nv-color-surface: #242426;
+  --nv-color-label: #ffffff;
+  --nv-color-label-secondary: #d1d1d6;
+  --nv-color-separator: #7c7c80;
+  --nv-color-success: #55e371;
+  --nv-color-success-soft: #12381e;
+}
+.nv-demo {
+  background: var(--nv-color-bg-grouped);
+  color: var(--nv-color-label);
+  border-radius: 16px;
+  padding: clamp(18px,4vw,54px);
+  font: 16px/1.4 system-ui,sans-serif;
+}
+.nv-controls,.nv-controls div,.nv-orders div,.nv-demo figcaption {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:10px;
+}
+.nv-demo span { color:var(--nv-color-label-secondary); font-weight:400; }
+.nv-demo button {
+  padding:10px 16px; color:inherit; border:1px solid currentColor;
+  font: 550 14px/1.4 system-ui,sans-serif; border-radius:22px;
+  background:transparent; cursor:pointer;
+}
+.nv-demo button[aria-pressed=true] { color:var(--nv-color-surface); background:var(--nv-color-label); }
+.nv-demo button:focus-visible { outline:3px solid var(--nv-color-label); outline-offset:3px; }
+.nv-surfaces { display:grid; grid-template-columns:1fr 1.3fr; margin:32px 0; gap:22px; }
+.nv-surfaces > div { background:var(--nv-color-surface); border-radius:18px; padding:clamp(20px,3vw,40px); }
+.nv-receipt { display:grid; gap:7px; place-content:center; justify-items:center; }
+.nv-demo strong { font-size:clamp(18px,1.6vw,24px); letter-spacing:-.035em; }
+.nv-orders div { padding:15px 0; border-bottom:1px solid var(--nv-color-separator); }
+.nv-orders div:last-child { border:0; padding-bottom:0; }
+.nv-surfaces b { color:var(--nv-color-success); }
+.nv-receipt b { display:grid; place-items:center; width:68px; height:68px; font-size:36px; background:var(--nv-color-success-soft); border-radius:50%; margin-bottom:10px; }
+.nv-demo output { display:flex; gap:10px; align-items:center; font-family:monospace; }
+.nv-demo output::before { content:""; width:20px; height:20px; border-radius:50%; background:var(--nv-color-success); }
+@media(max-width:780px) {
+ .nv-surfaces { grid-template-columns:1fr; margin:20px 0; gap:14px; }
+ .nv-demo { font-size:14px; }
+ .nv-controls { gap:18px; }
+}
