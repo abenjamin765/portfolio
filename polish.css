@@ -604,3 +604,37 @@ h4 {
 .case .story-indeed .case-pair .visual.indeed {
   background: radial-gradient(120% 90% at 70% 10%, #2d63d4, var(--brand) 60%, #0f3a92);
 }
+
+/* Icons: Lucide geometry at a lighter stroke so they sit at the weight of the text beside them. */
+svg.ic { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.19em; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ——— Motion ——— */
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+@keyframes nod {
+  30% { rotate: -9deg; }
+  60% { rotate: 6deg; }
+  80% { rotate: -2deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* scroll reveals (motion.js marks only below-the-fold blocks) */
+  .reveal:not(.is-in) { opacity: 0; }
+  .reveal.is-in { animation: rise .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) backwards; }
+
+  /* avatar: a small nod on hover */
+  .site-head .name img { transform-origin: 50% 90%; }
+  .site-head .name:hover img { animation: nod .7s cubic-bezier(.3,.7,.3,1); }
+
+  /* the + folds into a − instead of blinking */
+  .entry .more:after, .earlier .more:after { display: block; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  [open]:not(.closing) > summary .more:after { display: block; transform: rotate(0deg); }
+  details.closing > summary:not(:hover) .more { background: transparent; color: inherit; border-color: #adafa5; }
+
+  /* employer marks take their brand colour when you're reading that row */
+  #work :is(.entry, .feature-row) .firm > img { transition: filter .45s, opacity .45s; }
+  #work :is(.entry:hover, .feature-row:hover) .firm > img { filter: none; opacity: 1; }
+
+  /* back links lean back */
+  .back .ic-prev { transition: translate .22s; }
+  .back:hover .ic-prev { translate: -3px 0; }
+}
+@media print { .reveal { opacity: 1 !important; animation: none !important; } }
