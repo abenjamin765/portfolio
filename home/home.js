@@ -90,6 +90,7 @@ const go = (dir) => {
   if (view !== "stack") return;
   const from = cards.map((c) => getComputedStyle(c).transform), was = cards.map((_, i) => slot(i));
   cards.forEach((c) => c.getAnimations().forEach((a) => a.id === "deal" && a.cancel()));
+  cards.forEach((c) => (c.style.translate = "")); // a card nudged by the pointer goes back in line, also when the arrow keys are used
   const left = at; at = mod(at + dir);
   hold(left, true); hold(at, false); act(left, "exit", dir, 0); settle(); sketch(at); keep();
   $("#say").textContent = `${pile[at].brand}: ${pile[at].title}`;
@@ -115,7 +116,6 @@ for (const [id, d] of [["#prev", -1], ["#next", 1]]) for (const [ev, on] of [["p
   if (e.pointerType !== "mouse" || view !== "stack") return;
   const c = cards[mod(at + d)]; if (!c.getAnimations().some((a) => a.id === "deal")) c.style.transition = "translate .45s var(--ease)"; cards.forEach((x) => (x.style.translate = "")); if (on) c.style.translate = `${d * 34}px 0`;
 });
-$$(".side").forEach((b) => b.addEventListener("click", () => cards.forEach((c) => (c.style.translate = ""))));
 
 addEventListener("keydown", (e) => {
   if ($("#show").open || e.metaKey || e.ctrlKey || e.altKey) return;

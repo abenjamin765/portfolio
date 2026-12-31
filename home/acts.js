@@ -311,6 +311,83 @@ const ACTS = {
   },
   // The shop looks simple: a photo, a price, a button. Two taps and the order is in, and the back room jumps out of it.
   // Each job there is one tap. The shopper's side keeps up underneath, and says one thing at a time.
+  // Six dusty ideas. A mentor blows one clean and lifts it off the shelf; an intern takes it from sketch to prototype
+  // to code to product, tap by tap; a customer tries it and it works. It goes back finished, and the other five get teams.
+  mentoring: {
+    enter(play, card) {
+      const T = { enter: 420, blow: 1130, lift: 1330, open: 2720, intern: 2860, draw: 3080, proto: 4160, code: 4640, real: 5120, buyer: 5660, tap: 6420, sheet: 6540, home: 8280, clean: 8640, hat: 9480 };
+      const RISE = "cubic-bezier(.16,.84,.3,1)", SWEEP = "cubic-bezier(.45,0,.12,1)", u = (n) => `[data-u="${n}"]`;
+      const tap = (t, p) => [[t - 70, { transform: p, easing: "ease-out" }], [t, { transform: p + " scale(.74)", easing: "ease-out" }], [t + 130, { transform: p }]];
+      const gone = (q, until) => play(q, [{ opacity: 0 }, { opacity: 0 }], { duration: until });
+      // Dust: it leaves the chosen idea first and the others at the end, in shelf order
+      const order = [0, 2, 3, 4, 5], when = (n) => (n === 1 ? T.blow + 20 : T.clean + order.indexOf(n) * 110);
+      for (let n = 0; n < 6; n++) {
+        play(u("dust" + n), ...beats([[0, { opacity: 1 }], [when(n), { opacity: 1, easing: "ease-out" }], [when(n) + 300, { opacity: 0 }]]));
+        const t = when(n) + (n === 1 ? T.clean - T.blow - 120 : 50);
+        play(u("team" + n), ...beats([[0, { opacity: 0, transform: "scale(.3)" }], [t, { opacity: 0, transform: "scale(.3)", easing: RISE }], [t + 280, { opacity: 1, transform: "none" }]]));
+        if (n !== 1) play(u("slot" + n), ...beats([[when(n) - 20, { transform: "none" }], [when(n) + 90, { transform: "translateY(-5px)", easing: "ease-in" }], [when(n) + 230, { transform: "none" }]]));
+      }
+      card.querySelectorAll(".um-puff i").forEach((m, i) => {
+        const a = -2.900 + (i * .618 % 1) * 2.700, far = 34 + (i * 37 % 53), big = i % 5 === 0;
+        m.style.setProperty("--s", (big ? 40 + i % 3 * 9 : 3.500 + i % 4 * 1.300) + "px");
+        const x = Math.cos(a) * far * 1.250, y = Math.sin(a) * far, o = big ? .5 : .95, x0 = (i * 29 % 76) - 38, y0 = (i * 17 % 60) - 26;
+        play(u("mote" + i), ...beats([[T.blow, { opacity: 0, transform: `translate(${x0}px,${y0}px) scale(.5)`, easing: "cubic-bezier(.1,.8,.3,1)" }], [T.blow + 110, { opacity: o }], [T.blow + 520, { opacity: o * .7 }], [T.blow + 1000 + i % 5 * 90, { opacity: 0, transform: `translate(${x0 + x}px,${y0 + y + 12}px) scale(${big ? 1.700 : 1})` }]]));
+      });
+      // Off the shelf and out of the card, then back into the same place as a finished thing
+      play(u("src"), [{ opacity: 1 }, { opacity: 1 }], { duration: T.lift + 30 });
+      gone(u("fin"), T.home + 330);
+      const slot = "translate(-76px,95px) scale(.5854)", put = "translate(-56px,79px) scale(.3415)";
+      play(u("big"), ...beats([
+        [T.lift - 1, { transform: slot, opacity: 0 }],
+        [T.lift, { transform: slot, opacity: 1, easing: "cubic-bezier(.2,.7,.3,1)" }],
+        [T.lift + 300, { transform: "translate(2px,-14px) scale(1.090) rotate(2.600deg)", easing: "cubic-bezier(.45,0,.4,1)" }],
+        [T.lift + 520, { transform: "translate(-1px,2px) scale(.985) rotate(-.7deg)", easing: "cubic-bezier(.4,0,.4,1)" }],
+        [T.lift + 760, { transform: "none", easing: "linear" }],
+        ...[T.proto, T.code, T.real].flatMap((t) => [[t - 30, { transform: "none", easing: "ease-out" }], [t + 60, { transform: "translate(2.500px,5px) scale(.97)", easing: OUT }], [t + 300, { transform: "none" }]]),
+        [T.home, { transform: "none", easing: "cubic-bezier(.5,0,.2,1)" }],
+        [T.home + 340, { transform: put, opacity: 1 }]]));
+      play(".face", ...beats([[T.lift, { transform: "none" }], [T.lift + 180, { transform: "scale(.985)" }], [T.lift + 560, { transform: "none" }]]));
+      // The note unfolds, the words step aside, and the pencil lines draw themselves
+      play(u("low"), ...beats([[0, { transform: "rotateX(-92deg)", opacity: 0 }], [T.open, { transform: "rotateX(-92deg)", opacity: 0 }], [T.open + 10, { transform: "rotateX(-88deg)", opacity: 1, easing: "cubic-bezier(.3,.6,.3,1)" }], [T.open + 340, { transform: "none", opacity: 1 }]]));
+      play(u("shade"), [{ opacity: .4 }, { opacity: 0 }], { delay: T.open, duration: 340 });
+      play(u("idea"), ...beats([[0, { opacity: 1, transform: "none" }], [T.open + 60, { opacity: 1, transform: "none", easing: "ease-in" }], [T.open + 260, { opacity: 0, transform: "translateY(-34px) scale(.7)" }], [T.home + 400, { opacity: 0, transform: "translateY(-34px) scale(.7)" }]]));
+      play(u("title"), ...beats([[0, { opacity: 0, transform: "translateY(16px)" }], [T.open + 200, { opacity: 0, transform: "translateY(16px)", easing: RISE }], [T.open + 440, { opacity: 1, transform: "none" }]]));
+      [[0, 380], [330, 120], [440, 200], [600, 110], [680, 230]].forEach(([d, l], i) => play(u("sk" + i), ...beats([[0, { strokeDashoffset: 1, opacity: 0 }], [T.draw + d, { strokeDashoffset: 1, opacity: 0 }], [T.draw + d + 5, { strokeDashoffset: .99, opacity: 1, easing: "cubic-bezier(.4,0,.3,1)" }], [T.draw + d + l, { strokeDashoffset: 0, opacity: 1 }]])));
+      // Each tap spreads the next version out from under the finger
+      const spot = "at 152px 238px";
+      [["proto", T.proto], ["code", T.code], ["real", T.real]].forEach(([k, t]) => play(u(k), ...beats([[0, { clipPath: `circle(0px ${spot})` }], [t, { clipPath: `circle(0px ${spot})`, easing: "cubic-bezier(.3,.1,.2,1)" }], [t + 330, { clipPath: `circle(290px ${spot})` }]])));
+      play(u("paper"), ...beats([[0, { opacity: 1 }], [T.proto + 220, { opacity: 1 }], [T.proto + 330, { opacity: 0 }], [T.home + 400, { opacity: 0 }]]));
+      play(u("proto"), ...beats([[0, { opacity: 1 }], [T.code + 330, { opacity: 1 }], [T.code + 331, { opacity: 0 }], [T.home + 400, { opacity: 0 }]]));
+      play(u("code"), ...beats([[0, { opacity: 1 }], [T.real + 330, { opacity: 1 }], [T.real + 331, { opacity: 0 }], [T.home + 400, { opacity: 0 }]]));
+      // The customer taps the vase and the paint comes up, just where the sketch said it would
+      play(u("dot"), ...beats([[0, { opacity: 0, transform: "scale(.2)" }], [T.tap + 10, { opacity: 0, transform: "scale(.2)", easing: RISE }], [T.tap + 330, { opacity: 1, transform: "none" }]]));
+      play(u("sheet"), ...beats([[0, { transform: "translateY(130px)" }], [T.sheet, { transform: "translateY(130px)", easing: RISE }], [T.sheet + 480, { transform: "none" }]]));
+      play(u("pic"), ...beats([[0, { transform: "none" }], [T.sheet, { transform: "none", easing: RISE }], [T.sheet + 480, { transform: "translateY(-46px)" }]]));
+      // Three people. The mentor starts it, then stands back and lets the intern lead
+      const at = "translate(222px,116px)", stand = "translate(168px,176px)", work = "translate(352px,182px)", vase = "translate(280px,159px)";
+      play(u("mentor"), ...beats([
+        [T.enter, { transform: "translate(120px,300px)", opacity: 0, easing: "cubic-bezier(.15,.7,.15,1)" }], [T.enter + 120, { opacity: 1 }], [T.enter + 540, { transform: at }],
+        ...tap(T.blow, at), [T.lift, { transform: at, easing: SWEEP }], [T.lift + 420, { transform: stand }],
+        [T.real + 420, { transform: stand, opacity: 1, easing: "ease-in" }], [T.real + 660, { transform: "translate(136px,206px)", opacity: 0 }]]));
+      play(u("intern"), ...beats([
+        [T.intern, { transform: "translate(372px,330px)", opacity: 0, easing: "cubic-bezier(.15,.7,.15,1)" }], [T.intern + 120, { opacity: 1 }], [T.intern + 560, { transform: work }],
+        ...tap(T.proto, work), ...tap(T.code, work), ...tap(T.real, work),
+        [T.real + 340, { transform: work, opacity: 1, easing: "ease-in" }], [T.real + 580, { transform: "translate(376px,232px)", opacity: 0 }]]));
+      play(u("buyer"), ...beats([
+        [T.buyer, { transform: "translate(236px,330px)", opacity: 0, easing: "cubic-bezier(.15,.7,.15,1)" }], [T.buyer + 120, { opacity: 1 }], [T.buyer + 560, { transform: vase }],
+        ...tap(T.tap, vase), [T.tap + 260, { transform: vase, opacity: 1, easing: "ease-in" }], [T.tap + 500, { transform: "translate(224px,214px)", opacity: 0 }]]));
+      play(".hat", ...beats([[0, { transform: "translateY(80px) rotate(-4deg)" }], [T.hat, { transform: "translateY(80px) rotate(-4deg)", easing: RISE }], [T.hat + 620, { transform: "none" }]]));
+    },
+    // Leaving early, the shelf stays as it was and whatever is in the air folds back into its place
+    exit(play, card) {
+      card.querySelectorAll(".um [data-u]").forEach((el) => { const { opacity, transform } = getComputedStyle(el), now = { opacity, transform }; play(`.um [data-u="${el.dataset.u}"]`, [now, now], { duration: 900 }); });
+      card.querySelectorAll(".um-big [data-u]").forEach((el) => { const { opacity, transform, clipPath, strokeDashoffset } = getComputedStyle(el), now = { opacity, transform, clipPath, strokeDashoffset }; play(`.um-big [data-u="${el.dataset.u}"]`, [now, now], { duration: 300 }); });
+      for (const k of ["mentor", "intern", "buyer"]) { const { transform, opacity } = getComputedStyle(card.querySelector(`[data-u="${k}"]`)); play(`[data-u="${k}"]`, [{ transform, opacity }, { transform, opacity: 0 }], { duration: 110 }); }
+      const big = getComputedStyle(card.querySelector(".um-big"));
+      play(".um-big", [{ transform: big.transform, opacity: big.opacity }, { transform: "translate(-56px,79px) scale(.34)", opacity: 0 }], { duration: 230, easing: "cubic-bezier(.5,0,.8,.6)" });
+      play(".hat", [{ transform: "none" }, { transform: "translateY(80px)" }], { duration: 150, easing: "cubic-bezier(.4,0,.7,1)", fill: "forwards" });
+    },
+  },
   "green-loom": {
     enter(play, card) {
       const T = { enter: 520, add: 1260, order: 2060, pop: 2620, pack: 4300, id: 5560, pay: 6060, hand: 7040, fold: 7140, done: 7320 };
