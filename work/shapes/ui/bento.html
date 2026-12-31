@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-language="lucent">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shapes UI components</title>
+<link rel="stylesheet" href="kit/lucent.css" data-skin="lucent">
+<link rel="stylesheet" href="bento.css">
+<script type="module" src="bento.js"></script>
+</head>
+<body>
+<header class="bar">
+  <h2 class="tagline" aria-live="polite">Made of light.</h2>
+  <div class="sh-segmented" id="language" role="radiogroup" aria-label="Design language">
+    <span class="sh-segmented-thumb" aria-hidden="true"></span>
+    <button type="button" role="radio" aria-checked="true" data-value="lucent">Lucent</button>
+    <button type="button" role="radio" aria-checked="false" data-value="tactile">Tactile</button>
+    <button type="button" role="radio" aria-checked="false" data-value="graphic">Graphic</button>
+  </div>
+</header>
+
+<main class="bento">
+
+  <section class="tile player" aria-label="Music player">
+    <div class="art" aria-hidden="true"></div>
+    <div class="sh-surface deck">
+      <div class="now">
+        <div><h3>Slack Water</h3><p>Maren Østby</p></div>
+        <div class="keys">
+          <button class="sh-button sh-icon-button" data-variant="plain" type="button" aria-label="Previous" id="prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M16.5 5.2v9.6a.8.8 0 01-1.2.7l-7.2-4.8a.8.8 0 010-1.4l7.2-4.8a.8.8 0 011.2.7zM6.5 4.5H4v11h2.5z"/></svg></button>
+          <button class="sh-button sh-icon-button" data-variant="primary" data-size="l" type="button" aria-label="Play" aria-pressed="false" id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" fill="currentColor" d="M6.5 4.6v10.8a.9.9 0 001.36.77l8.6-5.4a.9.9 0 000-1.54l-8.6-5.4A.9.9 0 006.5 4.6z"/><path class="i-pause" fill="currentColor" d="M5.5 4.5h3v11h-3zM11.5 4.5h3v11h-3z"/></svg></button>
+          <button class="sh-button sh-icon-button" data-variant="plain" type="button" aria-label="Next" id="next"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3.5 5.2v9.6a.8.8 0 001.2.7l7.2-4.8a.8.8 0 000-1.4L4.7 4.5a.8.8 0 00-1.2.7zM13.5 4.5h2.5v11h-2.5z"/></svg></button>
+        </div>
+      </div>
+      <input class="sh-slider" id="seek" type="range" min="0" max="222" value="84" aria-label="Position in song" data-continuous>
+      <div class="times" aria-hidden="true"><span id="at">1:24</span><span id="left">−2:18</span></div>
+    </div>
+  </section>
+
+  <section class="tile switch" aria-label="Switch"><input class="sh-switch" type="checkbox" role="switch" checked aria-label="Night mode"></section>
+
+  <section class="tile button" aria-label="Button"><button class="sh-button" id="publish" type="button" data-success="Published">Publish</button></section>
+
+  <section class="tile menu" aria-label="Menu">
+    <div class="sh-menu" role="menu" aria-label="Song">
+      <button role="menuitem" type="button"><span>Play next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h8M2.5 8h8M2.5 12h4.5M11.5 10.5v4l3.2-2z"/></svg></button>
+      <button role="menuitem" type="button" class="lit"><span>Add to playlist</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+      <button role="menuitem" type="button"><span>Copy link</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5"/></svg></button>
+      <button role="menuitem" type="button"><span>Share</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M5 5.5l3-3 3 3M4.5 8.5H3.5v5h9v-5h-1"/></svg></button>
+      <div role="separator"></div>
+      <button role="menuitem" type="button" data-danger><span>Remove</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.5 8.5h5l.5-8.5"/></svg></button>
+    </div>
+  </section>
+
+  <section class="tile badges" aria-label="Avatars">
+    <ul class="sh-avatar-stack" aria-label="Mira, Jonah, Priya and four more">
+      <li class="sh-avatar" style="--tone:#ffd23f"><b>MO</b></li>
+      <li class="sh-avatar" style="--tone:#8fe0bd"><b>JB</b></li>
+      <li class="sh-avatar" style="--tone:#ffb4a6"><b>PS</b></li>
+      <li class="sh-avatar sh-avatar-more"><b>+4</b></li>
+    </ul>
+  </section>
+
+  <section class="tile check" aria-label="Checkbox"><input class="sh-checkbox" type="checkbox" checked aria-label="Done"></section>
+
+  <section class="tile settings" aria-label="Sliders">
+    <div class="sh-surface">
+      <label for="vol">Volume</label><input class="sh-slider" id="vol" type="range" min="0" max="100" value="64">
+      <label for="bright">Brightness</label><input class="sh-slider" id="bright" type="range" min="0" max="100" value="38">
+    </div>
+  </section>
+
+  <section class="tile people" aria-label="Radio group">
+    <div class="sh-surface"><div class="sh-radio-group" role="radiogroup" aria-label="Assign to">
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#ffd23f" aria-hidden="true"><b>MO</b></span></span><span class="sh-radio-text">Mira Okafor <small class="sh-radio-hint">Design director</small></span><input class="sh-radio" type="radio" name="who"></label>
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#8fe0bd" aria-hidden="true"><b>JB</b></span></span><span class="sh-radio-text">Jonah Brandt <small class="sh-radio-hint">Designer</small></span><input class="sh-radio" type="radio" name="who"></label>
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#ffb4a6" aria-hidden="true"><b>PS</b></span></span><span class="sh-radio-text">Priya Sethi <small class="sh-radio-hint">Illustrator</small></span><input class="sh-radio" type="radio" name="who" checked></label>
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#a9cbff" aria-hidden="true"><b>TA</b></span></span><span class="sh-radio-text">Teo Alvarez <small class="sh-radio-hint">Developer</small></span><input class="sh-radio" type="radio" name="who"></label>
+    </div></div>
+  </section>
+
+  <section class="tile list" aria-label="List">
+    <ul class="sh-list" data-variant="slips">
+      <li class="sh-list-row"><span class="sh-list-lead"><input class="sh-checkbox" type="checkbox" id="t1" aria-label="Proofread pages 1 to 32"></span><label class="sh-list-main" for="t1"><span class="sh-list-title">Proofread pages 1–32</span><span class="sh-list-meta">Halden report</span></label><span class="sh-list-trail">2h</span><span class="sh-avatar" style="--tone:#ffd23f" aria-hidden="true"><b>MO</b></span></li>
+      <li class="sh-list-row"><span class="sh-list-lead"><input class="sh-checkbox" type="checkbox" id="t2" aria-label="Test the seat picker"></span><label class="sh-list-main" for="t2"><span class="sh-list-title">Test the seat picker</span><span class="sh-list-meta">Lune Ferries</span></label><span class="sh-list-trail">3h</span><span class="sh-avatar" style="--tone:#a9cbff" aria-hidden="true"><b>TA</b></span></li>
+      <li class="sh-list-row" data-done><span class="sh-list-lead"><input class="sh-checkbox" type="checkbox" id="t3" checked aria-label="Draw the gift box insert"></span><label class="sh-list-main" for="t3"><span class="sh-list-title">Draw the gift box insert</span><span class="sh-list-meta">Kettle &amp; Pine</span></label><span class="sh-list-trail">1h</span><span class="sh-avatar" style="--tone:#ffb4a6" aria-hidden="true"><b>PS</b></span></li>
+    </ul>
+  </section>
+
+  <section class="tile dialog" aria-label="Dialog">
+    <div class="sh-dialog"><div class="sh-dialog-body">
+      <h3>Delete “Sodium”?</h3>
+      <p>You can’t undo this.</p>
+      <div class="sh-dialog-actions"><button class="sh-button" data-variant="secondary" type="button"><span>Keep</span></button><button class="sh-button" data-variant="danger" type="button"><span>Delete</span></button></div>
+    </div></div>
+  </section>
+
+</main>
+</body>
+</html>

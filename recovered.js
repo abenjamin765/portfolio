@@ -14,20 +14,16 @@ if (controls && frames) {
   controls.hidden = false;
 }
 
-const branches = document.querySelector(".branches");
-if (branches) {
-  const note = document.querySelector(".branch-note");
-  const captions = [
-    note.textContent,
-    "When Sam replied “Banana,” the bot showed the format of an email address so Sam could try again."
-  ];
-  const buttons = [...branches.querySelectorAll("button")];
-  function showBranch(index) {
-    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-    note.textContent = captions[index];
-    branches.closest(".snap-story").dataset.branch = index;
-  }
-  buttons.forEach((button, i) => button.onclick = () => showBranch(i));
-  showBranch(0);
-  branches.hidden = false;
+// Films: load and play only while on screen, and never with reduced motion (the poster stays).
+const films = document.querySelectorAll(".film video");
+if (films.length) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const seen = new Set();
+  const sync = (v) => seen.has(v) && !calm.matches ? v.play().catch(() => {}) : v.pause();
+  const watch = new IntersectionObserver((entries) => entries.forEach((e) => {
+    seen[e.isIntersecting ? "add" : "delete"](e.target);
+    sync(e.target);
+  }), { threshold: 0.4 });
+  films.forEach((v) => watch.observe(v));
+  calm.addEventListener("change", () => films.forEach(sync));
 }

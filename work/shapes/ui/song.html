@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>One song in the Object Library</title>
+<link rel="stylesheet" href="kit/lucent.css">
+<link rel="stylesheet" href="song.css">
+<script type="module" src="song.js"></script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4zM4.2 7.5 12 12l7.8-4.5M12 12v9"/></symbol>
+  <symbol id="own" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="2.8"/><path d="M4 5v14c0 1.6 3.6 2.8 8 2.8s8-1.200 8-2.800V5M4 12c0 1.600 3.600 2.800 8 2.800s8-1.200 8-2.800"/></symbol>
+  <symbol id="from" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="2.800"/><path d="M4 5v14c0 1.500 3.200 2.700 7.200 2.800M4 12c0 1.600 3.600 2.800 8 2.800 1.200 0 2.300-.1 3.300-.3M20 5v6.500M18.500 15v6.500M15.800 19l2.700 2.700 2.700-2.700"/></symbol>
+  <symbol id="to" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="2.800"/><path d="M4 5v14c0 1.500 3.200 2.700 7.200 2.800M4 12c0 1.600 3.600 2.800 8 2.800 1.200 0 2.300-.1 3.300-.3M20 5v6.500M18.500 21.800v-6.500M15.800 18l2.700-2.700 2.700 2.700"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.200"/><path d="M12 6.500V12l3.600 2"/></symbol>
+  <symbol id="text" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16M9 20h6"/></symbol>
+  <symbol id="bool" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="15.500" cy="12" r="2.600"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.800v14.400a.8.8 0 0 0 1.200.7l11.500-7.200a.8.8 0 0 0 0-1.400L8.200 4.100a.8.8 0 0 0-1.200.7z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6.500 4.500h3.800v15H6.500zM13.700 4.500h3.800v15h-3.800z"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.300S3.200 15.300 3.200 9.100A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.800 2.400c0 6.200-8.800 11.200-8.800 11.200z"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v8.500h14V12"/></symbol>
+  <symbol id="skip" viewBox="0 0 24 24"><path d="M4 5.800v12.400a.8.8 0 0 0 1.200.7l9.300-6.200a.8.8 0 0 0 0-1.400L5.200 5.100a.8.8 0 0 0-1.200.7zM17 5h3v14h-3z"/></symbol>
+</svg>
+
+<main>
+<section class="object" aria-label="Song, as the Object Library defines it">
+  <header><span class="cube"><svg><use href="#cube"/></svg></span><p>Playlist <i aria-hidden="true"></i> <b>Song</b></p></header>
+  <div class="box">
+    <h3>Identifier</h3>
+    <button class="line" type="button" data-pick="title" aria-pressed="false"><svg><use href="#own"/></svg><span>song.<b>Title</b></span></button>
+  </div>
+  <div class="box">
+    <div class="tabs" role="group" aria-label="Part of the definition">
+      <button type="button" data-tab="taxonomy" aria-pressed="false">Taxonomy</button><button type="button" data-tab="attributes" aria-pressed="true">Attributes</button><button type="button" data-tab="actions" aria-pressed="false">Actions</button>
+    </div>
+    <div class="panel" data-panel="attributes">
+      <button class="line" type="button" data-pick="duration" aria-pressed="false"><svg><use href="#own"/></svg><span>song.<b>Duration</b></span><svg class="kind"><use href="#clock"/></svg></button>
+      <button class="line" type="button" data-pick="album" aria-pressed="false"><svg><use href="#from"/></svg><span>album.<b>Title</b></span><svg class="kind"><use href="#text"/></svg></button>
+      <button class="line" type="button" data-pick="playlist" aria-pressed="false"><svg><use href="#to"/></svg><span>playlist.<b>Title</b></span><svg class="kind"><use href="#text"/></svg></button>
+      <button class="line" type="button" data-pick="artist" aria-pressed="false"><svg><use href="#from"/></svg><span>artist.<b>Name</b></span><svg class="kind"><use href="#text"/></svg></button>
+      <button class="line" type="button" data-pick="explicit" aria-pressed="false"><svg><use href="#own"/></svg><span>song.<b>Explicit?</b></span><svg class="kind"><use href="#bool"/></svg></button>
+    </div>
+    <div class="panel tree" data-panel="taxonomy" hidden>
+      <p><svg><use href="#cube"/></svg>Artist</p>
+      <p style="--in:1"><svg><use href="#cube"/></svg>Album</p>
+      <p style="--in:2" class="self"><svg><use href="#cube"/></svg>Song</p>
+      <p><svg><use href="#cube"/></svg>Playlist</p>
+      <p style="--in:1" class="self"><svg><use href="#cube"/></svg>Song</p>
+    </div>
+    <div class="panel" data-panel="actions" hidden>
+      <button class="line" type="button" data-act="play" aria-pressed="false"><svg class="solid"><use href="#play"/></svg><span>song.<b>Play</b></span></button>
+      <button class="line" type="button" data-act="like" aria-pressed="false"><svg><use href="#heart"/></svg><span>song.<b>Like</b></span></button>
+      <button class="line" type="button" data-act="share"><svg><use href="#share"/></svg><span>song.<b>Share</b></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="ctx phone" aria-label="Now playing, on a phone">
+  <p class="from" data-a="playlist">Morning Ferry</p>
+  <div class="cover" data-art></div>
+  <div class="name"><div><h3><span data-a="title">Slack Water</span> <abbr data-a="explicit" title="Explicit">E</abbr></h3><p><span data-a="artist">Maren Østby</span></p><p><span data-a="album">Low Tide Choir</span></p></div>
+    <button type="button" class="like" data-act="like" aria-pressed="false" aria-label="Like"><svg><use href="#heart"/></svg></button></div>
+  <div class="time" data-a="duration"><div class="track"><i></i></div><p><span data-at>1:24</span><span data-left>−2:18</span></p></div>
+  <div class="keys" data-art><svg class="back"><use href="#skip"/></svg><button type="button" data-act="play" aria-pressed="false" aria-label="Play"><svg class="i-play"><use href="#play"/></svg><svg class="i-pause"><use href="#pause"/></svg></button><svg><use href="#skip"/></svg></div>
+</section>
+
+<section class="ctx list" aria-label="In a playlist">
+  <h3 data-a="playlist">Morning Ferry</h3>
+  <ol>
+    <li><i style="--c:url(art/fernwork.webp)"></i><p>Allotment Rain<small>Juno Okafor</small></p><em>Fernwork</em><time>3:44</time></li>
+    <li class="this"><i data-art style="--c:url(art/slack-water.webp)"><span class="bars"><b></b><b></b><b></b></span></i><p><span><span data-a="title">Slack Water</span> <abbr data-a="explicit" title="Explicit">E</abbr></span><small data-a="artist">Maren Østby</small></p><em data-a="album">Low Tide Choir</em><svg class="liked" role="img" aria-label="Liked"><use href="#heart"/></svg><time data-a="duration">3:42</time></li>
+    <li><i style="--c:url(art/night-ferry.webp)"></i><p>Cabin Light<small>Sunday Fathoms</small></p><em>Night Ferry</em><time>4:36</time></li>
+    <li><i style="--c:url(art/glass-harbour.webp)"></i><p>Halyard<small>Ilse Corrigan</small></p><em>Glass Harbour</em><time>4:30</time></li>
+  </ol>
+</section>
+
+<section class="ctx message" aria-label="Shared in a message">
+  <div class="bubble"><div class="cover" data-art></div><p><b data-a="title">Slack Water</b><small data-a="artist">Maren Østby</small></p></div>
+  <p class="say" data-art>Trust me.</p>
+</section>
+
+<section class="ctx watch" aria-label="On a watch">
+  <div class="face">
+    <p><b data-a="title">Slack Water</b></p>
+    <button type="button" data-act="play" data-art aria-pressed="false" aria-label="Play"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="46" pathLength="1"/></svg><svg class="i-play"><use href="#play"/></svg><svg class="i-pause"><use href="#pause"/></svg></button>
+    <time data-a="duration" data-left>−2:18</time>
+  </div>
+</section>
+</main>
+</body></html>

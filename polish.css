@@ -180,6 +180,8 @@ h4 {
 #home-depot  { --mark-h: 30px; }
 #snap        { --mark-h: 21px; }
 #amazon      { --mark-h: 27px; --mark-drop: 5px; } /* smile hangs below the baseline */
+#hp          { --mark-h: 27px; }
+#att         { --mark-h: 24px; }
 #work :is(.entry, .feature-row) .firm {
   display: flex;
   flex-direction: column;
@@ -638,3 +640,36 @@ svg.ic { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.19em; str
   .back:hover .ic-prev { translate: -3px 0; }
 }
 @media print { .reveal { opacity: 1 !important; animation: none !important; } }
+
+/* A sixth destination (Writing, added on deploy once a post is published) needs the
+   two-row header sooner, and a tighter row on small phones. */
+.site-head:has(nav > a:nth-child(6)) :is(.name, .contact) {
+  white-space: nowrap;
+}
+@media (min-width: 871px) and (max-width: 1100px) {
+  .site-head:has(nav > a:nth-child(6)) {
+    flex-wrap: wrap;
+    border: 0;
+    padding-bottom: 0;
+    row-gap: 6px;
+  }
+  .site-head:has(nav > a:nth-child(6)) nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 15px;
+    border-bottom: 1px solid var(--line, var(--rule));
+  }
+  .site-head:has(nav > a:nth-child(6)) nav a::after {
+    bottom: 8px;
+  }
+}
+@media (max-width: 420px) {
+  .site-head nav:has(> a:nth-child(6)) {
+    font-size: 12.5px;
+    letter-spacing: -0.02em;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}

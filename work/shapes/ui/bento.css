@@ -1,0 +1,145 @@
+/* The component grid on /work/shapes/. The components are Shapes UI 1.3 as published (kit/); this file only
+   gives each one a stage. Every tile's ground is set per language at the end. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: clamp(40px, 6vw, 88px) max(20px, (100% - 1240px) / 2) clamp(48px, 7vw, 104px); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.bar { display: grid; justify-items: center; gap: 24px; text-align: center; margin-bottom: clamp(24px, 3vw, 40px); }
+.tagline { font-size: clamp(34px, 4.6vw, 64px); font-weight: 700; line-height: 1.05; letter-spacing: -.028em; }
+
+.bento { --gap: clamp(12px, 1.25vw, 18px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(210px, 21vw, 292px); gap: var(--gap); }
+.tile { position: relative; display: grid; place-items: center; min-width: 0; overflow: hidden; border-radius: var(--tile-r, 28px); background: var(--ground); }
+.player { grid-area: span 2 / span 2; }
+.menu { grid-row: span 2; }
+.people { grid-row: span 2; }
+.list { grid-column: span 2; }
+
+/* one control, drawn at the size it deserves; it is laid out large, so it stays sharp */
+.switch .sh-switch { zoom: 3.1; }
+.check .sh-checkbox { zoom: 4.6; }
+.button .sh-button { zoom: 1.5; }
+.badges .sh-avatar-stack { zoom: 1.65; --overlap: .07; }
+/* initials stay in the middle of the disc; the overlap is small enough that the bite never reaches them */
+.badges .sh-avatar-stack > .sh-avatar:not(:first-child) { padding-inline-start: 0; }
+
+/* player: the cover is the tile */
+.player { align-items: end; padding: clamp(12px, 1.4vw, 20px); }
+.player .art { position: absolute; inset: 0; background: url(art/slack-water.webp) 50% 0 / cover; transition: opacity .3s; }
+.deck { position: relative; width: 100%; padding: clamp(16px, 1.7vw, 24px) clamp(18px, 1.9vw, 28px) clamp(14px, 1.4vw, 20px); }
+.now { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.now h3 { font-size: clamp(20px, 1.9vw, 26px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.now p { font-size: 16px; line-height: 1.4; color: var(--ink-quiet); }
+.keys { display: flex; align-items: center; gap: 8px; }
+.deck .sh-slider { display: block; width: 100%; }
+.times { display: flex; justify-content: space-between; margin-top: 4px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-quiet); }
+#play .i-pause, #play[aria-pressed="true"] .i-play { display: none; }
+#play[aria-pressed="true"] .i-pause { display: inline; }
+
+/* overlays, held open in the page instead of the top layer */
+.menu .sh-menu { position: static; display: block; margin: 0; width: min(78%, 268px); opacity: 1; scale: 1; filter: none; zoom: 1.2; }
+.menu .sh-menu > * { opacity: 1; translate: none; }
+.dialog .sh-dialog { position: static; display: block; margin: 0; width: calc(100% - 40px); max-width: 300px; max-height: none; opacity: 1; scale: 1; filter: none; }
+.dialog .sh-dialog-body { padding: 20px; }
+.dialog h3 { font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }
+.dialog .sh-dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.dialog .sh-dialog-actions .sh-button { width: 100%; padding-inline: 0; }
+
+.settings .sh-surface { width: calc(100% - 44px); padding: 20px 22px 22px; }
+.settings label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+.settings .sh-slider { display: block; width: 100%; }
+.settings .sh-slider + label { margin-top: 18px; }
+
+.people .sh-surface { width: calc(100% - 28px); padding: 8px; }
+.people .sh-radio-option { min-height: 60px; padding-inline: 22px; }
+/* a name and its title are one thing, so they sit together */
+.sh-radio-text { line-height: 1.25; } .sh-radio-hint { margin-top: 0; line-height: 1.25; }
+[data-language="lucent"] .people .sh-radio-hint { font-weight: 450; }
+/* initials are centered on their capitals, not on the line box */
+.sh-avatar > b { display: block; font-weight: inherit; line-height: 1; text-box: trim-both cap alphabetic; }
+@media (min-width: 981px) and (max-width: 1240px) {
+  .bento { grid-auto-rows: 244px; }
+  .bento .button .sh-button { zoom: 1.25; }
+  .menu .sh-menu { zoom: 1; width: calc(100% - 28px); min-width: 0; }
+  .people .sh-surface { width: calc(100% - 20px); padding: 6px; }
+  .people .sh-radio-option { padding-inline: 14px; column-gap: 8px; font-size: 14px; letter-spacing: -.02em; }
+}
+.list .sh-list { width: calc(100% - clamp(28px, 4vw, 64px)); }
+
+@media (max-width: 980px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(168px, 44vw, 300px); grid-auto-flow: dense; }
+  .people .sh-surface { width: calc(100% - 28px); padding: 6px; }
+}
+@media (max-width: 560px) {
+  body { padding-inline: 16px; }
+  .player { grid-row: span 2; }
+  .switch .sh-switch { zoom: 2.3; }
+  .check .sh-checkbox { zoom: 3.6; }
+  .button .sh-button { zoom: 1; }
+  .badges .sh-avatar-stack { zoom: 1.12; }
+  .bento > .menu, .bento > .people { grid-column: span 2; grid-row: auto; height: auto; padding-block: 32px; }
+  .bento > .settings, .bento > .dialog { grid-column: span 2; grid-row: auto; padding-block: 28px; }
+  .bento > .list { grid-row: auto; padding-block: 24px; }
+  .bento { grid-auto-rows: minmax(168px, auto); }
+  .bento > .player { min-height: 420px; }
+  .people .sh-surface { width: min(100% - 32px, 340px); }
+  .dialog .sh-dialog, .settings .sh-surface { max-width: 320px; }
+  .list .sh-avatar { display: none; }
+  .bento .list .sh-list-trail { margin-inline-end: 0; }
+}
+
+/* ── Lucent: glass needs something to show ── */
+[data-language="lucent"] body { background: #000; color: #fff; font-family: var(--lucent-font); }
+[data-language="lucent"] .tile { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .14); }
+[data-language="lucent"] .switch { --ground: radial-gradient(90% 80% at 12% 0%, #ff9a4d, transparent 60%), radial-gradient(100% 100% at 100% 100%, #ff2f7e, transparent 62%), #5b1ec9; }
+[data-language="lucent"] .button { --ground: radial-gradient(110% 100% at 100% 0%, #37d6c4, transparent 58%), radial-gradient(90% 90% at 0% 100%, #2a3cff, transparent 65%), #062a4a; }
+[data-language="lucent"] .menu { --ground: linear-gradient(rgb(6 8 24 / .35), rgb(6 8 24 / .1)), url(art/sodium.webp) 50% 60% / cover; }
+[data-language="lucent"] .badges { --ground: radial-gradient(100% 90% at 80% 110%, #ff7a3d, transparent 60%), radial-gradient(80% 80% at 0% 0%, #6a2bd9, transparent 60%), #1a0b3a; }
+[data-language="lucent"] .check { --ground: radial-gradient(100% 100% at 100% 0%, #b7f56a, transparent 55%), radial-gradient(90% 90% at 0% 100%, #0d8a8a, transparent 65%), #06382f; }
+[data-language="lucent"] .settings { --ground: radial-gradient(90% 90% at 0% 0%, #ffb36b, transparent 55%), radial-gradient(100% 100% at 100% 100%, #b3246e, transparent 65%), #3a0f4a; }
+[data-language="lucent"] .people { --ground: radial-gradient(90% 60% at 100% 0%, #7fd4ff, transparent 60%), radial-gradient(90% 60% at 0% 100%, #8a5bff, transparent 60%), #1c2fd6; }
+[data-language="lucent"] .list { --ground: radial-gradient(60% 110% at 12% 0%, #27c4f0, transparent 62%), radial-gradient(60% 120% at 96% 100%, #f043b8, transparent 62%), #4a2be0; }
+[data-language="lucent"] .dialog { --ground: radial-gradient(100% 90% at 10% 0%, #ff5a4d, transparent 60%), radial-gradient(90% 90% at 100% 100%, #7a1f8a, transparent 65%), #2a0720; }
+
+/* ── Tactile: paper on fields of color ── */
+[data-language="tactile"] body { background: #2433e6; color: #f4f4f1; font-family: var(--tactile-font); }
+[data-language="tactile"] .tagline { font-weight: 800; }
+[data-language="tactile"] .deck { box-shadow: var(--bevel), 0 6px 0 rgb(0 0 0 / .28), 0 22px 44px rgb(0 0 30 / .3); }
+[data-language="tactile"] .switch { --ground: #ff6b61; }
+[data-language="tactile"] .button { --ground: #ffd23f; }
+[data-language="tactile"] .menu { --ground: #18b7a0; }
+[data-language="tactile"] .badges { --ground: #121b86; }
+[data-language="tactile"] .check { --ground: #c6b6ff; }
+[data-language="tactile"] .settings { --ground: #8fe0bd; }
+[data-language="tactile"] .people { --ground: #ff9ac1; }
+[data-language="tactile"] .list { --ground: #ff8a4c; }
+[data-language="tactile"] .dialog { --ground: #6f3ff0; }
+
+/* ── Graphic: flat ground, one accent ── */
+[data-language="graphic"] { --tile-r: 0px; }
+[data-language="graphic"] body { background: #101010; color: #fff; font-family: var(--graphic-font); }
+[data-language="graphic"] .tagline { font-weight: 300; letter-spacing: -.05em; }
+[data-language="graphic"] .tile { --ground: #1c1c1c; }
+[data-language="graphic"] .player .art { filter: grayscale(1) contrast(1.15); }
+[data-language="graphic"] :is(.now h3, .dialog h3) { font-weight: 400; }
+[data-language="graphic"] .list .sh-list { width: calc(100% - clamp(28px, 4vw, 64px)); }
+
+/* the language changes under one held frame */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .42s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .12s; } }
+
+/* the destructive button is the one red thing in every language */
+.dialog .sh-button[data-variant="danger"] { background: #d92d2a; color: #fff; }
+
+/* side padding is about twice the top and bottom */
+.menu .sh-menu [role^="menuitem"] { padding-inline: 1rem; } .menu .sh-menu [role="separator"] { margin-inline: 1rem; }
+[data-language="graphic"] .menu .sh-menu [role="separator"] { margin-inline: 0; }
+
+/* Tactile stands its controls on a ledge, so a label centered on the face alone looks high */
+[data-language="tactile"] .sh-button > * { position: relative; top: 1px; }
+[data-language="tactile"] .sh-segmented [role="radio"] { padding-top: 2px; }
+.dialog .sh-button > span { display: block; line-height: 1; text-box: trim-both cap alphabetic; }
+.bento .list .sh-list-row { padding-inline: 20px; } .bento .list .sh-list-trail:last-child { margin-inline-end: 0; }
+[data-language="graphic"] .badges .sh-avatar-stack > .sh-avatar:not(:first-child) { margin-inline-start: 4px; mask: none; }
+[data-language="graphic"] .badges .sh-avatar-more:not(:first-child)::after { inset-inline-start: 0; }

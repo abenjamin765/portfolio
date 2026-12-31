@@ -1,0 +1,174 @@
+/* /writing/: the index and each post. Built by scripts/build-writing.mjs. */
+.writing-index,
+.post {
+  padding-block: clamp(40px, 5vw, 80px) clamp(60px, 7vw, 110px);
+}
+.writing-index .eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.writing-index h1 {
+  max-width: 14em;
+  font-size: clamp(40px, 4.4vw, 68px);
+  line-height: 1.02;
+  padding-block: clamp(28px, 3vw, 48px) clamp(36px, 4vw, 64px);
+}
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 52em;
+}
+.posts li {
+  border-top: 1px solid var(--rule);
+}
+.posts a {
+  display: grid;
+  gap: 8px;
+  padding-block: 28px;
+}
+.posts time,
+.byline {
+  font-size: 15px;
+  color: var(--sub);
+}
+.posts h2 {
+  font: 630 clamp(24px, 2.4vw, 34px) / 1.15 var(--display);
+  letter-spacing: -0.03em;
+}
+.posts p {
+  max-width: 40em;
+  font-size: 18px;
+  color: var(--sub);
+}
+.posts .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.posts a:hover h2,
+.posts a:focus-visible h2 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* A post */
+.post {
+  max-width: 46em;
+}
+.post .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.post .draft {
+  margin-top: 24px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffeddd;
+  font-size: 13px;
+  font-weight: 650;
+}
+.post h1 {
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 1.04;
+  margin-top: clamp(28px, 3vw, 44px);
+}
+.post .dek {
+  margin-top: 20px;
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.35;
+  color: var(--sub);
+}
+.post .byline {
+  margin-top: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.prose {
+  font-size: clamp(18px, 1.4vw, 20px);
+  line-height: 1.6;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2 {
+  margin-top: 2.2em;
+  font: 630 clamp(26px, 2.4vw, 34px) / 1.15 var(--display);
+  letter-spacing: -0.03em;
+}
+.prose h3 {
+  margin-top: 1.8em;
+  font-size: 1.15em;
+  letter-spacing: -0.01em;
+}
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--orange);
+  color: var(--sub);
+}
+.prose figure {
+  margin-block: 2em;
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.prose figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--sub);
+}
+.prose code {
+  font-size: 0.88em;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: #efede5;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: #efede5;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin-block: 2.5em;
+}
+.post-next {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.post-next a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}

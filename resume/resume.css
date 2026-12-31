@@ -1,5 +1,6 @@
-/* Résumé page and print source. Generated markup: studio/resume/build.mjs.
-   Scoped to .cv so shared site CSS (style.css, details.css .bio/.resume) is left alone. */
+/* Résumé: one grid for the web page, the PDF and browser print.
+   A third for who, what and when; two thirds for the work. One typeface, two inks, hairlines.
+   Source order is reading order, so text extraction stays name, employer, title, dates, work. */
 @font-face {
   font-family: DM;
   src: url(/assets/dm.woff2) format("woff2");
@@ -8,389 +9,307 @@
 }
 
 .cv {
-  --ink: #1e1d19;
-  --sub: #62615b;
-  --rule: #d7d6ce;
-  --rail: 17.5rem;
+  --ink: #161617;
+  --sub: #66666b;
+  --rule: #dcdce0;
+  --cols: minmax(0, 1fr) minmax(0, 2fr);
+  --gutter: clamp(28px, 3.2vw, 48px);
   color: var(--ink);
-  font-family: DM, Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
-  max-width: 1180px;
-  margin: 0;
-  padding-bottom: 24px;
-  font-variant-numeric: lining-nums;
+  font: 440 18px/1.5 DM, Arial, sans-serif;
+  letter-spacing: -0.012em;
 }
-:where(.cv) :where(h1, h2, h3, p, ul) {
+.cv :where(h1, h2, h3, p, ul) {
   margin: 0;
   padding: 0;
+  text-align: left;
+}
+.cv :where(ul) {
+  list-style: none;
+}
+.cv :is(p, li) {
+  text-wrap: pretty;
 }
 .cv a {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--rule);
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 1px;
+  text-decoration: none;
 }
 .cv a:hover {
-  text-decoration-color: currentColor;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.nw {
+  white-space: nowrap;
 }
 
-/* Masthead */
-.cv-head {
-  padding: clamp(36px, 5vw, 64px) 0 clamp(36px, 4vw, 52px);
+/* Every row shares the same two columns and the same first baseline */
+.cv :is(.cv-head, .cv-job) {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--gutter);
+  align-items: first baseline;
 }
-.cv h1 {
-  font: 650 clamp(40px, 5.2vw, 68px) / 1.02 DM, Arial, sans-serif;
-  letter-spacing: -0.045em;
+
+/* Masthead: name in ink, title in the second ink, same size */
+.cv-name {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(36px, 4.4vw, 64px);
 }
-.cv-role {
-  margin-top: 10px;
-  font-size: clamp(19px, 1.7vw, 23px);
-  font-weight: 520;
-  letter-spacing: -0.02em;
+.cv :is(h1, .cv-role) {
+  font-size: clamp(40px, 7.2vw, 104px);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.028em;
+  text-indent: -0.035em; /* the big letters line up with the small ones below */
+}
+.cv .cv-role {
+  color: #8a8a8f;
 }
 .cv-contact {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 0;
-  margin-top: 18px;
   color: var(--sub);
-  font-size: 15.5px;
-}
-.cv-contact li:not(:last-child)::after {
-  content: "·";
-  margin: 0 0.6em;
-  color: var(--rule);
+  font-size: 17px;
+  line-height: 1.6;
 }
 .cv-summary {
-  max-width: 44em;
-  margin-top: 26px;
-  font-size: clamp(18px, 1.45vw, 20.5px);
-  line-height: 1.52;
-  letter-spacing: -0.018em;
-  color: #34332e;
+  font-size: clamp(20px, 1.9vw, 27px);
+  font-weight: 480;
+  line-height: 1.38;
+  letter-spacing: -0.024em;
 }
 
 /* Sections */
 .cv-sec {
-  border-top: 1px solid var(--ink);
-  padding-top: 14px;
-  margin-top: 8px;
+  margin-top: clamp(64px, 8vw, 112px);
 }
 .cv h2 {
-  font: 640 13px/1.4 DM, Arial, sans-serif;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--sub);
-  margin-bottom: 8px;
+  padding-bottom: 18px;
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
 }
-
-/* One role: rail with employer, title and dates; body with scope then accomplishments */
 .cv-job {
-  display: grid;
-  grid-template-columns: var(--rail) minmax(0, 1fr);
-  column-gap: clamp(24px, 3vw, 48px);
-  padding: 26px 0 30px;
-}
-.cv-job + .cv-job {
+  padding: 30px 0 38px;
   border-top: 1px solid var(--rule);
 }
-.cv-brief {
-  padding: 16px 0 18px;
+.cv h2 + .cv-job {
+  border-top-color: var(--ink);
 }
 .cv h3 {
-  font-size: 20px;
-  font-weight: 680;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
+  font-size: 22px;
+  font-weight: 660;
+  line-height: 1.2;
+  letter-spacing: -0.034em;
 }
 .cv-title {
-  margin-top: 2px;
-  font-weight: 540;
+  margin-top: 5px;
+  font-weight: 520;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 .cv-when {
-  margin-top: 4px;
+  margin-top: 5px;
   color: var(--sub);
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
+  font-size: 16px;
 }
 .cv-when span {
-  white-space: nowrap;
+  display: block;
 }
-.cv-scope {
-  max-width: 42em;
-  font-size: 17.5px;
-  font-weight: 450;
-  line-height: 1.55;
+
+/* The ongoing role first, then what stood out */
+.cv-body > ul {
+  margin-top: 20px;
 }
-.cv-body ul {
-  list-style: none;
-  margin-top: 14px;
-  max-width: 44em;
+.cv-body > ul:first-child {
+  margin-top: 0;
 }
 .cv-body li {
-  position: relative;
-  padding-left: 1.15em;
-  color: #3a3934;
+  color: var(--sub);
 }
 .cv-body li + li {
-  margin-top: 9px;
-}
-.cv-body li::before {
-  content: "";
-  position: absolute;
-  left: 0.15em;
-  top: 0.68em;
-  width: 0.36em;
-  height: 1.5px;
-  background: var(--ink);
+  margin-top: 11px;
 }
 .cv-body b {
-  font-weight: 640;
   color: var(--ink);
+  font-weight: 640;
 }
-.cv-brief .cv-scope,
-.cv-end p {
-  font-size: 16.5px;
-  font-weight: 400;
+.cv-earlier li {
+  display: grid;
+  grid-template-columns: 5fr 5fr 4fr;
+  gap: 0 20px;
 }
-.cv-end p + p {
-  margin-top: 4px;
+.cv-body .cv-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 20px;
+}
+.cv-body .cv-skills li {
+  margin: 0;
+  color: inherit;
 }
 
-/* Download bar (web only) */
-.cv-actions {
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin-top: 8px;
+/* Web page frame */
+.cv-page {
+  width: min(100% - 48px, 1240px);
+  margin-inline: auto;
+  padding-top: clamp(56px, 7vw, 112px);
 }
-.cv-actions > span {
-  font-weight: 560;
-}
-.cv-downloads {
+.cv-get {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 8px 28px;
+  grid-column: -2 / -1;
+  margin-top: clamp(28px, 3vw, 40px);
 }
-.cv-alt {
+.cv-get .go {
+  margin: 0;
+}
+.cv .cv-get .go {
+  color: #fff;
+}
+.cv .cv-get a:not(.go) {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--ink, #1e1d19);
-  border-radius: 99px;
-  padding: 11px 20px;
-  font-size: 15px;
-  font-weight: 550;
-  letter-spacing: -0.2px;
-  transition: background 0.18s;
+  min-height: 48px;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
-.cv-alt:hover {
-  background: #ecebe4;
+.cv-get .go:hover {
+  color: #fff;
+  text-decoration: none;
 }
 
-@media screen and (max-width: 860px) {
+@media screen and (max-width: 760px) {
   .cv {
-    font-size: 16px;
-  }
-  .cv-job {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 22px 0 24px;
-  }
-  .cv-meta {
-    margin-bottom: 12px;
-  }
-  .cv-scope {
-    font-size: 16.5px;
-  }
-  .cv-brief .cv-meta {
-    margin-bottom: 6px;
-  }
-}
-@media screen and (max-width: 420px) {
-  .cv h1 {
-    font-size: 36px;
-  }
-  .cv-contact {
-    flex-direction: column;
-    font-size: 15px;
-  }
-  .cv-contact li::after {
-    display: none;
-  }
-  .cv-summary {
+    --cols: minmax(0, 1fr);
     font-size: 17px;
   }
-  .cv-downloads,
-  .cv-downloads a {
-    width: 100%;
-    justify-content: center;
+  .cv-page {
+    width: calc(100% - 40px);
   }
-  .cv a {
-    overflow-wrap: anywhere;
+  .cv :is(h1, .cv-role) {
+    font-size: clamp(36px, 11.4vw, 72px);
+  }
+  .cv-summary {
+    margin-top: 28px;
+  }
+  .cv-body .cv-skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cv-job {
+    row-gap: 16px;
+    padding: 26px 0 32px;
+  }
+  .cv-when span {
+    display: inline;
+  }
+  .cv-when span::before {
+    content: "· ";
+  }
+  .cv-earlier li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .cv-earlier b {
+    grid-column: 1 / -1;
   }
 }
 
-/* ---------- Print (PDF source and browser print) ----------
-   Single column with a header row per role: employer + title left, dates right.
-   Full measure keeps the résumé to two Letter pages and avoids grid fragmentation. */
+/* Two Letter pages, set on a 12.4pt line */
 @page {
   size: Letter;
-  margin: 0.45in 0.5in 0.42in;
+  margin: 0.5in 0.65in 0.36in;
 }
 @media print {
   .cv-print {
     margin: 0;
     background: #fff;
   }
-  .cv-actions {
+  .bar,
+  .end,
+  .cv-get,
+  .skip {
     display: none !important;
   }
-  .cv {
-    max-width: none;
+  .cv-page {
+    width: auto;
     padding: 0;
-    font-size: 8.6pt;
-    line-height: 1.3;
-    letter-spacing: 0;
-    color: #1e1d19;
   }
-  .cv a {
-    text-decoration: none;
+  .cv {
+    --cols: 1.93in minmax(0, 1fr);
+    --gutter: 0.2in;
+    print-color-adjust: exact;
+    font-size: 9.1pt;
+    font-weight: 430;
+    word-spacing: -0.01em;
+    line-height: 12.4pt;
+    letter-spacing: -0.004em;
   }
-  .cv-head {
-    padding: 0 0 8pt;
+  .cv-name {
+    margin-bottom: 14pt;
   }
-  .cv h1 {
-    font-size: 21pt;
-    line-height: 1;
-    letter-spacing: -0.035em;
-  }
-  .cv-role {
-    margin-top: 3pt;
-    font-size: 10.5pt;
-    font-weight: 540;
+  .cv :is(h1, .cv-role) {
+    font-size: 33pt;
+    line-height: 32pt;
+    letter-spacing: -0.028em;
   }
   .cv-contact {
-    margin-top: 4pt;
-    font-size: 8.4pt;
+    font-size: 8.2pt;
+    line-height: 14.4pt;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
   }
   .cv-summary {
-    max-width: none;
-    margin-top: 8pt;
-    font-size: 9.1pt;
-    line-height: 1.38;
-    letter-spacing: 0;
-    color: #2b2a26;
+    font-size: 10.6pt;
+    line-height: 14.6pt;
+    letter-spacing: -0.012em;
   }
   .cv-sec {
-    padding-top: 5pt;
-    margin-top: 2pt;
-    border-top-width: 0.75pt;
+    margin-top: 12pt;
   }
   .cv h2 {
-    font-size: 7.2pt;
-    letter-spacing: 0.12em;
-    margin-bottom: 0;
+    padding-bottom: 6pt;
+    font-size: 13pt;
+    line-height: 14pt;
+    letter-spacing: -0.03em;
     break-after: avoid;
   }
-  .cv-job,
-  .cv-brief {
-    display: block;
-    padding: 5pt 0 5.5pt;
-  }
-  .cv-brief {
-    padding: 4pt 0 4.5pt;
-  }
-  .cv-job + .cv-job {
+  .cv-job {
+    padding: 6.5pt 0 7.5pt;
     border-top-width: 0.5pt;
+    break-inside: avoid;
   }
-  .cv-meta {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    column-gap: 6pt;
-    margin: 0 0 1.5pt;
-    break-after: avoid;
+  .cv h2 + .cv-job {
+    border-top-width: 0.75pt;
+  }
+  .cv-job.cv-turn {
+    break-before: page;
+    border-top: 0.75pt solid var(--ink);
   }
   .cv h3 {
-    font-size: 9.8pt;
-    letter-spacing: -0.01em;
+    font-size: 11.5pt;
+    line-height: 12.4pt;
+    letter-spacing: -0.022em;
   }
   .cv-title {
-    margin: 0;
+    margin-top: 1.5pt;
     font-size: 9.2pt;
-    font-weight: 520;
-  }
-  .cv-title::before {
-    content: "/";
-    margin-right: 6pt;
-    color: #a9a8a0;
-    font-weight: 400;
+    line-height: 12.4pt;
   }
   .cv-when {
-    margin: 0 0 0 auto;
-    font-size: 8.3pt;
+    margin-top: 1.5pt;
+    font-size: 8.8pt;
+    line-height: 12.4pt;
   }
-  .cv-scope,
-  .cv-brief .cv-scope,
-  .cv-end p {
-    max-width: none;
-    font-size: 8.6pt;
-    line-height: 1.3;
-  }
-  .cv-scope {
-    font-weight: 460;
-    color: #1e1d19;
-    break-after: avoid;
-  }
-  .cv-body ul {
-    max-width: none;
-    margin-top: 2.5pt;
-  }
-  .cv-body li {
-    padding-left: 0.95em;
-    color: #3a3934;
-    break-inside: avoid;
+  .cv-body > ul {
+    margin-top: 4.5pt;
   }
   .cv-body li + li {
-    margin-top: 1.5pt;
+    margin-top: 2.6pt;
   }
-  .cv-body li::before {
-    top: 0.66em;
-    height: 0.75pt;
+  .cv-body .cv-skills {
+    gap: 2.6pt 0.2in;
   }
-  .cv-brief {
-    break-inside: avoid;
-  }
-  /* Education and skills: label beside text */
-  .cv-end .cv-job {
-    display: grid;
-    grid-template-columns: 0.75in minmax(0, 1fr);
-    padding: 3.5pt 0;
-  }
-  .cv-end h3 {
-    font-size: 8.6pt;
-  }
-  .cv-end .cv-body p {
-    display: inline;
-  }
-  .cv-end .cv-body p + p::before {
-    content: "·";
-    margin: 0 0.7em;
-    color: #a9a8a0;
-  }
-  /* Name and headline share one baseline */
-  .cv h1,
-  .cv-role {
-    display: inline-block;
-    vertical-align: baseline;
-  }
-  .cv-role {
-    margin: 0 0 0 9pt;
-  }
-  /* Short closing sections stay whole so a heading never strands at a page foot */
-  .cv-sec:not(:first-of-type),
   .cv-end {
     break-inside: avoid;
   }

@@ -158,7 +158,7 @@ if (slides.length) {
 
 // Let a presenter inspect the original evidence without losing the slide.
 for (const image of all(
-  ".v-board > img, .v-kit > img, .compare img, .concepts img, .sponsor-proof img, .shipped-prompt img, .proofs img, .duet img, .product-shot"
+  ".v-board > img, .v-kit > img, .compare img, .concepts img, .sponsor-proof img, .shipped-prompt img, .proofs img, .duet img, .product-shot, .iter-img > img"
 )) {
   const open = document.createElement("button");
   open.className = "enlarge";
