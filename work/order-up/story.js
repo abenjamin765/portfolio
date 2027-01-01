@@ -8,7 +8,7 @@ const A = "/assets/order-up/";
 
 /* ---------- Props ---------- */
 const img = (src, c = "") => `<img class="${c}" src="${src}" alt="" draggable="false">`;
-const STEPS = stops.filter((s) => s.matches(".step")).map((s) => s.dataset.push);
+const list = (n) => [...stops[n].querySelectorAll("li")], STEPS = list(1).map((l) => l.textContent);
 const roll = (to, from) => `<span class="roll"><span>${to}</span><span>${from}</span></span>`;
 const cross = '<svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg>';
 const first = `<div class="old"><header><i></i>First app</header><div class="void"><p class="r"><span>Order 2047</span><span>Counter 3</span></p><p class="r"><span>6 light bulbs</span><span>$300.00</span></p><p class="r t"><span>Total</span><span>$300.00</span></p></div><b class="stamp">Canceled</b></div>`;
@@ -17,50 +17,73 @@ const slip = '<div class="paper"><div class="receipt slip"><p><span>Order 2047</
 const long = `<div class="paper"><div class="receipt long"><p class="top"><span>Order 2047</span><span>Counter 3</span></p><p class="top"><span>6 light bulbs</span><span>$300.00</span></p><ol>${STEPS.map((s, i) => `<li><span>${i + 1}</span>${s}</li>`).join("")}</ol><p class="tally"><span>New total</span><span>$290.00</span></p></div></div>`;
 const night = (lit) => `<div class="lamp">${lit ? "<i></i>" : ""}${img(A + `night-${lit ? "on" : "off"}.webp`, lit ? "" : "off")}</div>`;
 const line = (cost, dots) => `<div class="item">${img(A + "led-off.webp", "thumb")}<p><small>SKU #1001534130</small><b>Philips</b> Hue Smart Wireless Light Bulb</p><p>${cost}</p>${dots}</div>`;
-const panel = `<div class="ui panel"><div><header><span>Order 2047</span><span>Total ${roll("$290.00", "$300.00")}</span></header>${line(`<b>$50.00</b> each<small>Qty ${roll("5", "6")}</small>`, '<button class="more" data-at="11" aria-label="Open the menu for the bulbs"></button>')}${line("<s>$50.00</s> <b>$40.00</b> each<em>$10.00 discount (Damaged)</em>", '<i class="more"></i>')}</div></div>`;
-const cell = (label, to, from, say, play) => `<div>${label}${play ? `<button data-at="12" aria-label="${say}">${roll(to, from)}</button>` : `<span>${from}</span>`}</div>`;
-const sheet = (play) => `<div class="ui sheet"><h4>Apply markdown</h4>${play ? `<span class="x">${cross}</span>` : `<button class="x" data-at="10" aria-label="Close the pop-up">${cross}</button>`}<div class="grid"><div>Reason for Markdown<span>6 - Damaged<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></div><div>Qty (of 6)<span>1</span></div>${cell("Percent off", "20%", "0%", "Take 20 percent off", play)}${cell("Dollars off", "$10.00", "$0.00", "Take 10 dollars off", play)}${cell("New price", "$40.00", "$50.00", "Set the price to 40 dollars", play)}</div><div class="foot"><span>Cancel</span>${play ? '<button data-at="13">Apply</button>' : "<span>Apply</span>"}</div></div>`;
+const rows = (play) => line(`<b>$50.00</b> each<small>Qty ${roll("5", "6")}</small>`, play ? '<button class="more" data-at="6" data-q="0" aria-label="Open the menu for the bulbs"></button>' : '<i class="more"></i>') + line("<s>$50.00</s> <b>$40.00</b> each<em>$10.00 discount (Damaged)</em>", '<i class="more"></i>');
+const panel = `<div class="ui panel"><div><header><span>Order 2047</span><span>Total $300.00</span></header>${rows()}</div></div>`;
+const cell = (label, to, from, say, play) => `<div>${label}${play ? `<button data-at="6" data-q="1" aria-label="${say}">${roll(to, from)}</button>` : `<span>${from}</span>`}</div>`;
+const sheet = (play) => `<div class="ui sheet"><h4>Apply markdown</h4>${play ? `<span class="x">${cross}</span>` : `<button class="x" data-at="4" aria-label="Close the pop-up">${cross}</button>`}<div class="grid"><div>Reason for Markdown<span>6 - Damaged<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></div><div>Qty (of 6)<span>1</span></div>${cell("Percent off", "20%", "0%", "Take 20 percent off", play)}${cell("Dollars off", "$10.00", "$0.00", "Take 10 dollars off", play)}${cell("New price", "$40.00", "$50.00", "Set the price to 40 dollars", play)}</div><div class="foot"><span>Cancel</span>${play ? '<button data-at="6" data-q="2">Apply</button>' : "<span>Apply</span>"}</div></div>`;
 
-/* ---------- Scenes ---------- */
+const app = `<div class="ui app"><header><b>Order 2047</b><span>Counter 3</span></header><div class="lines"><div class="rows"><div>${rows(1)}</div></div><div class="add">Add an item</div><div class="fly">${sheet(1)}</div></div><aside><h4>Order summary</h4><p><span>6 items</span><span>$300.00</span></p><p class="cut"><span>Markdown</span><span>−$10.00</span></p><p class="sum-t"><span>Total</span><span>${roll("$290.00", "$300.00")}</span></p><div class="place">Place order</div></aside></div>`;
+const todo = `<div class="todo">${STEPS.map((s, i) => `<button data-at="1" data-q="${i}"><i>${i + 1}</i>${s}</button>`).join("")}</div>`;
+// The four layouts, drawn small: the order on the left, its total on the right
+const bits = "<u></u><u></u>", bulb = img("/assets/bulb.webp"), total = (x = "") => `<div class="m-t">${x}<u></u><b>$300</b></div>`, item = `<div class="m-i">${bulb}<span>${bits}</span><b>6</b></div>`;
+const form = `<h5>Markdown</h5><em></em><em></em><strong></strong>`;
+const minis = [`${item}${total()}<div class="m-p modal">${form}</div>`, `<div class="m-p full">${bulb}${form}</div>`, `${item}${total("<h5>Markdown</h5><em></em><em></em>")}`, `${item}${total()}<div class="m-p by">${form}</div>`];
+const fact = (l) => l.querySelector("b").outerHTML + `<span>${[...l.childNodes].slice(1).map((n) => n.textContent).join("").trim()}</span>`;
+const ask = `<div class="ui limit"><p><span>Markdown</span><b class="amt">$45.00</b></p><input type="range" min="10" max="100" step="5" value="45" aria-label="Markdown amount"><div class="say"><span>No manager needed</span><strong>Apply</strong></div></div>`;
+const gain = (l) => { const [was, now] = [...l.querySelectorAll("span")].map((s) => s.textContent), { part, big = now } = l.dataset;
+  return `<div class="gain"><span>${l.querySelector("b").textContent}</span><b>${big}</b><p><i>Before</i><u><s style="width:100%"></s></u><i>${was}</i></p><p class="now"><i>After</i><u><s style="width:${part}%"></s></u><i>${now}</i></p></div>`; };
+
+/* ---------- Screens ---------- */
 const CREAM = "#faf7ee", PEACH = "#ffd6b8";
-const HEAT = ["#fff3e8", "#ffe6d2", "#ffd3b2", "#ffbb8a", "#ff9f5e", "#ff8233", "#f96302"]; // each old step feels hotter than the last
+const HEAT = ["#fff3e8", "#ffe6d2", "#ffd3b2", "#ffbb8a", "#ff9f5e", "#ff8d45", "#ff7a26", "#f96302"]; // each old step feels hotter than the last
 const word = (y, w, x = 0, o = {}) => ({ y, w, x, ...o });
-const step = (i) => ({ bg: HEAT[i], push: [[-420, 250], [0, 305]] });
 const SCENES = [
-  { bg: PEACH, d: word(-215, 1000), m: word(-205, 340), push: [[0, 25], [0, 0]] },
-  ...HEAT.map((_, i) => step(i)),
-  { bg: "#000000", d: word(110, 1300), m: word(75, 340), push: [[0, 330], [0, 262]] },
-  { bg: CREAM, d: word(0, 590, -80, { left: 1, fs: 84 }), m: word(-245, 350) },
+  { bg: PEACH, d: word(-235, 1000), m: word(-252, 340), push: [[0, 10], [0, -96]] },
+  { get bg() { return HEAT[done[1]]; }, d: word(-350, 1400, 0, { fs: 74 }), m: word(-332, 340, 0, { fs: 34 }) },
+  { bg: "#000000", d: word(120, 1300), m: word(85, 350), push: [[0, 340], [0, 290]] },
+  { bg: CREAM, d: word(0, 600, -80, { left: 1, fs: 84 }), m: word(-245, 352, 0, { fs: 38 }) },
   { bg: CREAM, d: word(-290, 1100, 0, { fs: 74 }), m: word(-245, 350) },
-  { bg: CREAM, d: word(-280, 1100, 0, { fs: 74 }), m: word(-250, 350) },
-  { bg: CREAM, d: word(-280, 1100, 0, { fs: 74 }), m: word(-250, 350) },
-  { bg: CREAM, d: word(-280, 1100, 0, { fs: 74 }), m: word(-250, 350) },
-  { bg: CREAM, d: word(-280, 1000, 0, { fs: 74 }), m: word(-215, 356, 0, { fs: 36 }) },
+  { bg: CREAM, d: word(-270, 1100, 0, { fs: 74 }), m: word(-268, 350) },
+  { bg: CREAM, d: word(-345, 1300, 0, { fs: 74 }), m: word(-290, 350, 0, { fs: 36 }) },
+  { bg: CREAM, d: word(-215, 1000, 0, { fs: 84 }), m: word(-195, 352) },
   { bg: "#ffffff", d: word(-240, 1200), m: word(-235, 356) },
-  { bg: PEACH, d: word(-215, 1250), m: word(-185, 352), push: [[0, 5], [0, 0]] },
+  { bg: PEACH, d: word(-285, 1300, 0, { fs: 84 }), m: word(-290, 352, 0, { fs: 36 }), push: [[0, 340], [0, 338]] },
 ];
+// Two screens hold a job the reader does in place. done = how many presses each has had.
+const done = { 1: 0, 6: 0 }, LEN = { 1: 7, 6: 3 };
 
 /* ---------- Things ---------- */
-const span = (a, b, pose) => Object.fromEntries(Array.from({ length: b - a + 1 }, (_, i) => [a + i, pose])); // hold a pose from scene a to b
-const K = { k: 1 }, KD = { k: 1, d: 1 };
+const at = (n, d, m, far = 1000) => ({ d: { [n - 1]: [d[0], d[1] + far, d[2], 1], [n]: [...d, 1], [n + 1]: [d[0], d[1] - far, d[2], 1] }, m: { [n - 1]: [m[0], m[1] + far * .85, m[2], 1], [n]: [...m, 1], [n + 1]: [m[0], m[1] - far * .85, m[2], 1] } }); // comes up from below, leaves above
+const grid = (i) => [(i % 3 - 1), i > 2];
 const THINGS = [
-  { html: img("/assets/cards/hat.svg", "hat"), foot: 1, d: { 0: [0, -165, .8, 1], 1: [0, 500, .8, 1], 15: [0, 500, .9, 1], 16: [0, -175, .85, 1] }, m: { 0: [0, -80, .38, 1], 1: [0, 200, .38, 1], 15: [0, 200, .4, 1], 16: [0, -84, .4, 1] } },
-  ...STEPS.map((_, i) => ({ html: `<div class="num">${i + 1}</div>`,
-    d: { [i]: [-420, 900, .7, 0, 8], [i + 1]: [-420, -90, .72 + i * .11, 1], [i + 2]: [-420, -900, .9, 0, -6] },
-    m: { [i]: [0, 800, .5, 0, 8], [i + 1]: [0, -235, .5 + i * .06, 1], [i + 2]: [0, -700, .7, 0, -6] } })),
-  { html: slip, d: { 0: [330, 900, .92, 1], 1: [330, -50, .92, 1], ...span(2, 5, [330, 200, .92, 1]), 6: [330, 1000, .92, 1, 7] }, m: { 0: [0, 700, .46, 1], 1: [0, 30, .46, 1], ...span(2, 5, [0, 152, .46, 1]), 6: [0, 700, .46, 1, 7] } },
-  { html: first, d: { 0: [330, 900, 1, 1], 1: [330, -30, 1, 1], 2: [330, -140, 1, 1], 3: [330, -140, 1, 1, 0, K], 4: [330, -900, 1, 1, -5, K] }, m: { 0: [0, 700, .52, 1], 1: [0, 40, .52, 1], 2: [0, -5, .52, 1], 3: [0, -5, .52, 1, 0, K], 4: [0, -700, .52, 1, -5, K] } },
-  { html: second, d: { 3: [1500, -140, 1, 1], 4: [330, -140, 1, 1], 5: [330, -140, 1, 1], 6: [330, -30, 1, 1, 0, K], 7: [330, -30, 1, 1, 0, KD], 8: [330, -900, 1, 1, -5, KD] }, m: { 3: [500, -5, .52, 1], 4: [0, -5, .52, 1], 5: [0, -5, .52, 1], 6: [0, 40, .52, 1, 0, K], 7: [0, 40, .52, 1, 0, KD], 8: [0, -700, .52, 1, -5, KD] } },
-  { html: '<div class="beam"></div>', d: { 3: [330, 235, 1, 0], 4: [330, 235, 1, 1], 5: [330, 345, 1, 0] }, m: { 3: [0, 170, .5, 0], 4: [0, 170, .5, 1], 5: [0, 225, .5, 0] } },
-  ...Array.from({ length: 6 }, (_, i) => ({ html: night(i !== 3), d: { 7: [(i - 2.5) * 205, -1000, .33, 1], 8: [(i - 2.5) * 205, -205, .33, 1], 9: [(i - 2.5) * 205, -1000, .33, 1] }, m: { 7: [(i % 3 - 1) * 112, -900 + (i > 2) * 150, .2, 1], 8: [(i % 3 - 1) * 112, i > 2 ? -112 : -262, .2, 1], 9: [(i % 3 - 1) * 112, -900 + (i > 2) * 150, .2, 1] } })),
-  { html: img(A + "sketch-l.webp", "shelf"), side: -1, d: { 8: [-260, 0, 1, 1], 9: [70, 0, 1, 1], ...span(10, 14, [-40, 0, 1, 1]), 15: [-300, 0, 1, 1] }, m: { 8: [-180, 235, .72, 1], 9: [-88, 235, .72, 1], ...span(10, 14, [-150, 60, .72, .6]), 15: [-220, 60, .72, .6] } },
-  { html: img(A + "sketch-r.webp", "shelf"), side: 1, d: { 8: [260, 0, 1, 1], 9: [-60, 0, 1, 1], ...span(10, 14, [60, 0, 1, 1]), 15: [300, 0, 1, 1] }, m: { 8: [180, 235, .72, 1], 9: [72, 235, .72, 1], ...span(10, 14, [150, 60, .72, .6]), 15: [220, 60, .72, .6] } },
-  { html: long, d: { 8: [-330, 1000, .58, 1, 4], 9: [-330, 0, .58, 1, -3], 10: [-330, -1000, .58, 1, -8] }, m: { 8: [0, 800, .31, 1, 6], 9: [0, 150, .31, 1, 3], 10: [0, -800, .31, 1, -6] } },
-  { html: panel, d: { 9: [0, 800, 1, 1], 10: [0, 130, 1, 1], 11: [0, 130, 1, 1], 12: [-244, 110, .86, 1], 13: [-244, 110, .86, 1], 14: [0, 120, 1, 1, 0, K], 15: [0, 900, 1, 1, 0, K] }, m: { 9: [0, 700, 1, 1], 10: [0, 25, .97, 1], 11: [0, 25, .97, 1], 12: [0, -50, .97, 1], 13: [0, -50, .97, 1], 14: [0, 85, .97, 1, 0, K], 15: [0, 700, .97, 1, 0, K] } },
-  { html: sheet(), d: { 9: [-60, 1000, 1, 1, 4], 10: [-60, 180, 1, 1, -1.5], 11: [-60, 1000, .9, 1, 9] }, m: { 9: [0, 800, .66, 1, 5], 10: [0, 75, .66, 1, -2], 11: [0, 800, .66, 1, 10] } },
-  { html: sheet(1), d: { 11: [455, 120, .1, 0], 12: [459, 139, .86, 1], 13: [459, 139, .86, 1, 0, K], 14: [100, 230, .2, 0, 0, K] }, m: { 11: [150, 20, .1, 0], 12: [0, 200, .66, 1], 13: [0, 200, .66, 1, 0, K], 14: [60, 130, .15, 0, 0, K] } },
-  ...Array.from({ length: 6 }, (_, i) => ({ html: `<div class="priced${i === 5 ? " one" : ""}">${img("/assets/bulb.webp")}${i === 5 ? roll("$40", "$50") : "$50"}</div>`, d: { 14: [(i - 2.5) * 226, 900, .84, 1], 15: [(i - 2.5) * 226, 150, .84, 1, 0, K], 16: [(i - 2.5) * 226, -900, .84, 1, 0, K] }, m: { 14: [(i % 3 - 1) * 116, 700 + (i > 2) * 150, .4, 1], 15: [(i % 3 - 1) * 116, i > 2 ? 235 : 80, .4, 1, 0, K], 16: [(i % 3 - 1) * 116, -800 + (i > 2) * 150, .4, 1, 0, K] } })),
+  { html: img("/assets/cards/hat.svg", "hat"), foot: 1, d: { 0: [0, -165, .8, 1], 1: [0, 500, .8, 1] }, m: { 0: [0, -80, .38, 1], 1: [0, 200, .38, 1] } },
+  ...list(0).map((l, i) => ({ html: `<div class="fact">${fact(l)}</div>`, d: { 0: [i ? 555 : -545, 270, 1, 1], 1: [i ? 555 : -545, 1000, 1, 1] }, m: { 0: [i ? 94 : -94, 15, 1, 1], 1: [i ? 94 : -94, 700, 1, 1] } })),
+  { job: 1, html: '<div class="job"></div>', ...at(1, [0, 0, 1], [0, 0, 1]) },
+  ...Array.from({ length: 6 }, (_, i) => ({ html: night(i !== 3), d: { 1: [(i - 2.5) * 205, -1000, .33, 1], 2: [(i - 2.5) * 205, -205, .33, 1], 3: [(i - 2.5) * 205, -1000, .33, 1] }, m: { 1: [grid(i)[0] * 112, -900 + grid(i)[1] * 150, .2, 1], 2: [grid(i)[0] * 112, -272 + grid(i)[1] * 150, .2, 1], 3: [grid(i)[0] * 112, -900 + grid(i)[1] * 150, .2, 1] } })),
+  ...[-1, 1].map((s) => ({ html: img(A + `sketch-${s < 0 ? "l" : "r"}.webp`, "shelf"), side: s,
+    d: { 2: [s * 260, 0, 1, 1], 3: [s < 0 ? 70 : -60, 0, 1, 1], 4: [s * 50, 0, 1, 1], 5: [s * 300, 0, 1, 1], 6: [s * 90, 0, 1, 1], 7: [s * 10, 0, 1, 1], 8: [s * 300, 0, 1, 1] },
+    m: { 2: [s * 180, 235, .72, 1], 3: [s < 0 ? -88 : 72, 235, .72, 1], 4: [s * 150, 60, .72, .6], 5: [s * 220, 60, .72, .6], 6: [s * 220, 60, .72, .6], 7: [s * 110, 235, .72, 1], 8: [s * 220, 235, .72, 1] } })),
+  { html: long, d: { 2: [-330, 1000, .58, 1, 4], 3: [-330, 0, .58, 1, -3], 4: [-330, -1000, .58, 1, -8] }, m: { 2: [0, 800, .31, 1, 6], 3: [0, 165, .31, 1, 3], 4: [0, -800, .31, 1, -6] } },
+  { html: panel, ...at(4, [0, 130, 1], [0, 25, .97], 850) },
+  { html: sheet(), d: { 3: [-60, 1000, 1, 1, 4], 4: [-60, 180, 1, 1, -1.5], 5: [-60, 1000, .9, 1, 9] }, m: { 3: [0, 800, .66, 1, 5], 4: [0, 75, .66, 1, -2], 5: [0, 800, .66, 1, 10] } },
+  ...list(5).map((l, i) => ({ html: `<div class="try${i === 3 ? " won" : ""}"><div class="mini">${minis[i]}</div>${fact(l)}</div>`, ...at(5, [(i - 1.5) * 370, 130, 1], [i % 2 ? 92 : -92, i > 1 ? 255 : 20, .52]) })),
+  { job: 6, html: '<div class="job"></div>', ...at(6, [0, 42, .9], [0, 24, 1]) },
+  { html: ask, ...at(7, [0, 165, 1], [0, 105, .56]) },
+  ...Array.from({ length: 6 }, (_, i) => { const x = (i - 2.5) * 226, [c, low] = grid(i), K = { k: 1 }; return { html: `<div class="priced${i === 3 ? " one" : ""}">${bulb}${i === 3 ? roll("$40", "$50") : "$50"}</div>`, d: { 7: [x, 900, .84, 1], 8: [x, 150, .84, 1, 0, K], 9: [x, -900, .84, 1, 0, K] }, m: { 7: [c * 116, 700 + low * 150, .4, 1], 8: [c * 116, low ? 235 : 80, .4, 1, 0, K], 9: [c * 116, -800 + low * 150, .4, 1, 0, K] } }; }),
+  ...list(9).map((l, i) => ({ html: gain(l), ...at(9, [(i - 1) * 440, 60, 1], [0, i * 146 - 110, 1]) })),
 ];
+// What moves inside each job, one pose per press
+const hold = (...runs) => runs.flatMap(([n, p]) => Array(n).fill(p)), IN = { k: 1 };
+const JOBS = {
+  1: [
+    { html: todo, d: hold([8, [-400, 75, 1, 1]]), m: hold([8, [0, 208, 1, 1]]) },
+    { html: slip, d: hold([1, [360, -30, .92, 1]], [4, [360, 205, .92, 1]], [3, [360, 1000, .92, 1, 7]]), m: hold([1, [0, -150, .4, 1]], [4, [0, -50, .4, 1]], [3, [0, 800, .4, 1, 7]]) },
+    { html: first, d: hold([1, [360, 0, 1, 1]], [1, [360, -75, 1, 1]], [1, [360, -75, 1, 1, 0, IN]], [5, [360, -1000, 1, 1, -5, IN]]), m: hold([1, [0, -150, .44, 1]], [1, [0, -180, .44, 1]], [1, [0, -180, .44, 1, 0, IN]], [5, [0, -800, .44, 1, -5, IN]]) },
+    { html: second, d: hold([3, [1500, -75, 1, 1]], [2, [360, -75, 1, 1]], [1, [360, 0, 1, 1, 0, IN]], [2, [360, 0, 1, 1, 0, { k: 1, d: 1 }]]), m: hold([3, [500, -180, .44, 1]], [2, [0, -180, .44, 1]], [1, [0, -150, .44, 1, 0, IN]], [2, [0, -150, .44, 1, 0, { k: 1, d: 1 }]]) },
+    { html: '<div class="beam"></div>', d: hold([3, [360, 150, 1, 0]], [1, [360, 240, 1, 1]], [4, [360, 340, 1, 0]]), m: hold([3, [0, -70, .44, 0]], [1, [0, -32, .44, 1]], [4, [0, 5, .44, 0]]) },
+  ],
+  6: [{ html: app, d: hold([4, [0, 0, 1, 1]]), m: hold([4, [0, 0, 1, 1]]) }],
+};
 
 /* ---------- The stage ---------- */
 const mix = (a, b, t) => a + (b - a) * t, clamp = (v) => Math.min(1, Math.max(0, v)), ease = (t) => t * t * (3 - 2 * t);
@@ -74,17 +97,32 @@ function track(poses) {
   return at.map((p) => (p ? (last = p) : (last = { ...last, o: 0 })));
 }
 // Buttons speak for themselves; the rest of the picture is described by the words in the page
-const quiet = (e) => { if (e.matches("button")) return; if (e.querySelector("button")) [...e.children].forEach(quiet); else e.ariaHidden = "true"; };
+const quiet = (e) => { if (e.matches("button, input")) return; if (e.querySelector("button, input")) [...e.children].forEach(quiet); else e.ariaHidden = "true"; };
 const element = (html) => { const e = document.createElement("div"); e.className = "el"; e.innerHTML = html; return e; };
 
 let phone, k, W, foot, parts, words, unit, place = 0;
 const next = document.createElement("button");
 next.className = "next"; next.ariaLabel = "Next"; next.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9.500 6 6 6-6"/></svg>';
 
+const jobs = {};
+function pose(n) { // show a job after its latest press; CSS does the moving
+  jobs[n].e.dataset.q = done[n];
+  for (const { e, poses } of jobs[n].inner) { const [x, y, s, o, r = 0, v = {}] = poses[done[n]]; e.style.cssText = `transform:translate(${x}px,${y}px) rotate(${r}deg) scale(${s});opacity:${o};--k:${v.k || 0};--d:${v.d || 0}`; }
+  jobs[n].e.querySelectorAll(".todo button").forEach((b, i) => b.classList.toggle("past", i < done[n]));
+}
+function rule(e, dial) {
+  const v = +dial.value, ok = v < 50, [say, act] = e.querySelector(".say").children;
+  e.querySelector(".amt").textContent = `$${v}.00`; say.textContent = ok ? "No manager needed" : "Needs a manager"; act.textContent = ok ? "Apply" : "Send for approval";
+  e.firstElementChild.classList.toggle("over", !ok); dial.style.setProperty("--at", (v - 10) / 90); dial.ariaValueText = `$${v}, ${say.textContent}`;
+}
+
 function build() {
   pin.className = "pin" + (phone ? " phone" : ""); pin.replaceChildren(); unit = document.createElement("div"); unit.className = "unit"; pin.append(unit, next);
   parts = THINGS.map((t) => {
-    const e = element(t.html); unit.append(e); quiet(e.firstElementChild);
+    const e = element(t.html); unit.append(e);
+    if (t.job) { const inner = JOBS[t.job].map((m) => { const c = element(m.html); e.firstElementChild.append(c); return { e: c, poses: phone ? m.m : m.d }; }); jobs[t.job] = { e: e.firstElementChild, inner }; pose(t.job); }
+    quiet(e.firstElementChild);
+    const dial = e.querySelector("input"); if (dial) { dial.oninput = () => rule(e, dial); rule(e, dial); }
     const buttons = [...e.querySelectorAll("button")].map((b) => { b.disabled = true; b.onclick = (ev) => press(ev, b); return b; });
     return { e, at: track(phone ? t.m : t.d), side: t.side || 0, foot: t.foot || 0, buttons };
   });
@@ -92,7 +130,7 @@ function build() {
     const out = [], w = phone ? s.m : s.d;
     if (w) {
       const e = element(`<div class="word${w.left ? " left" : ""}" aria-hidden="true" style="--w:${w.w}px${w.fs ? `;--fs:${w.fs}px` : ""}"><h2></h2><p></p></div>`), [h, p] = stops[i].children;
-      e.querySelector("h2").innerHTML = h.innerHTML; e.querySelector("p").innerHTML = p.innerHTML;
+      e.querySelector("h2").innerHTML = h.innerHTML; if (p.matches("p")) e.querySelector("p").innerHTML = p.innerHTML; else e.querySelector("p").remove();
       if (w.left) e.firstElementChild.style.transform = "translate(0,-50%)";
       unit.append(e); out.push({ e, x: w.x, y: w.y });
     }
@@ -116,11 +154,12 @@ function draw(p) {
     y.visibility = v.o < .004 ? "hidden" : ""; if (y.visibility) continue;
     y.opacity = v.o; y.transform = `translate(${v.x + q.side * W / 2}px,${v.y + q.foot * foot}px) rotate(${v.r}deg) scale(${v.s})`;
     for (const n in v) if (!BASE.has(n)) y.setProperty("--" + n, v[n]);
-    for (const b of q.buttons) { const live = now === +b.dataset.at; if (b.disabled === live) { b.disabled = !live; b.classList.toggle("live", live); } }
+    for (const b of q.buttons) { const n = +b.dataset.at, live = now === n && (!b.dataset.q || +b.dataset.q === done[n]); if (b.disabled === live) { b.disabled = !live; b.classList.toggle("live", live); } }
   }
   words.forEach((list, n) => { const d = p - n, o = clamp(1 - Math.abs(d) * 3.2); for (const w of list) {
     const y = w.e.style; y.visibility = o ? "" : "hidden"; y.opacity = o; y.transform = `translate(${w.x}px,${w.y - d * 90}px)`; if (w.b) w.b.disabled = n !== now; } });
-  next.hidden = !!SCENES[now].push || [10, 11, 12, 13].includes(now);
+  next.hidden = !!SCENES[now].push || now === 4 || done[now] < LEN[now];
+  for (const n in done) if (done[n] && Math.abs(p - n) > .98) { done[n] = 0; pose(n); } // ready to be done again
 }
 
 /* ---------- Moving through it ---------- */
@@ -132,25 +171,34 @@ addEventListener("scroll", () => { raf ||= requestAnimationFrame(paint); }, { pa
 function stop() { cancelAnimationFrame(moving); moving = 0; root.classList.remove("moving"); }
 function go(n, then) {
   stop(); target = Math.min(N, Math.max(0, n));
-  const from = scrollY, to = top() + target * page(), t0 = performance.now(), ms = calm.matches ? 0 : target > 1 && target < 9 ? 620 : 1100;
+  const from = scrollY, to = top() + target * page(), t0 = performance.now(), ms = calm.matches ? 0 : 1100;
   if (!ms) { scrollTo({ top: to, behavior: "instant" }); paint(); then?.(); return; }
   root.classList.add("moving"); // snapping would fight the animation
   const tick = (now) => { const t = clamp((now - t0) / ms); scrollTo({ top: mix(from, to, t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2), behavior: "instant" }); if (t < 1) moving = requestAnimationFrame(tick); else { stop(); paint(); then?.(); } };
   moving = requestAnimationFrame(tick);
 }
 const step1 = (d) => (moving ? target : Math.round(here())) + d;
+const focusNext = () => [...pin.querySelectorAll("button:not(:disabled)")].find((c) => !c.hidden && getComputedStyle(c).visibility === "visible")?.focus({ preventScroll: true });
+let after = 0;
+// One press of a job. The last old step sends the reader on; the last new one leaves the result to look at.
+function work(n, byKey) {
+  done[n]++; pose(n); pin.classList.add("warm"); draw(calm.matches ? place : here()); if (byKey) setTimeout(focusNext, 60);
+  clearTimeout(after); after = setTimeout(() => { pin.classList.remove("warm"); if (n === 1 && done[1] === LEN[1] && Math.round(here()) === 1) go(2, () => byKey && focusNext()); }, done[n] === LEN[n] ? 750 : 450);
+}
 function press(ev, b) {
   if (moving) return;
-  if (b.dataset.at === "12") parts.forEach((q) => q.buttons.forEach((c) => c.classList.toggle("chosen", c === b)));
   const byKey = ev.detail === 0; // someone on a keyboard keeps their place: focus moves to the next thing to press
-  go(step1(1), () => byKey && [...pin.querySelectorAll("button:not(:disabled)")].find((c) => !c.hidden && getComputedStyle(c).visibility === "visible")?.focus({ preventScroll: true }));
+  if (b.dataset.q) { if (b.dataset.q === "1" && b.dataset.at === "6") jobs[6].e.querySelectorAll(".grid button").forEach((c) => c.classList.toggle("chosen", c === b)); return work(+b.dataset.at, byKey); }
+  go(step1(1), () => byKey && focusNext());
 }
 next.onclick = (ev) => press(ev, next);
 for (const e of ["wheel", "touchstart"]) addEventListener(e, () => moving && stop(), { passive: true });
 addEventListener("keydown", (e) => {
   const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, " ": 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
-  if (!d || e.altKey || e.ctrlKey || e.metaKey || here() > N - .5 || (e.key === " " && e.target.closest("button, a"))) return;
-  e.preventDefault(); go(step1(e.key === " " && e.shiftKey ? -1 : d));
+  if (!d || e.altKey || e.ctrlKey || e.metaKey || here() > N - .5 || e.target.matches("input") || (e.key === " " && e.target.closest("button, a"))) return;
+  e.preventDefault();
+  const n = Math.round(here()); if (d > 0 && !moving && !e.shiftKey && done[n] < LEN[n]) return work(n); // the arrow does the next step, too
+  go(step1(e.key === " " && e.shiftKey ? -1 : d));
 });
 
 function size() {

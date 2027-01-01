@@ -2,8 +2,9 @@
    Without JavaScript the stops are plain headings and paragraphs. */
 .story{--hd:#f96302;--deep:#c73e00}
 .stop{padding:12vh 24px;text-align:center}
-.bar.over>a{white-space:nowrap}.stop.step{display:block}
+.bar.over>a{white-space:nowrap}
 .stop h1,.stop h2{font-size:var(--title);font-weight:650;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+.stop ul,.stop ol{width:fit-content;margin:28px auto 0;font-size:17px;line-height:1.7}
 .stop p{max-width:32em;margin:18px auto 0;font-size:var(--lead);line-height:1.4;text-wrap:balance}
 .js .bar.over{position:absolute;z-index:3;top:0;left:0;right:0}
 .js{scroll-snap-type:y mandatory}.js.moving{scroll-snap-type:none}
@@ -35,8 +36,23 @@
 .phone .push{height:64px;line-height:64px;padding:0 38px;font-size:22px}
 .pin .push:hover{background:#38383b}.pin .push.inv:hover{background:#e6e6ea}.push:active{scale:.96}
 
+.fact{width:330px;min-height:138px;text-align:left;font-size:25px;font-weight:470;line-height:1.36;text-wrap:balance}.fact b,.try>b{display:block;font-weight:680;letter-spacing:-.02em}
+.fact span{display:block;margin-top:4px;color:color-mix(in srgb,currentColor 80%,transparent)}
+.phone .fact{width:172px;min-height:82px;font-size:15px;line-height:1.34}
+
+/* Jobs the reader does in place: a press changes the numbers, these do the moving */
+@property --k{syntax:"<number>";inherits:true;initial-value:0}
+@property --d{syntax:"<number>";inherits:true;initial-value:0}
+.job{width:0;height:0}.job>.el{transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .3s,--k .45s,--d .45s}
+.pin.warm{transition:background .45s}
+.todo{width:620px}
+.pin .todo button{display:flex;align-items:center;gap:30px;width:100%;height:82px;padding:0 34px;font-size:34px;font-weight:620;letter-spacing:-.02em;text-align:left;color:#161617;transition:background .25s,color .25s,opacity .25s}
+.todo i{width:30px;font-style:normal;font-weight:560;opacity:.62}
+.pin .todo .past{opacity:.66;text-decoration:line-through;text-decoration-thickness:2px}.todo .past i{text-decoration:none}
+.pin .todo .live{background:#1c1c1e;color:#fff;animation:none;box-shadow:0 10px 30px #0002!important}.pin .todo .live:hover{background:#38383b}
+.phone .todo{width:330px}.pin.phone .todo button{height:47px;gap:16px;padding:0 20px;font-size:20px}.phone .todo i{width:16px}
+
 /* The old way */
-.num{font-size:400px;font-weight:680;letter-spacing:-.05em;line-height:.74;color:#161617}.phone .num{font-size:220px}
 .old{position:relative;width:640px;height:400px;background:#ececef;color:#2a2a2e;font:500 25px/1.3 Inter,Arial,sans-serif;letter-spacing:-.011em;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px #8e8e96,0 24px 60px #3a1a0033}
 .old header{display:flex;align-items:center;gap:12px;height:62px;padding:0 28px;background:#8e8e96;color:#fff;font-weight:620}
 .old header i{width:15px;height:15px;border:2px solid #ffffffb0}
@@ -88,6 +104,59 @@
 .phone .item .thumb{height:52px}.phone .item small{font-size:10.500px}.phone .item em{font-size:11px}
 .phone .more{width:32px;height:32px;position:relative}.phone .more::before{width:3px;height:3px;box-shadow:-5.500px 0 var(--dot),5.500px 0 var(--dot)}
 .phone button.more::after{content:"";position:absolute;inset:-8px}
+.app{width:1240px;height:500px;padding:28px;display:grid;grid-template:76px 1fr/1fr 330px;gap:0 28px;background:#f4f4f5;box-shadow:0 0 0 1px #0000000f,0 4px 10px #0000000a,0 40px 100px #0000002e;border-radius:4px;--k:0;transition:--k .5s}
+.job[data-q="3"] .app{--k:1}
+.app>header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:-28px -28px 28px;padding:0 32px;height:76px;background:#fff;border-bottom:1px solid #e4e4e7}.app>header b{font-size:29px;font-weight:640;letter-spacing:-.025em}.app>header span{color:#66666b}
+.lines{position:relative}.rows,.app aside{background:#fff;border-radius:4px;box-shadow:0 0 0 1px #0000000f}
+.rows>div{overflow:hidden;height:calc(136px + var(--k)*136px)}
+.add{display:flex;align-items:center;height:64px;margin-top:20px;padding:0 24px;border-radius:2px;background:#fff;box-shadow:inset 0 0 0 1.500px #c6c6cb;color:#6e6e73}
+.fly{position:absolute;z-index:1;top:152px;right:0;--k:0;opacity:0;visibility:hidden;transform:scale(.3);transform-origin:calc(100% - 54px) -14px;transition:transform .38s cubic-bezier(.2,.9,.25,1),opacity .2s,visibility .38s,--k .45s}
+.job[data-q="1"] .fly,.job[data-q="2"] .fly{opacity:1;visibility:visible;transform:none}.job[data-q="2"] .fly,.job[data-q="3"] .fly{--k:1}
+.fly::before{content:"";position:absolute;top:-11px;right:43px;width:22px;height:22px;background:#fff;rotate:45deg;box-shadow:-1px -1px 0 #0000001a}
+.app aside{align-self:start;padding:26px 28px 28px}.app aside h4{margin:0 0 18px;font-size:27px;font-weight:330;letter-spacing:-.02em}
+.app aside p{display:flex;justify-content:space-between;line-height:44px}.app .cut{height:calc(var(--k)*44px);overflow:hidden;opacity:var(--k);color:#2a7336}
+.app .sum-t{margin-top:12px;padding-top:12px;border-top:1px solid #e0e0e3;font-size:26px;font-weight:660;letter-spacing:-.02em}
+.place{display:grid;place-items:center;height:60px;margin-top:20px;border-radius:2px;background:#1c1c1e;color:#fff;font-weight:640}
+.phone .app{width:364px;height:374px;padding:12px;grid-template:60px auto 1fr/1fr;gap:0}
+.phone .app>header{grid-row:1;height:48px;margin:-12px -12px 12px;padding:0 16px;font-size:13px}.phone .app>header b{font-size:18px}
+.phone .rows>div{height:calc(80px + var(--k)*80px)}.phone .add{height:44px;margin-top:10px;padding:0 16px;font-size:14px}
+.phone .fly{top:90px;width:540px;transform:scale(.2);transform-origin:calc(100% - 26px) -10px}.phone .fly{right:0}
+.phone .job[data-q="1"] .fly,.phone .job[data-q="2"] .fly{transform:scale(.63);transform-origin:100% 0}.phone .fly::before{right:29px}
+.phone .app aside{display:grid;grid-row:2;margin-bottom:10px;grid-template-columns:1fr auto;align-items:center;padding:12px 16px;font-size:14px}.phone .app aside h4,.phone .app aside p:not(.sum-t){display:none}
+.phone .app .sum-t{margin:0;padding:0;border:0;gap:10px;justify-content:start;font-size:18px}.phone .place{height:40px;margin:0;padding:0 18px;font-size:14px}
+
+/* Four layouts */
+.try{width:330px;text-align:left;font-size:25px;line-height:1.36}.try>span{color:#5c5c61}.try>b{margin-top:22px}
+.mini{position:relative;display:grid;grid-template-columns:1fr 104px;gap:12px;align-items:start;height:260px;padding:14px;background:#fff;border-radius:4px;box-shadow:0 0 0 1px #0000001a,0 14px 40px #00000014;overflow:hidden;font:640 19px/1.2 Inter,Arial,sans-serif;letter-spacing:-.02em}
+.won .mini{box-shadow:0 0 0 4px var(--hd),0 18px 50px #f9630233}
+.mini u{display:block;height:7px;margin:5px 0;border-radius:2px;background:#dcdce0}.mini u+u{width:62%}
+.m-i{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;height:76px;padding:0 10px 0 4px;box-shadow:0 0 0 1px #e0e0e3}.mini img{width:44px;height:44px}
+.m-t{padding:10px;box-shadow:0 0 0 1px #e0e0e3}.m-t b{display:block;margin-top:10px}
+.mini h5{margin:0 0 8px;font-size:15px;font-weight:560}.mini em,.mini strong{display:block;height:22px;margin-bottom:8px;box-shadow:inset 0 0 0 1.500px #c6c6cb}.mini strong{margin:0 0 0 auto;width:50%;background:var(--deep);box-shadow:none}
+.m-p{background:#fff;padding:14px}.modal{position:absolute;left:36px;top:26px;width:258px;padding:20px;box-shadow:0 0 0 400px #0000004d,0 10px 30px #0004}
+.modal em{height:34px}.modal strong{height:34px}.full{grid-column:1/-1;padding:6px}.full img{width:62px;height:62px;margin:0 0 8px}.full em{height:26px}.full strong{height:30px}
+.by{position:absolute;left:14px;top:106px;width:198px;box-shadow:0 0 0 1px #0000001f,0 10px 26px #0000002b}.by::before{content:"";position:absolute;top:-7px;right:20px;width:13px;height:13px;rotate:45deg;background:#fff;box-shadow:-1px -1px 0 #0000001f}
+.phone .try{font-size:27px}
+
+/* The $50 rule */
+.limit{width:620px;padding:36px 40px 40px;background:#fff;border-radius:4px;box-shadow:0 0 0 1px #0000000f,0 4px 10px #0000000a,0 36px 90px #0000002b;font-size:25px}
+.limit p{display:flex;justify-content:space-between;align-items:baseline}.amt{font-size:56px;font-weight:640;letter-spacing:-.04em;line-height:1}
+.limit input{--at:.4;appearance:none;display:block;width:100%;height:56px;margin:16px 0 14px;background:linear-gradient(90deg,var(--hd) calc(var(--at)*100%),#dcdce0 0) 50%/100% 8px no-repeat;cursor:grab;touch-action:pan-y}
+.limit input::-webkit-slider-thumb{appearance:none;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0000001f,0 4px 14px #0003}
+.limit input::-moz-range-thumb{width:44px;height:44px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0000001f,0 4px 14px #0003}
+.say{display:flex;justify-content:space-between;align-items:center;color:#2a7336;font-weight:600}.say strong{display:grid;place-items:center;height:66px;width:270px;border-radius:2px;background:var(--deep);color:#fff;font-weight:640}
+.over .say{color:#55555a}.over strong{background:#1c1c1e}
+.phone .limit{font-size:28px}.phone .say{font-size:25px}.phone .say strong{width:250px}.phone .limit input::-webkit-slider-thumb{width:60px;height:60px}.phone .limit input{height:76px}
+
+/* What changed */
+.gain{width:410px;padding:32px 34px 34px;background:#fffaf5;border-radius:4px;text-align:left;font-size:23px;line-height:1.3}
+.gain>span{display:block}.gain>b{display:block;margin:12px 0 26px;font-size:84px;font-weight:660;letter-spacing:-.04em;line-height:1}
+.gain p{display:grid;grid-template-columns:74px 1fr 76px;gap:14px;align-items:center;margin-top:12px;font-size:20px;color:#5c5c61}.gain i{font-style:normal;white-space:nowrap}.gain i:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.gain u{display:block}.gain s{display:block;height:16px;border-radius:0 4px 4px 0;background:#c9b8aa}.gain .now{color:#161617;font-weight:620}.gain .now s{background:var(--deep)}
+.phone .gain{display:grid;grid-template-columns:1fr auto;width:352px;padding:14px 18px 15px;font-size:15px}.phone .gain>span{align-self:center}.phone .gain>b{margin:0;font-size:34px}
+.phone .gain p{grid-column:1/-1;grid-template-columns:48px 1fr 54px;gap:8px;margin-top:6px;font-size:13px}.phone .gain s{height:10px}
+@media(min-width:900px){.credit.four{max-width:1240px;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}}
+
 .sheet{width:540px;background:#fff;border-radius:4px;box-shadow:0 0 0 1px #0000000f,0 4px 10px #0000000f,0 40px 90px #0000003d;font-size:20px}
 .sheet h4{margin:0;padding:28px 32px 0;font-size:30px;font-weight:330;letter-spacing:-.02em}
 .pin .sheet .x{position:absolute;top:20px;right:18px;display:grid;place-items:center;width:56px;height:56px;border-radius:2px}
@@ -101,4 +170,4 @@
 .foot{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 32px 28px;border-top:1px solid #e0e0e3}
 .pin .foot>*{display:grid;place-items:center;height:60px;border-radius:2px;font:640 21px/1 Inter,Arial,sans-serif}
 .pin .foot :first-child{color:var(--deep);box-shadow:inset 0 0 0 2.500px var(--hd)}.pin .foot :last-child{background:var(--deep);color:#fff}
-@media(prefers-reduced-motion:reduce){.live{animation:none;box-shadow:0 0 0 3px var(--hd)!important}.push{transition:none}}
+@media(prefers-reduced-motion:reduce){.job *,.job>.el,.pin.warm{transition:none!important}.live{animation:none;box-shadow:0 0 0 3px var(--hd)!important}.push{transition:none}}
