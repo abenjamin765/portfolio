@@ -1,7 +1,7 @@
-/* Order Up, told as a picture book. .pin stays put while the page scrolls; story.js turns the scenes.
+/* The pictures of the Order Up story, and the slideshow that turns them. article.css sets the long version.
    Without JavaScript the story is plain paragraphs, in order. */
 html,body,.end{background:#fbf8f0!important}
-.story{--hd:#f96302;--deep:#c73e00;--ink:#1d1a16;--quiet:#8a8276;color:var(--ink)}
+.story,.book{--hd:#f96302;--deep:#c73e00;--ink:#1d1a16;--quiet:#8a8276;color:var(--ink)}
 .leaf{font-size:clamp(22px,2.6vw,40px);font-weight:600;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}.leaf p:has(span + span){text-wrap:pretty}
 .leaf h1{font-size:1.6em;font-weight:660;letter-spacing:-.03em;line-height:1}.leaf small{display:block;margin-top:.8em;font-size:.6em;font-weight:500;letter-spacing:-.01em;line-height:1.4}.nb{white-space:nowrap}
 html:not(.js) .leaf{max-width:28em;margin:auto;padding:4vh 24px}
@@ -33,7 +33,7 @@ html:not(.js) .leaf{max-width:28em;margin:auto;padding:4vh 24px}
 .turner .play path{opacity:0;transition:opacity .15s}.turner .i-play{fill:currentColor}.turner [data-is=pause] .i-pause,.turner [data-is=play] .i-play,.turner [data-is=again] .i-again{opacity:1}
 .turner b{position:absolute;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums;color:#6c655b;opacity:0;transition:opacity .15s}.turner [data-is=none] b{opacity:1}
 
-/* Everything on stage is placed from the centre and posed by story.js */
+/* Everything on stage is placed from the centre and posed by stage.js */
 .el{position:absolute;left:0;top:0;transform-origin:0 0}.el>*{position:absolute;transform:translate(-50%,-50%)}
 .pin img{display:block;max-width:none}
 
