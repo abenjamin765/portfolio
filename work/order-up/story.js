@@ -1,249 +1,231 @@
-// You're at the counter. The words live in index.html, one .stop per scene; this file acts them out.
-// A thing on stage has a pose per scene: [x, y, scale, opacity, rotation, extras], measured from the centre of a
-// 1600 x 900 stage, or 400 x 800 on a phone. Scenes with no pose are off stage. Extras become CSS variables.
+// A picture book that turns with the scroll. The words live in index.html: one .leaf per page, one [data-b] per beat.
+// This file acts them out. Every thing on stage has a pose per beat, [x, y, scale, opacity, rotation, extras], measured
+// from the centre of a 1600 x 900 stage, or 400 x 800 on a phone. Extras become CSS variables. Nothing needs pressing.
 const story = document.querySelector("#story"), pin = story.querySelector(".pin"), root = document.documentElement;
-const stops = [...story.querySelectorAll(".stop")], N = stops.length;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const A = "/assets/order-up/";
+const A = "/assets/order-up/", leaves = [...pin.querySelectorAll(".leaf")], START = {};
+let N = 0;
+for (const l of leaves) { START[l.id] = N; N += +l.dataset.beats; }
+const b = (page, n = 0) => START[page] + n, size_ = (page) => +document.getElementById(page).dataset.beats;
 
 /* ---------- Props ---------- */
 const img = (src, c = "") => `<img class="${c}" src="${src}" alt="" draggable="false">`;
-const list = (n) => [...stops[n].querySelectorAll("li")], STEPS = list(1).map((l) => l.textContent);
 const roll = (to, from) => `<span class="roll"><span>${to}</span><span>${from}</span></span>`;
 const cross = '<svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg>';
-const first = `<div class="old"><header><i></i>First app</header><div class="void"><p class="r"><span>Order 2047</span><span>Counter 3</span></p><p class="r"><span>6 light bulbs</span><span>$300.00</span></p><p class="r t"><span>Total</span><span>$300.00</span></p></div><b class="stamp">Canceled</b></div>`;
-const second = `<div class="old"><header><i></i>Second app</header><span class="none">No items</span><div class="has"><p class="r"><span>6 light bulbs</span><span>$300.00</span></p><p class="r cut"><span>1 damaged</span><span>−$10.00</span></p><p class="r t"><span>Total</span><span class="total">${roll("$290.00", "$300.00")}</span></p></div></div>`;
-const slip = '<div class="paper"><div class="receipt slip"><p><span>Order 2047</span></p><p><span>6 light bulbs</span><span>$300.00</span></p><div class="bars"></div></div></div>';
-const long = `<div class="paper"><div class="receipt long"><p class="top"><span>Order 2047</span><span>Counter 3</span></p><p class="top"><span>6 light bulbs</span><span>$300.00</span></p><ol>${STEPS.map((s, i) => `<li><span>${i + 1}</span>${s}</li>`).join("")}</ol><p class="tally"><span>New total</span><span>$290.00</span></p></div></div>`;
-const night = (lit) => `<div class="lamp">${lit ? "<i></i>" : ""}${img(A + `night-${lit ? "on" : "off"}.webp`, lit ? "" : "off")}</div>`;
-const line = (cost, dots, dark) => `<div class="item">${dark ? img(A + "led-off.webp", "thumb") : img("/assets/bulb.webp", "thumb lit")}<p><small>SKU #1001534130</small><b>Philips</b> Hue Smart Wireless Light Bulb</p><p>${cost}</p>${dots}</div>`;
-const rows = (play) => line(`<b>$50.00</b> each<small>Qty ${roll("5", "6")}</small>`, play ? '<button class="more" data-at="6" data-q="0" aria-label="Open the menu for the bulbs"></button>' : '<i class="more"></i>') + line("<s>$50.00</s> <b>$40.00</b> each<em>$10.00 discount (Damaged)</em>", '<i class="more"></i>', 1);
-const panel = `<div class="ui panel"><div><header><span>Order 2047</span><span>Total $300.00</span></header>${rows()}</div></div>`;
-const cell = (label, to, from, say, play) => `<div>${label}${play ? `<button data-at="6" data-q="2" aria-label="${say}">${roll(to, from)}</button>` : `<span>${roll(to, from)}</span>`}</div>`;
-const sheet = (play) => `<div class="ui sheet"><h4>Apply markdown</h4>${play ? `<span class="x">${cross}</span>` : `<button class="x" data-at="4" data-q="0" aria-label="Close the pop-up">${cross}</button>`}<div class="grid"><div>Reason for Markdown${play ? `<button class="pick" data-at="6" data-q="1" aria-label="Choose a reason: damaged"><span class="roll"><span>6 - Damaged</span><span>Choose a reason</span></span>` : `<span>${roll("6 - Damaged", "Choose a reason")}`}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>${play ? "</button>" : "</span>"}</div><div>Qty (of 6)<span>1</span></div>${cell("Percent off", "20%", "0%", "Take 20 percent off", play)}${cell("Dollars off", "$10.00", "$0.00", "Take 10 dollars off", play)}${cell("New price", "$40.00", "$50.00", "Set the price to 40 dollars", play)}</div><div class="foot"><span>Cancel</span>${play ? '<button data-at="6" data-q="3">Apply</button>' : "<span>Apply</span>"}</div></div>`;
-
-const app = `<div class="ui app"><header><b>Order 2047</b><span>Counter 3</span></header><div class="lines"><div class="rows"><div>${rows(1)}</div></div><div class="add">Add an item</div><div class="fly">${sheet(1)}</div></div><aside><h4>Order summary</h4><p><span>6 items</span><span>$300.00</span></p><p class="cut"><span>Markdown</span><span>−$10.00</span></p><p class="sum-t"><span>Total</span><span>${roll("$290.00", "$300.00")}</span></p><button class="place" data-at="6" data-q="4"><span>Place order</span><span>Order placed</span></button></aside></div>`;
-const todo = `<div class="todo">${STEPS.map((s, i) => `<button data-at="1" data-q="${i}"><i>${i + 1}</i>${s}</button>`).join("")}</div>`;
-// The four layouts, drawn small: the order on the left, its total on the right
+const STEPS = ["Print the order", "Cancel it", "Switch apps", "Scan the receipt", "Build it all again", "Take $10 off", "Finish the sale"];
+const receipt = `<div class="paper"><div class="receipt long"><p><span>Order 2047</span></p><p><span>6 light bulbs</span><span>$300.00</span></p><ol>${STEPS.map((s, i) => `<li><span>${i + 1}</span>${s}</li>`).join("")}</ol></div></div>`;
+const line = (cost, dark) => `<div class="item">${dark ? img(A + "led-off.webp", "thumb") : img("/assets/bulb.webp", "thumb lit")}<p><small>SKU #1001534130</small><b>Philips</b> Hue Smart Wireless Light Bulb</p><p>${cost}</p><i class="more"></i></div>`;
+const rows = line(`<b>$50.00</b> each<small>Qty ${roll("5", "6")}</small>`) + line("<s>$50.00</s> <b>$40.00</b> each<em>$10.00 discount (Damaged)</em>", 1);
+const panel = `<div class="ui panel"><div><header><span>Order 2047</span><span>Total $300.00</span></header>${rows}</div></div>`;
+const cell = (label, to, from, c) => `<div>${label}<span class="${c}">${roll(to, from)}</span></div>`;
+const sheet = `<div class="ui sheet"><h4>Apply markdown</h4><span class="x">${cross}</span><div class="grid"><div>Reason for Markdown<span class="pick">${roll("6 - Damaged", "Choose a reason")}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></div><div>Qty (of 6)<span>1</span></div>${cell("Percent off", "20%", "0%", "f-pct")}${cell("Dollars off", "$10.00", "$0.00", "f-off")}${cell("New price", "$40.00", "$50.00", "f-new")}</div><div class="foot"><span>Cancel</span><span class="apply">Apply</span></div></div>`;
+const app = `<div class="ui app"><header><b>Order 2047</b><span>Counter 3</span></header><div class="lines"><div class="rows"><div>${rows}</div></div><div class="add">Add an item</div><div class="fly">${sheet}</div></div><aside><h4>Order summary</h4><p><span>6 items</span><span>$300.00</span></p><p class="cut"><span>Markdown</span><span>−$10.00</span></p><p class="sum-t"><span>Total</span><span>${roll("$290.00", "$300.00")}</span></p><div class="place"><span>Place order</span><span>Order placed</span></div></aside></div>`;
+// Where the form could go, drawn small: the order on the left, its total on the right
 const bits = "<u></u><u></u>", bulb = img("/assets/bulb.webp"), total = (x = "") => `<div class="m-t">${x}<u></u><b>$300</b></div>`, item = `<div class="m-i">${bulb}<span>${bits}</span><b>6</b></div>`;
-const form = `<h5>Markdown</h5><em></em><em></em><strong></strong>`;
-const minis = [`${item}${total()}<div class="m-p modal">${form}</div>`, `<div class="m-p full">${bulb}${form}</div>`, `${item}${total("<h5>Markdown</h5><em></em><em></em>")}`, `${item}${total()}<div class="m-p by">${form}</div>`];
-const fact = (l) => l.querySelector("b").outerHTML + `<span>${[...l.childNodes].slice(1).map((n) => n.textContent).join("").trim()}</span>`;
-const path = `<div class="path">${list(6).map((l, i) => `<span><i>${i + 1}</i>${l.textContent}</span>`).join("")}</div>`;
-const split = `<div class="ui split"><div><span class="set">${bulb.repeat(5)}${img("/assets/bulb.webp", "back")}</span><p><b>${roll("6", "5")}</b> × $50.00</p><strong>${roll("$300.00", "$250.00")}</strong></div><div class="one"><span class="set">${img(A + "led-off.webp")}</span><p><b>1</b> × $40.00<em>$10.00 discount (Damaged)</em></p><button data-at="7" data-act="undo">Undo</button><strong>$40.00</strong></div><footer><span>Total</span><strong>${roll("$300.00", "$290.00")}</strong></footer></div>`;
-const why = `<div class="ui why"><div class="card"><h4>Reason for Markdown</h4><button data-at="8" data-act="why">Customer satisfaction<i></i></button><button data-at="8" data-act="why" data-ok="1">6 - Damaged<i></i></button></div><div class="card books"><h4>What the store sees</h4><p><span>Customer satisfaction</span><b>${roll("$0.00", "$10.00")}</b></p><p><span>Damaged goods</span><b>${roll("$10.00", "$0.00")}</b></p><strong>${roll("The loss shows up.", "The loss is hidden.")}</strong></div></div>`;
-const ask = `<div class="ui limit card"><h4>Associate</h4><p><span>Markdown</span><b class="amt"></b></p><input type="range" min="10" max="100" step="5" value="45" aria-label="Markdown amount"><div class="say"><span role="status"></span><button data-at="9" data-act="send"></button></div></div>`;
-const boss = `<div class="ui boss card"><h4>Manager</h4><div class="calm">Nothing to approve</div><div class="req"><p><b>Order 2047</b><span>6 light bulbs, $300.00</span></p><p><b class="amt"></b><span>6 - Damaged</span></p><button data-at="9" data-act="approve">Approve</button></div></div>`;
-const gain = (l) => { const [was, now] = [...l.querySelectorAll("span")].map((s) => s.textContent), { part, from = 100, big = now, rows = "Before,After" } = l.dataset, [a, b] = rows.split(",");
-  return `<div class="gain"><span>${l.querySelector("b").textContent}</span><b>${big}</b><p><i>${a}</i><u><s style="width:${from}%"></s></u><i>${was}</i></p><p class="now"><i>${b}</i><u><s style="width:${part}%"></s></u><i>${now}</i></p><small>${l.querySelector("small").textContent}</small></div>`; };
-
-/* ---------- Screens ---------- */
-const CREAM = "#faf7ee", PEACH = "#ffd6b8";
-const HEAT = ["#fff3e8", "#ffe6d2", "#ffd3b2", "#ffbb8a", "#ff9f5e", "#ff8d45", "#ff7a26", "#f96302"]; // each old step feels hotter than the last
-const word = (y, w, x = 0, o = {}) => ({ y, w, x, ...o });
-const SCENES = [
-  { bg: PEACH, d: word(-235, 1000), m: word(-252, 340), push: [[0, 10], [0, -96]] },
-  { get bg() { return HEAT[done[1]]; }, d: word(-350, 1400, 0, { fs: 74 }), m: word(-332, 340, 0, { fs: 34 }) },
-  { bg: "#000000", d: word(120, 1300), m: word(85, 350), push: [[0, 340], [0, 290]] },
-  { bg: CREAM, d: word(0, 600, -80, { left: 1, fs: 84 }), m: word(-245, 352, 0, { fs: 38 }) },
-  { bg: CREAM, d: word(-290, 1100, 0, { fs: 74 }), m: word(-245, 350) },
-  { bg: CREAM, d: word(-270, 1100, 0, { fs: 74 }), m: word(-268, 350) },
-  { bg: CREAM, d: word(-372, 1300, 0, { fs: 74 }), m: word(-348, 350, 0, { fs: 36 }) },
-  { bg: "#ffffff", d: word(-255, 1100, 0, { fs: 84 }), m: word(-235, 356, 0, { fs: 36 }) },
-  { bg: CREAM, d: word(-250, 1300, 0, { fs: 84 }), m: word(-262, 352, 0, { fs: 36 }) },
-  { bg: CREAM, d: word(-270, 1000, 0, { fs: 84 }), m: word(-278, 352, 0, { fs: 36 }) },
-  { bg: PEACH, d: word(-305, 1300, 0, { fs: 84 }), m: word(-310, 352, 0, { fs: 36 }), push: [[0, 365], [0, 345]] },
+const form = "<h5>Markdown</h5><em></em><em></em><strong></strong>";
+const SPOTS = [
+  [`${item}${total()}<div class="m-p modal">${form}</div>`, "On top of the order", "It covered the item."],
+  [`<div class="m-p full">${bulb}${form}</div>`, "On its own page", "The total disappeared."],
+  [`${item}${total("<h5>Markdown</h5><em></em><em></em>")}`, "With the total", "It marked down all six."],
+  [`${item}${total()}<div class="m-p by">${form}</div>`, "Beside the item", "Everything stayed in view."],
 ];
-// Three screens hold a job the reader does in place. done = how many presses each has had.
-const done = { 1: 0, 4: 0, 6: 0 }, LEN = { 1: 7, 4: 1, 6: 5 };
+const split = `<div class="ui split"><div><span class="set">${bulb.repeat(5)}${img("/assets/bulb.webp", "back")}</span><p><b>${roll("5", "6")}</b> × $50.00</p><strong>${roll("$250.00", "$300.00")}</strong></div><div class="one"><span class="set">${img(A + "led-off.webp")}</span><p><b>1</b> × $40.00<em>$10.00 discount (Damaged)</em></p><strong>$40.00</strong></div><footer><span>Total</span><strong>${roll("$290.00", "$300.00")}</strong></footer></div>`;
+const limit = '<div class="ui limit card"><p><span>Markdown</span><b class="amt"></b></p><div class="dial"><i></i></div><div class="say"><span></span><b></b></div></div>';
+const goods = { box: 330, plant: 306, drill: 300, lamp: 297 }, good = (n) => `<img class="good" src="${A + n}.webp" alt="" style="width:${goods[n]}px">`;
+const HIGH = { box: 244, plant: 360, drill: 330, lamp: 469 };
+const label = (was, now) => `<div class="label">${roll(now, was)}</div>`;
 
-/* ---------- Things ---------- */
-const at = (n, d, m, far = 1000) => ({ d: { [n - 1]: [d[0], d[1] + far, d[2], 1], [n]: [...d, 1], [n + 1]: [d[0], d[1] - far, d[2], 1] }, m: { [n - 1]: [m[0], m[1] + far * .85, m[2], 1], [n]: [...m, 1], [n + 1]: [m[0], m[1] - far * .85, m[2], 1] } }); // comes up from below, leaves above
-const grid = (i) => [(i % 3 - 1), i > 2];
+/* ---------- Poses ---------- */
+const IN = { k: 1 };
+// run(from, to, pose): the same pose for a run of beats. show(): comes up from below, leaves above, or the other way round.
+const run = (from, to, pose) => Object.fromEntries(Array.from({ length: to - from + 1 }, (_, i) => [from + i, [...pose]]));
+const moved = ([x, y, s, , r, e], dx, dy, dr = 0) => [x + dx, y + dy, s, 1, (r || 0) + dr, e];
+const show = (page, pose, { dx = 0, dy = 900, ox = 0, oy = -1000, from = 0, to = size_(page) - 1, turn = 0 } = {}) => ({ [b(page, from) - 1]: moved(pose, dx, dy, turn), ...run(b(page, from), b(page, to), pose), [b(page, to) + 1]: moved(pose, ox, oy, -turn) });
+const both = (d, m, page, o = {}) => ({ d: show(page, d, o), m: show(page, m, { ...o, ...Object.fromEntries(["dx", "dy", "ox", "oy"].filter((n) => n in o).map((n) => [n, o[n] * .7])) }) });
+
+const SHELF = 268, LOW = [60, 300]; // where things stand: one long shelf, or two short ones on a phone
+const stand = (n, x, s, y) => [x, y - HIGH[n] * s / 2 + 3, s, 1, 0];
+const PLACES = [["box", -470, -88, 0, 1, "$30.00", "$24.00"], ["plant", -130, 92, 0, 1, "$20.00", "$16.00"], ["drill", 185, -88, 1, .88, "$90.00", "$72.00"], ["lamp", 500, 92, 1, .78, "$60.00", "$48.00"]];
+const SLIDE = { dx: 0, dy: -1000, ox: -1700, oy: 0 };
+const mSlide = { dx: 0, dy: -1050, ox: -460, oy: 0 };
+const priced = (o, page) => { const c = structuredClone(o); for (const n of [1, 2]) if (c[b(page, n)]) c[b(page, n)][5] = IN; return c; };
+const BULBS = Array.from({ length: 6 }, (_, i) => i);
+// Twelve stores, twelve receipts
+const crowd = BULBS.concat(BULBS).map((_, i) => ({ i, d: [(i - 5.5) * 138, 300 - [0, 90, 30, 120, 60, 10, 105, 45, 130, 20, 80, 40][i] + 120, .44, 1, [-3, 2, -1, 3, -2, 1, -2, 3, 0, -3, 2, -1][i]], m: [(i - 5.5) * 34, 285 - [0, 45, 15, 60, 30, 5, 52, 22, 65, 10, 40, 20][i], .26, 1, [-3, 2, -1, 3, -2, 1, -2, 3, 0, -3, 2, -1][i]] }));
+const feed = (x, s, base, r = 0) => Object.fromEntries([[b("steps") - 1, [x, base + 520 * s, s, 1, r]], ...Array.from({ length: 8 }, (_, n) => [b("steps", n), [x, base - (190 + Math.min(n + 1, 7) * 86 + (n === 7 ? 46 : 0)) * s + 448 * s, s, 1, r]])]);
+
+const side = (s) => ({ html: img(A + `sketch-${s < 0 ? "l" : "r"}.webp`, "shelf"), side: s,
+  d: { [b("cover")]: [s < 0 ? 205 : -175, 0, 1, 1], [b("dings")]: [s * 420, 0, 1, 1], [b("stores", 1)]: [s * 420, 0, 1, 1], [b("home")]: [s < 0 ? 205 : -175, 0, 1, 1] },
+  m: { [b("cover")]: [s * 114, 0, .8, 1], [b("dings")]: [s * 330, 0, .8, 1], [b("stores", 1)]: [s * 330, 0, .8, 1], [b("home")]: [s * 114, 0, .8, 1] } });
+const shelf = (y, only) => { const o = { [b("dings") - 1]: [0, y[0] + 500, 1, 1], ...run(b("dings"), b("bulbs"), [0, y[0] + 56, 1, 1]), [b("bulbs") + 1]: [0, y[0] + 600, 1, 1] }, m = (v) => ({ [b("dings") - 1]: [0, v + 400, .5, 1], ...run(b("dings"), b("dings", 1), [0, v + 28, .5, 1]), ...(v === LOW[1] ? { [b("bulbs")]: [0, v + 28, .5, 1], [b("steps")]: [0, v + 400, .5, 1] } : { [b("bulbs")]: [0, v - 700, .5, 1] }) }); return { html: img(A + "beam.webp", "beam"), d: only ? {} : o, m: m(y[1]) }; };
+
+const SHEET = { d: [-276, 128, 1, 1, -1.5], m: [0, 125, .66, 1, -2] };
+const pop = (s, far) => ({ [b("popup") - 1]: moved(s, 0, far, 6), [b("popup")]: [...s, IN], [b("popup", 1)]: [...s, { k: 1, z: 1 }], [b("popup", 2)]: [s[0], s[1] + far, s[2], 1, 8, IN], [b("popup", 3)]: [...s, { k: 0, z: 0 }], [b("popup", 4)]: moved(s, 0, -far) });
+// What had been typed falls off the form
+const lost = [["6 - Damaged", -118, -76, [110, 392, -8], [-118, 352, -7]], ["20%", -178, 38, [250, 408, 7], [-38, 366, 9]], ["$10.00", -8, 38, [366, 384, -11], [44, 346, -10]], ["$40.00", 160, 38, [500, 404, 6], [130, 362, 6]]];
+const fall = (s, [, x, y, ...at], m) => { const h = [s[0] + x * s[2], s[1] + y * s[2]], [X, Y, R] = at[m], z = m ? .74 : 1.1; return { [b("popup", 2)]: [h[0], h[1] + 800, z, 0, 0], [b("popup", 3)]: [X, Y, z, 1, R], [b("popup", 4)]: [X, Y + 400, z, 1, R * 3] }; };
+
+const BIN = { d: [[-330, 165, .98], [350, 165, .98]], m: [[-96, 205, .33], [98, 205, .33]] };
+const bins = (front) => [0, 1].map((i) => ({ html: img(A + `bin${i ? "" : "-plain"}${front ? "-front" : ""}.webp`, "bin"), ...both([...BIN.d[i], 1], [...BIN.m[i], 1], "word", { oy: 900 }) }));
+const inBin = (n, x, y, s, r) => { const P = (q, i) => [BIN[q][i][0] + x * BIN[q][i][2], BIN[q][i][1] + y * BIN[q][i][2], s * BIN[q][i][2], 1, r], f = (q, far) => ({ [b("word") - 1]: moved(P(q, 0), 0, -far), [b("word")]: P(q, 0), [b("word", 1)]: P(q, 1), [b("word", 2)]: moved(P(q, 1), 0, far) }); return { html: good(n), d: f("d", 900), m: f("m", 760), hop: [330, 130] }; };
+
 const THINGS = [
-  { html: img("/assets/cards/hat.svg", "hat"), foot: 1, d: { 0: [0, -165, .8, 1], 1: [0, 500, .8, 1] }, m: { 0: [0, -80, .38, 1], 1: [0, 200, .38, 1] } },
-  ...list(0).map((l, i) => ({ html: `<div class="fact">${fact(l)}</div>`, d: { 0: [i ? 555 : -545, 270, 1, 1], 1: [i ? 555 : -545, 1000, 1, 1] }, m: { 0: [i ? 94 : -94, 15, 1, 1], 1: [i ? 94 : -94, 700, 1, 1] } })),
-  { job: 1, html: '<div class="job"></div>', ...at(1, [0, 0, 1], [0, 0, 1]) },
-  ...Array.from({ length: 6 }, (_, i) => ({ html: night(i !== 3), d: { 1: [(i - 2.5) * 205, -1000, .33, 1], 2: [(i - 2.5) * 205, -205, .33, 1], 3: [(i - 2.5) * 205, -1000, .33, 1] }, m: { 1: [grid(i)[0] * 112, -900 + grid(i)[1] * 150, .2, 1], 2: [grid(i)[0] * 112, -272 + grid(i)[1] * 150, .2, 1], 3: [grid(i)[0] * 112, -900 + grid(i)[1] * 150, .2, 1] } })),
-  ...[-1, 1].map((s) => ({ html: img(A + `sketch-${s < 0 ? "l" : "r"}.webp`, "shelf"), side: s,
-    d: { 2: [s * 260, 0, 1, 1], 3: [s < 0 ? 70 : -60, 0, 1, 1], 4: [s * 50, 0, 1, 1], 5: [s * 300, 0, 1, 1], 6: [s * 90, 0, 1, 1], 7: [s * 300, 0, 1, 1], 8: [s * 90, 0, 1, 1], 9: [s * 90, 0, 1, 1], 10: [s * 300, 0, 1, 1] },
-    m: { 2: [s * 180, 235, .72, 1], 3: [s < 0 ? -88 : 72, 235, .72, 1], 4: [s * 260, 235, .72, 1] } })),
-  { html: long, d: { 2: [-330, 1000, .58, 1, 4], 3: [-330, 0, .58, 1, -3], 4: [-330, -1000, .58, 1, -8] }, m: { 2: [0, 800, .31, 1, 6], 3: [0, 165, .31, 1, 3], 4: [0, -800, .31, 1, -6] } },
-  { job: 4, html: '<div class="job"></div>', ...at(4, [0, 0, 1], [0, 0, 1], 900) },
-  ...list(5).map((l, i) => ({ html: `<div class="try${i === 3 ? " won" : ""}"><div class="mini">${minis[i]}</div>${fact(l)}</div>`, ...at(5, [(i - 1.5) * 370, 130, 1], [i % 2 ? 92 : -92, i > 1 ? 255 : 20, .52]) })),
-  { job: 6, html: '<div class="job"></div>', ...at(6, [0, 74, .86], [0, 48, 1]) },
-  { html: split, ...at(7, [0, 180, 1], [0, 110, 1]) },
-  { html: why, ...at(8, [0, 130, 1], [0, 95, 1]) },
-  { html: ask, ...at(9, [-315, 150, 1], [0, 0, .6]) },
-  { html: boss, ...at(9, [315, 150, 1], [0, 232, .6]) },
-  ...list(10).map((l, i) => ({ html: gain(l), ...at(10, [(i - 1) * 440, 50, 1], [0, i * 160 - 138, 1]) })),
+  side(-1), side(1),
+  shelf([SHELF, LOW[0]], 1), shelf([SHELF, LOW[1]]),
+  ...PLACES.map(([n, x, mx, row, ms], i) => ({ html: good(n), lag: i * .25, d: show("dings", stand(n, x, 1, SHELF), { ...SLIDE, turn: i % 2 ? 14 : -14 }), m: show("dings", stand(n, mx, .46 * ms, LOW[row]), { ...mSlide, turn: i % 2 ? 14 : -14 }) })),
+  ...PLACES.map(([, x, mx, row, , was, now]) => ({ html: label(was, now), d: priced(show("dings", [x, SHELF + 61, 1, 1], { dy: 500, ox: -1700, oy: 0 }), "dings"), m: priced(show("dings", [mx, LOW[row] + 31, .56, 1], { dy: 400, ox: -460, oy: 0 }), "dings") })),
+  ...BULBS.map((i) => ({ html: `<div class="lamp${i === 3 ? " off" : ""}">${img(i === 3 ? A + "led-off.webp" : "/assets/bulb.webp")}</div>`, lag: i * .12, d: show("bulbs", [(i - 2.5) * 200, SHELF - 142, 1, 1], { dx: 1700, dy: 0, ox: 0, oy: 700 }), m: show("bulbs", [(i % 3 - 1) * 112, LOW[1] - 75 - (i < 3 ? 158 : 0), .53, 1], { dx: 460, dy: 0, ox: 0, oy: 600 }) })),
+  ...crowd.map(({ i, d, m }) => ({ html: receipt, foot: 1, lag: (i * 5 % 12) * .05, ...(() => { const f = (p, q, o) => { const s = show("twelve", p, o); s[b("twelve", 1)][1] += q; s[b("twelve", 1)][4] *= 3; return s; }; return { d: f(d, 130, { dy: 700, oy: 800 }), m: f(m, 90, { dy: 600, oy: 700 }) }; })() })),
+  { html: receipt, foot: 1, d: { ...feed(330, 1, 450), [b("twelve")]: [330, 1100, 1, 1, 4] }, m: { ...feed(0, .5, 400), [b("twelve")]: [0, 750, .5, 1, 4] } },
+  { html: panel, ...both([0, 90, 1.077, 1], [0, 60, .97, 1], "popup") },
+  { html: sheet, d: pop(SHEET.d, 900), m: pop(SHEET.m, 760) },
+  { html: `<div class="ui mark">${img("/assets/bulb.webp")}<p></p></div>`, mark: 1, d: {}, m: {}, dip: 1 },
+  ...lost.map((l) => ({ html: `<div class="ui scrap">${l[0]}</div>`, lag: .3, foot: 1, d: fall(SHEET.d, l, 0), m: fall(SHEET.m, l, 1) })),
+  ...SPOTS.map(([html, name, why], i) => ({ say: 1, html: `<div class="try"><div class="mini">${html}</div><b>${name}</b><span>${why}</span></div>`, ...(() => { const d = [(i - 1.5) * 286, 160, .79, 1], m = [i % 2 ? 92 : -92, i > 1 ? 272 : 50, .5, 1], f = (q, p) => { const s = structuredClone(show("spots", p, q ? { dy: 760, oy: -1000 } : {})); s[b("spots", 1)][5] = IN; s[b("spots", 2)][5] = IN; return s; }; return { d: f(0, d), m: f(1, m) }; })(), won: i === 3, lag: i * .1 })),
+  { html: app, act: "three", ...both([0, 52, .903, 1], [0, 66, 1, 1], "three") },
+  { html: split, d: (() => { const s = structuredClone(show("split", [0, 170, 1.077, 1])); s[b("split", 1)][5] = s[b("split", 2)][5] = IN; return s; })(), m: (() => { const s = structuredClone(show("split", [0, 130, 1, 1], { dy: 760, oy: -1000 })); s[b("split", 1)][5] = s[b("split", 2)][5] = IN; return s; })() },
+  ...bins(0), inBin("lamp", 78, -112, .56, 8), inBin("plant", -58, -84, .62, -6), inBin("box", 10, -10, .74, -9), ...bins(1),
+  ...["Keeping customers happy", "Damaged items"].map((t, i) => ({ say: 1, html: `<div class="name">${t}</div>`, ...both([BIN.d[i][0] + 20, 410, 1, 1], [BIN.m[i][0] + 2, 296, .46, 1], "word", { oy: 900 }) })),
+  { html: limit, ...(() => { const f = (p, o) => { const s = structuredClone(show("rule", p, o)); s[b("rule") - 1][5] = s[b("rule")][5] = { v: 60 }; s[b("rule", 1)][5] = s[b("rule", 2)][5] = { v: 45 }; return s; }; return { d: f([0, 165, 1.2, 1]), m: f([0, 90, .6, 1], { dy: 760, oy: -1000 }) }; })() },
+  ...[["4 minutes", "Before", 4], ["1 minute", "After", 1]].map(([t, w, n], i) => ({ say: 1, foot: 1, html: `<div class="paper"><div class="receipt time" style="--n:${n}"><span>${w}</span><b>${t}</b>${n > 1 ? `<ol>${STEPS.map((q) => `<li>${q}</li>`).join("")}</ol>` : ""}</div></div>`, d: show("pilot", [i ? 290 : -270, 462 - n * 80, 1, 1], { oy: 900 }), m: show("pilot", [i ? 92 : -92, 407 - n * 107.5 * .46, .46, 1], { dy: 700, oy: 700 }) })),
+  { html: '<canvas></canvas>', dots: 1, d: { ...run(b("stores"), b("stores", 1), [0, 130, 1, 1]) }, m: { ...run(b("stores"), b("stores", 1), [0, 90, 1, 1]) } },
+  { html: '<div class="tip"></div>', tip: 1, d: {}, m: {} },
 ];
-// What moves inside each job, one pose per press
-const hold = (...runs) => runs.flatMap(([n, p]) => Array(n).fill(p)), IN = { k: 1 };
-const JOBS = {
-  1: [
-    { html: todo, d: hold([8, [-400, 75, 1, 1]]), m: hold([8, [0, 208, 1, 1]]) },
-    { html: slip, d: hold([1, [360, -30, .92, 1]], [4, [360, 205, .92, 1]], [3, [360, 1000, .92, 1, 7]]), m: hold([1, [0, -150, .4, 1]], [4, [0, -50, .4, 1]], [3, [0, 800, .4, 1, 7]]) },
-    { html: first, d: hold([1, [360, 0, 1, 1]], [1, [360, -75, 1, 1]], [1, [360, -75, 1, 1, 0, IN]], [5, [360, -1000, 1, 1, -5, IN]]), m: hold([1, [0, -150, .44, 1]], [1, [0, -180, .44, 1]], [1, [0, -180, .44, 1, 0, IN]], [5, [0, -800, .44, 1, -5, IN]]) },
-    { html: second, d: hold([3, [1500, -75, 1, 1]], [2, [360, -75, 1, 1]], [1, [360, 0, 1, 1, 0, IN]], [2, [360, 0, 1, 1, 0, { k: 1, d: 1 }]]), m: hold([3, [500, -180, .44, 1]], [2, [0, -180, .44, 1]], [1, [0, -150, .44, 1, 0, IN]], [2, [0, -150, .44, 1, 0, { k: 1, d: 1 }]]) },
-    { html: '<div class="beam"></div>', d: hold([3, [360, 150, 1, 0]], [1, [360, 240, 1, 1]], [4, [360, 340, 1, 0]]), m: hold([3, [0, -70, .44, 0]], [1, [0, -32, .44, 1]], [4, [0, 5, .44, 0]]) },
-  ],
-  4: [{ html: panel, d: hold([3, [0, 130, 1, 1]]), m: hold([3, [0, 60, .97, 1]]) }, { html: sheet(), d: [[-235, 172, 1, 1, -1.5, IN], [-235, 1100, .9, 1, 9, IN], [-235, 172, 1, 1, -1.5]], m: [[0, 130, .66, 1, -2, IN], [0, 900, .66, 1, 10, IN], [0, 130, .66, 1, -2]] }],
-  6: [{ html: path, d: hold([6, [0, -406, 1, 1]]), m: hold([6, [0, -335, 1, 1]]) }, { html: app, d: hold([6, [0, -60, 1, 1]]), m: hold([6, [0, -62, 1, 1]]) }],
-};
+// Where the words sit on each page: [left, top, width], from the centre
+const M = -560, WORDS = { cover: 0, home: 0, dings: [M, -350, 1000], bulbs: [M, -350, 1060], steps: [M, -340, 530], twelve: [M, -350, 1120], popup: [M, -350, 1120], spots: [M, -350, 1120], three: [M, -388, 1120], split: [M, -350, 1120], word: [M, -350, 1120], rule: [M, -350, 1080], pilot: [M, -350, 1120], stores: [M, -350, 1120] };
+const PAPER = "#fbf8f0";
 
 /* ---------- The stage ---------- */
-const mix = (a, b, t) => a + (b - a) * t, clamp = (v) => Math.min(1, Math.max(0, v)), ease = (t) => t * t * (3 - 2 * t);
-const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (x, y, t) => x + (y - x) * t, clamp = (v) => Math.min(1, Math.max(0, v)), ease = (t) => t * t * (3 - 2 * t);
 const KEYS = ["x", "y", "s", "o", "r"], BASE = new Set(KEYS);
 // Off stage, a thing waits unseen where it was last, or where it will first appear
 function track(poses) {
-  const extras = Object.assign({}, ...Object.values(poses).map((p) => p[5])), zero = Object.fromEntries(Object.keys(extras).map((k) => [k, 0]));
-  const at = Array.from({ length: N }, (_, i) => poses[i] && { ...zero, ...Object.fromEntries(KEYS.map((k, j) => [k, poses[i][j] ?? 0])), ...poses[i][5] });
+  const extras = Object.assign({}, ...Object.values(poses).map((p) => p[5])), zero = Object.fromEntries(Object.keys(extras).map((n) => [n, n === "v" ? extras[n] : 0]));
+  const at = Array.from({ length: N + 1 }, (_, i) => poses[i] && { ...zero, ...Object.fromEntries(KEYS.map((n, j) => [n, poses[i][j] ?? 0])), ...poses[i][5] });
   let last = { ...at.find(Boolean), o: 0 };
   return at.map((p) => (p ? (last = p) : (last = { ...last, o: 0 })));
 }
-// Buttons speak for themselves; the rest of the picture is described by the words in the page
-const quiet = (e) => { if (e.matches("button, input")) return; if (e.querySelector("button, input")) [...e.children].forEach(quiet); else e.ariaHidden = "true"; };
 const element = (html) => { const e = document.createElement("div"); e.className = "el"; e.innerHTML = html; return e; };
+const unit = document.createElement("div"); unit.className = "unit"; pin.prepend(unit);
+let phone, k, W, H, parts, words;
 
-let phone, k, W, foot, parts, words, unit, place = 0;
-const next = document.createElement("button");
-next.className = "next"; next.ariaLabel = "Next"; next.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9.500 6 6 6-6"/></svg>';
-
-const jobs = {};
-function pose(n) { // show a job after its latest press; CSS does the moving
-  jobs[n].e.dataset.q = done[n];
-  for (const { e, poses } of jobs[n].inner) { const [x, y, s, o, r = 0, v = {}] = poses[done[n]]; e.style.cssText = `transform:translate(${x}px,${y}px) rotate(${r}deg) scale(${s});opacity:${o};--k:${v.k || 0};--d:${v.d || 0}`; }
-  jobs[n].e.querySelectorAll(".todo button").forEach((b, i) => b.classList.toggle("past", i < done[n]));
+// The cursor rests on whatever gets pressed next
+function aim(part, q, target) {
+  const host = part.e.firstElementChild; part.e.style.transform = "none"; host.classList.add("still"); host.dataset.q = q; host.offsetWidth;
+  const o = part.e.getBoundingClientRect(), r = part.e.querySelector(target).getBoundingClientRect();
+  host.classList.remove("still"); return [(r.left + r.width / 2 - o.left) / k, (r.top + r.height / 2 - o.top) / k];
 }
-// Two screens answer back without moving on
-let sent = 0;
-const $ = (q) => pin.querySelector(q);
-function rule() {
-  const dial = $(".limit input"), v = +dial.value, ok = v < 50, [say, act] = $(".say").children;
-  pin.querySelectorAll(".amt").forEach((a, i) => { a.textContent = (i ? "−" : "") + `$${v}.00`; });
-  say.textContent = sent === 2 ? "Approved" : sent ? (ok ? "Done. No waiting" : "With your manager") : ok ? "No manager needed" : "Needs a manager";
-  act.textContent = ok ? "Apply" : "Send for approval"; act.ariaDisabled = !!sent;
-  $(".limit").classList.toggle("over", !ok && sent !== 2); $(".limit").classList.toggle("sent", !!sent); $(".boss").classList.toggle("asked", !ok && sent > 0); $(".boss").classList.toggle("done", sent === 2);
-  $(".req button").textContent = sent === 2 ? "Approved" : "Approve";
-  dial.style.setProperty("--at", (v - 10) / 90); dial.ariaValueText = `$${v}, ${ok ? "no manager needed" : "needs a manager"}`;
-}
-const ACTS = {
-  undo: (b) => { b.textContent = $(".split").classList.toggle("undone") ? "Redo" : "Undo"; },
-  why: (b) => { $(".why").classList.toggle("right", !!b.dataset.ok); $(".why").querySelectorAll("button").forEach((c) => { c.ariaPressed = c === b; }); },
-  send: () => { if (!sent) { sent = 1; rule(); } },
-  approve: () => { if (sent === 1) { sent = 2; rule(); } },
-};
-
 function build() {
-  pin.className = "pin" + (phone ? " phone" : ""); pin.replaceChildren(); unit = document.createElement("div"); unit.className = "unit"; pin.append(unit, next);
-  parts = THINGS.map((t) => {
-    const e = element(t.html); unit.append(e);
-    if (t.job) { const inner = JOBS[t.job].map((m) => { const c = element(m.html); e.firstElementChild.append(c); return { e: c, poses: phone ? m.m : m.d }; }); jobs[t.job] = { e: e.firstElementChild, inner }; pose(t.job); }
-    quiet(e.firstElementChild);
-    const buttons = [...e.querySelectorAll("button")].map((b) => { b.disabled = true; b.onclick = (ev) => press(ev, b); return b; });
-    return { e, at: track(phone ? t.m : t.d), side: t.side || 0, foot: t.foot || 0, buttons };
+  pin.classList.toggle("phone", phone); unit.replaceChildren();
+  parts = THINGS.map((t) => { const e = element(t.html); if (!t.say) e.ariaHidden = "true"; if (t.won) e.firstElementChild.classList.add("won"); unit.append(e); return { ...t, e, at: track(phone ? t.m : t.d) }; });
+  unit.style.transform = `scale(${k})`;
+  const tip = parts.find((q) => q.tip), three = parts.find((q) => q.act), pose = (phone ? THINGS.find((t) => t.act).m : THINGS.find((t) => t.act).d)[b("three")];
+  const stops = [[0, ".more"], [1, ".pick"], [2, ".f-off"], [3, ".apply"], [4, ".place"], [5, ".place"]].map(([q, s]) => { const [x, y] = aim(three, q, s); return [pose[0] + x * pose[2], pose[1] + y * pose[2] + 10, phone ? .6 : 1, 1]; });
+  const P = Object.fromEntries(stops.map((s, i) => [b("three", i), s])), sh = phone ? SHEET.m : SHEET.d, far = phone ? 700 : 900;
+  P[b("three", 5)] = [stops[5][0], stops[5][1] + 60, stops[5][2], 0]; P[b("three") - 1] = [stops[0][0] + 200, far, stops[0][2], 1];
+  const [ax, ay] = aim(parts.find((q) => q.html === sheet), 0, ".x"), cx = [sh[0] + ax * sh[2] + 6, sh[1] + ay * sh[2] + 14, phone ? .6 : 1];
+  P[b("popup")] = [cx[0] + 260, far, cx[2], 1]; P[b("popup", 1)] = [...cx, 1]; P[b("popup", 2)] = [cx[0] + 60, cx[1] + 60, cx[2], 0];
+  tip.at = track(P);
+  // Rings the thing the pop-up hides
+  const order = parts.find((q) => q.e.querySelector(".panel")), mark = parts.find((q) => q.mark), c = phone ? THINGS.find((t) => t.html === panel).m[b("popup")] : THINGS.find((t) => t.html === panel).d[b("popup")];
+  order.e.style.transform = "none"; const o = order.e.getBoundingClientRect(), [u, v] = [".thumb", ".thumb + p"].map((n) => order.e.querySelector(n).getBoundingClientRect()), g = phone ? 7 : 14;
+  const words1 = order.e.querySelector(".item p").innerHTML; mark.e.querySelector("p").innerHTML = words1;
+  const edge = [(u.left - o.left) / k * c[2] + c[0] - (phone ? -14 : -22), (v.right - o.left) / k * c[2] + c[0] + (phone ? 0 : -60)], mid = c[1] + ((v.top + v.bottom) / 2 - o.top) / k * c[2], tall = (phone ? 52 : 92) * c[2] + g * 2;
+  const box = mark.e.firstElementChild, lit = order.e.querySelector(".thumb").getBoundingClientRect(), wide = edge[1] - edge[0] + g * 2, x0 = (edge[0] + edge[1]) / 2 - wide / 2, y0 = mid - tall / 2, to = (q, [l, t, w]) => { q.style.cssText = `left:${l}px;top:${t}px;width:${w}px`; }, inn = (q) => [((q.left - o.left) / k * c[2] + c[0] - x0) / c[2], ((q.top - o.top) / k * c[2] + c[1] - y0) / c[2], q.width / k];
+  box.style.cssText = `width:${wide / c[2]}px;height:${tall / c[2]}px`; to(box.children[0], inn(lit)); to(box.children[1], inn(v));
+  mark.at = track(Object.fromEntries([1, 2].map((n) => [b("popup", n), [(edge[0] + edge[1]) / 2, mid, c[2], 1]])));
+  words = leaves.flatMap((l) => {
+    const p = WORDS[l.id], all = [...l.children]; l.classList.toggle("mid", !p); l.style.transform = `scale(${k})`;
+    const starts = all.map((e) => b(l.id) + +e.querySelector("[data-b]").dataset.b);
+    return all.map((e, i) => { // each paragraph has the page to itself
+      e.style.cssText = p ? (phone ? "left:-172px;top:-338px;width:344px" : `left:${p[0]}px;top:${p[1]}px;width:${p[2]}px`) : "";
+      return { e, from: starts[i], to: (starts[i + 1] ?? b(l.id) + +l.dataset.beats) - 1, spans: [...e.querySelectorAll("[data-b]")].map((s) => ({ s, at: b(l.id) + +s.dataset.b })) };
+    });
   });
-  sent = 0; $(".limit input").oninput = () => { sent = 0; rule(); }; rule(); ACTS.why($(".why button"));
-  words = SCENES.map((s, i) => {
-    const out = [], w = phone ? s.m : s.d;
-    if (w) {
-      const e = element(`<div class="word${w.left ? " left" : ""}" aria-hidden="true" style="--w:${w.w}px${w.fs ? `;--fs:${w.fs}px` : ""}"><h2></h2><p></p></div>`), [h, p] = stops[i].children;
-      e.querySelector("h2").innerHTML = h.innerHTML; if (p.matches("p")) e.querySelector("p").innerHTML = p.innerHTML; else e.querySelector("p").remove();
-      if (w.left) e.firstElementChild.style.transform = "translate(0,-50%)";
-      unit.append(e); out.push({ e, x: w.x, y: w.y });
-    }
-    if (s.push) {
-      const e = element(`<button class="push${s.bg === "#000000" ? " inv" : ""}"></button>`), b = e.firstElementChild, [x, y] = s.push[+phone];
-      b.textContent = stops[i].dataset.push; b.onclick = (ev) => press(ev, b); unit.append(e); out.push({ e, x, y, b });
-    }
-    return out;
-  });
+  const cv = unit.querySelector("canvas"), w = phone ? 360 : 1120, h = phone ? 440 : 500, r = Math.min(3, k * devicePixelRatio);
+  cv.style.cssText = `width:${w}px;height:${h}px`; cv.width = w * r; cv.height = h * r; cv.r = r; cv.last = -1;
 }
 
+// One mark for every store: fifty, then all of them
+const INK = ["#f4711f", "#ef6212", "#f98a3e", "#e9580a", "#f67a2c"];
+function dots(cv, t, o) {
+  const key = t + o * 9; if (cv.last === key) return; cv.last = key;
+  const c = cv.getContext("2d"), w = phone ? 360 : 1120, h = phone ? 440 : 500, cols = phone ? 46 : 92, step = w / cols, n = 2300, per = phone ? 5 : 10, big = phone ? 62 : 100;
+  c.setTransform(cv.r, 0, 0, cv.r, 0, 0); c.clearRect(0, 0, w, h);
+  const top = (h - Math.ceil(n / cols) * step) / 2;
+  for (let i = n - 1; i >= 0; i--) {
+    const x = (i % cols + .5) * step, y = top + (Math.floor(i / cols) + .5) * step;
+    if (i < 50) {
+      const q = ease(clamp(t * 1.6)), a = ease(clamp(o * 2.2 - i / 50)), X = mix((i % per + .5) * (w / per), x, q), Y = mix((Math.floor(i / per) + .5) * (h / (50 / per)), y, q), s = mix(big * (phone ? .5 : .5), step * .66, q) * a;
+      c.fillStyle = INK[i * 7 % 5]; c.fillRect(X - s / 2, Y - s / 2, s, s);
+    } else {
+      const a = clamp(t * 2.3 - .75 - (Math.hypot(x, (y - top)) / Math.hypot(w, h)) * .55 * 1); if (a <= 0) continue;
+      const s = step * .66 * ease(clamp(a * 4)); c.fillStyle = INK[(i * 7 + (i >> 3)) % 5]; c.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+  }
+}
+
+// A beat holds still for the first and last part of its scroll, and turns in between
+const turn = (f) => clamp((f - .16) / .68);
 function draw(p) {
-  const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), f = p - i, now = Math.round(p), t = ease(clamp((f - .08) / .84));
-  const a = rgb(SCENES[i].bg), b = rgb(SCENES[j].bg), c = a.map((v, q) => Math.round(mix(v, b[q], ease(clamp((f - .3) / .4)))));
-  const on = (c[0] * 299 + c[1] * 587 + c[2] * 114) / 1000 > 120 ? "#161617" : "#fff";
-  pin.style.background = `rgb(${c})`; pin.style.color = on; pin.style.setProperty("--on", on);
+  const i = Math.min(N - 1, Math.floor(p)), f = p - i, now = Math.round(p), lin = turn(f);
   for (const q of parts) {
-    const P = q.at[i], Q = q.at[j], y = q.e.style, v = {};
+    const lag = q.lag || 0, t = ease(lag ? clamp(lin * (1 + lag) - lag) : lin), P = q.at[i], Q = q.at[i + 1], y = q.e.style, v = {};
     for (const n in P) v[n] = mix(P[n], Q[n], t);
     v.o = P.o < Q.o ? mix(P.o, Q.o, clamp(t / .25)) : mix(P.o, Q.o, clamp((t - .75) / .25)); // solid while travelling
+    if (q.dip) v.o = P.o < Q.o ? t : P.o > Q.o ? 1 - t : v.o;
+    if (q.dots) v.o = P.o < Q.o ? t : P.o > Q.o ? clamp(1 - t * 1.5) : P.o;
+    if (q.hop && P.x !== Q.x) v.y -= q.hop[+phone] * 4 * t * (1 - t);
+    if (q.act) q.e.firstElementChild.dataset.q = Math.min(5, Math.max(0, now - b(q.act)));
     y.visibility = v.o < .004 ? "hidden" : ""; if (y.visibility) continue;
-    y.opacity = v.o; y.transform = `translate(${v.x + q.side * W / 2}px,${v.y + q.foot * foot}px) rotate(${v.r}deg) scale(${v.s})`;
+    y.opacity = clamp(v.o); y.transform = `translate(${v.x + (q.side || 0) * W / 2}px,${v.y + (q.foot ? H / 2 - (phone ? 400 : 450) : 0)}px) rotate(${v.r}deg) scale(${v.s})`;
     for (const n in v) if (!BASE.has(n)) y.setProperty("--" + n, v[n]);
-    for (const b of q.buttons) { const n = +b.dataset.at, live = now === n && (!b.dataset.q || +b.dataset.q === done[n]); if (b.disabled === live) { b.disabled = !live; b.classList.toggle("live", live && !b.dataset.act); } }
+    if ("v" in v) rule(q.e, Math.round(v.v));
+    if (q.dots) dots(q.e.firstElementChild, clamp((p - b("stores") - .16) / .68), P.o < Q.o ? t : 1);
   }
-  words.forEach((list, n) => { const d = p - n, o = clamp(1 - Math.abs(d) * 3.2); for (const w of list) {
-    const y = w.e.style; y.visibility = o ? "" : "hidden"; y.opacity = o; y.transform = `translate(${w.x}px,${w.y - d * 90}px)`; if (w.b) w.b.disabled = n !== now; } });
-  next.hidden = !!SCENES[now].push || done[now] < LEN[now];
-  for (const n in done) if (done[n] && Math.abs(p - n) > .98) { done[n] = 0; pose(n); } // ready to be done again
+  for (const { e, from, to, spans } of words) {
+    const d = p < from ? p - from : p > to ? p - to : 0, o = ease(clamp(1 - Math.max(0, Math.abs(d) - .12) * 2.9));
+    e.style.opacity = o; e.style.visibility = o ? "" : "hidden"; e.style.setProperty("--up", `${-d * 70}px`);
+    for (const { s, at } of spans) s.style.opacity = at === from ? 1 : ease(clamp((p - at + .62) / .36));
+  }
+  pin.style.setProperty("--hint", clamp(1 - p * 4));
+  return now;
+}
+function rule(e, v) {
+  const ok = v < 50, [say, act] = e.querySelector(".say").children;
+  e.querySelector(".amt").textContent = `$${v}.00`; say.textContent = ok ? "No manager needed" : "Needs a manager"; act.textContent = ok ? "Apply" : "Send for approval";
+  e.firstElementChild.classList.toggle("over", !ok); e.querySelector(".dial").style.setProperty("--at", (v - 10) / 90);
 }
 
-/* ---------- Moving through it ---------- */
-const page = () => stops[0].offsetHeight;
-const top = () => story.offsetTop, here = () => (scrollY - top()) / page();
-let raf = 0, moving = 0, target = 0;
-function paint() { raf = 0; const p = Math.min(N - 1, Math.max(0, here())); place = Math.round(p); draw(calm.matches ? place : p); }
-addEventListener("scroll", () => { raf ||= requestAnimationFrame(paint); }, { passive: true });
-function stop() { cancelAnimationFrame(moving); moving = 0; root.classList.remove("moving"); }
-function go(n, then) {
-  stop(); target = Math.min(N, Math.max(0, n));
-  const from = scrollY, to = top() + target * page(), t0 = performance.now(), ms = calm.matches ? 0 : 1100;
-  if (!ms) { scrollTo({ top: to, behavior: "instant" }); paint(); then?.(); return; }
-  root.classList.add("moving"); // snapping would fight the animation
-  const tick = (now) => { const t = clamp((now - t0) / ms); scrollTo({ top: mix(from, to, t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2), behavior: "instant" }); if (t < 1) moving = requestAnimationFrame(tick); else { stop(); paint(); then?.(); } };
+/* ---------- Scrolling ---------- */
+const beat = () => (story.offsetHeight - pin.offsetHeight) / (N - 1), here = () => (scrollY - story.offsetTop) / beat();
+let raf = 0, idle = 0, rest = 0, moving = 0, held = false;
+const shape = () => `${pin.clientWidth}x${pin.clientHeight}`;
+let was = 0, place = 0; // place: where the reader was before the window changed shape
+const paint = () => { raf = 0; const p = Math.min(N - 1, Math.max(0, here())); if (shape() === was) place = here(); draw(calm.matches ? Math.round(p) : p); };
+const halt = () => { cancelAnimationFrame(moving); moving = 0; clearTimeout(idle); };
+// Scrolling is the reader's own. When it stops between two beats, the page finishes turning the way it was going.
+function settle() {
+  const p = here(), d = p - rest; if (held || calm.matches || p >= N - 1 || p < 0) { rest = Math.round(Math.min(N - 1, Math.max(0, p))); return; }
+  const to = Math.abs(d) < .02 ? Math.round(rest) : d > 0 ? Math.ceil(p - .03) : Math.floor(p + .03);
+  rest = to; const a = scrollY, z = story.offsetTop + to * beat(), t0 = performance.now(), ms = 260 + Math.min(1, Math.abs(z - a) / beat()) * 420;
+  if (Math.abs(z - a) < 1) return;
+  const tick = (now) => { const t = clamp((now - t0) / ms); scrollTo({ top: mix(a, z, 1 - (1 - t) ** 3), behavior: "instant" }); moving = t < 1 ? requestAnimationFrame(tick) : 0; };
   moving = requestAnimationFrame(tick);
 }
-const step1 = (d) => (moving ? target : Math.round(here())) + d;
-const focusNext = () => [next, ...pin.querySelectorAll("button:not(:disabled)")].find((c) => !c.hidden && getComputedStyle(c).visibility === "visible")?.focus({ preventScroll: true });
-let after = 0;
-// One press of a job. The last old step sends the reader on; the last new one leaves the result to look at.
-function work(n, byKey) {
-  done[n]++; pose(n); pin.classList.add("warm"); draw(calm.matches ? place : here()); if (byKey) setTimeout(focusNext, 60);
-  if (n === 4) setTimeout(() => { if (done[4] === 1) { done[4] = 2; pose(4); } }, 1250); // reopened, and blank
-  clearTimeout(after); after = setTimeout(() => { pin.classList.remove("warm"); if (n < 6 && done[n] >= LEN[n] && Math.round(here()) === n) go(n + 1, () => byKey && focusNext()); }, n === 4 ? 3000 : done[n] === LEN[n] ? 750 : 450);
-}
-function press(ev, b) {
-  if (moving && Math.round(here()) !== target) return; // a second click on the way out
-  if (b.dataset.act) return ACTS[b.dataset.act](b);
-  const byKey = ev.detail === 0; // someone on a keyboard keeps their place: focus moves to the next thing to press
-  if (b.dataset.q) { if (b.dataset.q === "2" && b.dataset.at === "6") jobs[6].e.querySelectorAll(".grid button").forEach((c) => c.classList.toggle("chosen", c === b)); return work(+b.dataset.at, byKey); }
-  go(step1(1), () => byKey && focusNext());
-}
-next.onclick = (ev) => press(ev, next);
-addEventListener("touchstart", () => moving && stop(), { passive: true });
-// A wheel notch is too small to get past the snapping by itself, so one notch or one trackpad flick moves one screen.
-let rolled = 0, lastRoll = 0, lastSize = 0, turned = 0;
-addEventListener("wheel", (e) => {
-  const d = e.deltaY * (e.deltaMode ? 40 : 1), p = here(), now = performance.now();
-  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(d)) return;
-  if (!moving && p > N - .02 && (d > 0 || p > N + .02)) return; // the ending scrolls like any page
-  e.preventDefault();
-  if (moving && target === (d > 0 ? N : 0)) return; // already on the way to the end
-  const fresh = now - lastRoll > 160, size = Math.abs(d), again = now - turned > 650 && (size >= 100 || size > lastSize * 1.3);
-  if (fresh) { rolled = 0; turned = 0; }
-  lastRoll = now; lastSize = size;
-  if (turned && !again) return; // what's left of the same flick
-  rolled += d;
-  if (Math.abs(rolled) >= 24) { go(step1(Math.sign(rolled))); rolled = 0; turned = now; }
-}, { passive: false });
-addEventListener("keydown", (e) => {
-  const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, " ": 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
-  if (!d || e.altKey || e.ctrlKey || e.metaKey || here() > N - .5 || e.target.matches("input") || (e.key === " " && e.target.closest("button, a"))) return;
-  e.preventDefault();
-  const n = Math.round(here()); if (d > 0 && !moving && !e.shiftKey && done[n] < LEN[n]) return work(n); // the arrow does the next step, too
-  go(step1(e.key === " " && e.shiftKey ? -1 : d));
-});
+addEventListener("scroll", () => { raf ||= requestAnimationFrame(paint); if (!moving) { clearTimeout(idle); idle = setTimeout(settle, 170); } }, { passive: true });
+for (const n of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(n, halt, { passive: true });
+addEventListener("pointerdown", (e) => { held = e.pointerType === "mouse"; }); addEventListener("pointerup", () => { if (held) { held = false; idle = setTimeout(settle, 170); } });
+addEventListener("touchstart", () => { held = true; }, { passive: true });
+for (const n of ["touchend", "touchcancel"]) addEventListener(n, (e) => { if (!e.touches.length) { held = false; clearTimeout(idle); idle = setTimeout(settle, 200); } }, { passive: true });
 
-function size() {
-  const w = pin.clientWidth, h = page(), p = w / h < .85;
-  k = p ? Math.min(w / 400, h / 800) : Math.min(w / 1600, h / 900); W = w / k; foot = (pin.clientHeight - h / 2) / k;
-  if (p !== phone) { phone = p; build(); }
-  unit.style.transform = `scale(${k})`;
+function fit() {
+  const at = place, inside = was && at < N - .9; story.style.setProperty("--beats", N - 1);
+  const w = pin.clientWidth, h = pin.clientHeight, p = w / h < .85, key = shape();
+  if (key === was) return;
+  k = p ? Math.min(w / 400, h / 800) : Math.min(w / 1600, h / 900); W = w / k; H = h / k; phone = p; build();
+  if (inside && was) scrollTo({ top: story.offsetTop + at * beat(), behavior: "instant" });
+  was = key; rest = Math.round(Math.max(0, Math.min(N - 1, here()))); paint();
 }
-let was = 0;
-new ResizeObserver(() => { const h = page(), at = place, inside = was && here() < N - .5; size(); if (was && h !== was && inside) scrollTo({ top: top() + at * h, behavior: "instant" }); was = h; paint(); }).observe(pin);
-size(); paint();
+new ResizeObserver(fit).observe(pin); fit();
+document.fonts?.ready.then(() => { build(); paint(); });
