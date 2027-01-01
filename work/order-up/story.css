@@ -47,7 +47,7 @@ html:not(.js) .leaf{max-width:28em;margin:auto;padding:4vh 24px}
 .under{color:var(--ink);width:max-content;font-size:36px;font-weight:600;letter-spacing:-.022em;line-height:1}
 
 /* The receipt that did the work of two apps */
-.long{width:600px;height:1040px;padding:34px 48px 0;background:linear-gradient(90deg,#f6f3ec,#fffefb 5% 95%,#f6f3ec);color:#26231f;box-shadow:0 0 0 1px #3a2a100d,0 2px 4px #3a2a100f,0 24px 60px #3a2a101f;font-family:Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.long{width:600px;height:1040px;margin-bottom:-144px;padding:34px 48px 0;background:linear-gradient(90deg,#f6f3ec,#fffefb 5% 95%,#f6f3ec);color:#26231f;box-shadow:0 0 0 1px #3a2a100d,0 2px 4px #3a2a100f,0 24px 60px #3a2a101f;font-family:Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
 .long p{display:flex;justify-content:space-between;align-items:center;height:64px;font-size:27px;font-weight:540}.long p+p{height:72px;padding-bottom:10px}
 .long li{display:flex;gap:30px;align-items:center;height:84px;border-top:2px dashed #ded8cc;font-size:36px;font-weight:600;letter-spacing:-.024em}.long li span{width:26px;color:#9a9285;font-weight:500}
 
