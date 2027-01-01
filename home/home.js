@@ -3,7 +3,7 @@
 {
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const body = document.body, box = $("#cards");
+const body = document.body, box = $("#cards"), panel = $("#projects");
 const all = $$(".card", box), cards = all.filter((c) => !c.classList.contains("extra")), N = cards.length;
 const pile = cards.map((c) => ({ id: c.id.slice(2), brand: c.dataset.brand, title: c.dataset.title }));
 
@@ -15,7 +15,7 @@ const measure = () => {
   root.setProperty("--w", Math.min(386, W - (W < 375 ? 48 : 64)) + "px");
   // On short screens the whole card shrinks a little so the buttons stay in view.
   const short = H < 780, card = 322 / 368 * Math.min(386, W - (W < 375 ? 48 : 64)) + (short ? 212 : 244);
-  root.setProperty("--fit", W < 600 ? Math.max(.84, Math.min(1, (H - 58 - (short ? 146 : 162)) / card)) : W < 900 ? 1 : Math.max(.78, Math.min(1, (H - (H < 740 ? 172 : 248)) / 584)));
+  root.setProperty("--fit", W < 600 ? Math.max(.84, Math.min(1, (H - (short ? 146 : 162)) / card)) : W < 900 ? 1 : Math.max(.78, Math.min(1, (H - (H < 740 ? 100 : 190)) / 584)));
   scale();
 };
 new ResizeObserver(measure).observe(document.documentElement);
@@ -119,6 +119,7 @@ for (const [id, d] of [["#prev", -1], ["#next", 1]]) for (const [ev, on] of [["p
 
 addEventListener("keydown", (e) => {
   if ($("#show").open || e.metaKey || e.ctrlKey || e.altKey) return;
+  const r = panel.getBoundingClientRect(); if (r.top > innerHeight * .6) return; // the arrows belong to the stack, so they wait until it is in view
   if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1);
 });
 // Drag or swipe the top card
@@ -147,7 +148,7 @@ box.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPr
 box.addEventListener("dragstart", (e) => e.preventDefault());
 // Two-finger swipe on a trackpad: one card per gesture
 let pull = 0, quiet = 0, spent = false;
-$("main").addEventListener("wheel", (e) => {
+panel.addEventListener("wheel", (e) => {
   if (view !== "stack" || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
   e.preventDefault(); clearTimeout(quiet); quiet = setTimeout(() => { pull = 0; spent = false; }, 140);
   pull += e.deltaX; if (!spent && Math.abs(pull) > 50) { spent = true; go(pull > 0 ? 1 : -1); }
@@ -163,13 +164,15 @@ const change = (fn) => {
   const t = document.startViewTransition(() => { swap(); name(true); });
   t.finished.finally(() => name(false));
 };
-const show = (v) => { if (v !== view) change(() => { view = v; scrollTo(0, 0); }); };
+const reach = () => panel.scrollIntoView({ behavior: "instant", block: "start" });
+const show = (v) => { if (v !== view) change(() => { view = v; reach(); }); };
 $("#v-stack").onclick = () => show("stack");
 $("#v-grid").onclick = () => show("grid");
 // Other pages link to /#work for every project, and to /#indeed and so on for one card
 addEventListener("hashchange", () => {
   const i = named();
   if (i < 0 && location.hash !== "#work") return;
+  reach();
   if (i >= 0 && view === "stack" && i !== at) { cards.forEach(halt); at = i; settle(); sketch(at); act(at, "enter", 1, 150); }
   else { if (i >= 0) at = i; show(i < 0 ? "grid" : "stack"); }
 });
@@ -195,7 +198,15 @@ dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key ===
 
 if (location.hash === "#work") view = "grid"; else at = Math.max(0, named());
 sketch(at); settle(); measure(); press();
-act(at, "enter", 1, 450);
+// A link to a card or to all the work lands on the panel, not on the opening
+if (location.hash === "#work" || named() >= 0) reach();
+// The first card plays once it is on screen. Until then it holds its first frame
+act(at, "enter", 1, 250);
+const first = cards[at].getAnimations({ subtree: true }).filter((a) => a.id === "act");
+first.forEach((a) => a.pause());
+const look = (el, share, fn) => new IntersectionObserver((list, o) => { if (list[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: share }).observe(el);
+look(box, .5, () => first.forEach((a) => a.playState === "paused" && a.play()));
+$$(".h-tile").forEach((t) => look(t, .35, () => t.classList.add("seen")));
 document.fonts.ready.then(measure);
 const others = () => cards.forEach((_, i) => sketch(i));
 if (document.readyState === "complete") others(); else addEventListener("load", others, { once: true });
