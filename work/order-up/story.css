@@ -6,14 +6,15 @@ html,body,.end{background:#fbf8f0!important}
 .leaf h1{font-size:1.6em;font-weight:660;letter-spacing:-.03em;line-height:1}.leaf small{display:block;margin-top:.8em;font-size:.6em;font-weight:500;letter-spacing:-.01em;line-height:1.4}.nb{white-space:nowrap}
 html:not(.js) .leaf{max-width:28em;margin:auto;padding:4vh 24px}
 .bar.over>a{white-space:nowrap}.js .bar.over{position:absolute;z-index:3;top:0;left:0;right:0}
-.js .story{height:calc(100svh + var(--beats,36)*max(58svh,360px))}
-.js .pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.js .story{height:calc(100svh + var(--beats,21)*max(72svh,420px))}
+.js .pin{touch-action:pan-y pinch-zoom;position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
 .pin,.pin *{-webkit-tap-highlight-color:transparent}
-.js .leaf,.unit{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
+.js .leaf,.unit{position:absolute;left:50%;top:calc(50% - var(--bar,0px)/2);width:0;height:0;transform-origin:0 0}
 .js .leaf{z-index:1;pointer-events:none}.js .leaf>*{position:absolute;translate:0 var(--up,0)}
 .js .leaf>p{font-size:50px;font-weight:600;line-height:1.16;letter-spacing:-.024em}
 .js .leaf>p span{color:color-mix(in srgb,var(--ink),var(--quiet) calc(var(--past,0)*100%))}.js .leaf>p .nb{color:inherit}
 .js #steps>p{font-size:45px}
+.long li{opacity:clamp(0,(var(--n,9) - var(--i))*3 - 2,1)}
 .js .hot .leaf{--quiet:#6b2a00}
 .js .phone .leaf>p{font-size:26px;line-height:1.19;letter-spacing:-.02em}.js .phone #steps>p{font-size:24px}
 .leaf.mid>*{left:0;top:0;width:700px;transform:translate(-50%,-50%);text-align:center;text-wrap:balance}
@@ -21,9 +22,16 @@ html:not(.js) .leaf{max-width:28em;margin:auto;padding:4vh 24px}
 .js .leaf small{width:600px;margin:40px auto 0;font-size:30px;line-height:1.36;text-wrap:balance}.js .leaf .credit{padding:0;margin-top:26px;font-size:24px;color:#6c655b;text-align:center}
 #home.mid>p{width:780px;font-size:72px;font-weight:650;line-height:1.02;letter-spacing:-.032em}
 .phone .leaf.mid>*{width:248px}.phone .leaf h1{font-size:46px}.phone .leaf small{width:216px;margin-top:20px;font-size:17px;line-height:1.38}.phone .leaf .credit{width:200px;margin-top:16px;font-size:14px}.js .phone #home.mid>p{width:240px;font-size:34px;line-height:1.05}
-.pin::after{content:"";position:absolute;left:50%;bottom:36px;width:11px;height:11px;margin-left:-6px;border:solid var(--ink);border-width:0 2px 2px 0;rotate:45deg;opacity:calc(var(--hint,1)*.55);animation:nod 2.6s ease-in-out infinite}
-@keyframes nod{50%{translate:0 7px}}
-html:not(.js) .pin::after{display:none}
+
+/* The controls: back, play, next. The ring fills while a panel plays itself. */
+.turner{position:absolute;z-index:4;left:50%;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:2px;padding:3px;margin-left:-71px;border-radius:99px;background:#fffc;box-shadow:0 0 0 1px #1d1a1612,0 4px 18px #1d1a161f;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+.turner button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#1d1a16;cursor:pointer;transition:background .2s,opacity .25s,scale .2s}
+.turner button:active{scale:.94}.turner button:disabled:not(.play){opacity:.26}.turner button:disabled{cursor:default;scale:1}.turner button:focus-visible{outline:2px solid #1d1a16;outline-offset:-2px}
+@media (hover:hover){.turner button:not(:disabled):hover{background:#1d1a1610}}
+.turner svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.turner .play svg{width:44px;height:44px}
+.turner circle{stroke:#1d1a1624}.turner .arc{stroke:#c73e00;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--t,0));rotate:-90deg;transform-origin:50% 50%}.turner [data-is=again] .arc,.turner [data-is=none] .arc,.turner [data-is=none] circle{opacity:0}
+.turner .play path{opacity:0;transition:opacity .15s}.turner .i-play{fill:currentColor}.turner [data-is=pause] .i-pause,.turner [data-is=play] .i-play,.turner [data-is=again] .i-again{opacity:1}
+.turner b{position:absolute;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums;color:#6c655b;opacity:0;transition:opacity .15s}.turner [data-is=none] b{opacity:1}
 
 /* Everything on stage is placed from the centre and posed by story.js */
 .el{position:absolute;left:0;top:0;transform-origin:0 0}.el>*{position:absolute;transform:translate(-50%,-50%)}
@@ -39,7 +47,7 @@ html:not(.js) .pin::after{display:none}
 .under{color:var(--ink);width:max-content;font-size:36px;font-weight:600;letter-spacing:-.022em;line-height:1}
 
 /* The receipt that did the work of two apps */
-.long{width:600px;height:896px;padding:34px 48px 0;background:linear-gradient(90deg,#f6f3ec,#fffefb 5% 95%,#f6f3ec);color:#26231f;box-shadow:0 0 0 1px #3a2a100d,0 2px 4px #3a2a100f,0 24px 60px #3a2a101f;font-family:Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.long{width:600px;height:1040px;padding:34px 48px 0;background:linear-gradient(90deg,#f6f3ec,#fffefb 5% 95%,#f6f3ec);color:#26231f;box-shadow:0 0 0 1px #3a2a100d,0 2px 4px #3a2a100f,0 24px 60px #3a2a101f;font-family:Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
 .long p{display:flex;justify-content:space-between;align-items:center;height:64px;font-size:27px;font-weight:540}.long p+p{height:72px;padding-bottom:10px}
 .long li{display:flex;gap:30px;align-items:center;height:84px;border-top:2px dashed #ded8cc;font-size:36px;font-weight:600;letter-spacing:-.024em}.long li span{width:26px;color:#9a9285;font-weight:500}
 
