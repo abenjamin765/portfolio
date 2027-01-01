@@ -19,8 +19,8 @@ const night = (lit) => `<div class="lamp">${lit ? "<i></i>" : ""}${img(A + `nigh
 const line = (cost, dots, dark) => `<div class="item">${dark ? img(A + "led-off.webp", "thumb") : img("/assets/bulb.webp", "thumb lit")}<p><small>SKU #1001534130</small><b>Philips</b> Hue Smart Wireless Light Bulb</p><p>${cost}</p>${dots}</div>`;
 const rows = (play) => line(`<b>$50.00</b> each<small>Qty ${roll("5", "6")}</small>`, play ? '<button class="more" data-at="6" data-q="0" aria-label="Open the menu for the bulbs"></button>' : '<i class="more"></i>') + line("<s>$50.00</s> <b>$40.00</b> each<em>$10.00 discount (Damaged)</em>", '<i class="more"></i>', 1);
 const panel = `<div class="ui panel"><div><header><span>Order 2047</span><span>Total $300.00</span></header>${rows()}</div></div>`;
-const cell = (label, to, from, say, play) => `<div>${label}${play ? `<button data-at="6" data-q="2" aria-label="${say}">${roll(to, from)}</button>` : `<span>${from}</span>`}</div>`;
-const sheet = (play) => `<div class="ui sheet"><h4>Apply markdown</h4>${play ? `<span class="x">${cross}</span>` : `<button class="x" data-at="4" data-q="0" aria-label="Close the pop-up">${cross}</button>`}<div class="grid"><div>Reason for Markdown${play ? `<button class="pick" data-at="6" data-q="1" aria-label="Choose a reason: damaged"><span class="roll"><span>6 - Damaged</span><span>Choose a reason</span></span>` : "<span>6 - Damaged"}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>${play ? "</button>" : "</span>"}</div><div>Qty (of 6)<span>1</span></div>${cell("Percent off", "20%", "0%", "Take 20 percent off", play)}${cell("Dollars off", "$10.00", "$0.00", "Take 10 dollars off", play)}${cell("New price", "$40.00", "$50.00", "Set the price to 40 dollars", play)}</div><div class="foot"><span>Cancel</span>${play ? '<button data-at="6" data-q="3">Apply</button>' : "<span>Apply</span>"}</div></div>`;
+const cell = (label, to, from, say, play) => `<div>${label}${play ? `<button data-at="6" data-q="2" aria-label="${say}">${roll(to, from)}</button>` : `<span>${roll(to, from)}</span>`}</div>`;
+const sheet = (play) => `<div class="ui sheet"><h4>Apply markdown</h4>${play ? `<span class="x">${cross}</span>` : `<button class="x" data-at="4" data-q="0" aria-label="Close the pop-up">${cross}</button>`}<div class="grid"><div>Reason for Markdown${play ? `<button class="pick" data-at="6" data-q="1" aria-label="Choose a reason: damaged"><span class="roll"><span>6 - Damaged</span><span>Choose a reason</span></span>` : `<span>${roll("6 - Damaged", "Choose a reason")}`}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>${play ? "</button>" : "</span>"}</div><div>Qty (of 6)<span>1</span></div>${cell("Percent off", "20%", "0%", "Take 20 percent off", play)}${cell("Dollars off", "$10.00", "$0.00", "Take 10 dollars off", play)}${cell("New price", "$40.00", "$50.00", "Set the price to 40 dollars", play)}</div><div class="foot"><span>Cancel</span>${play ? '<button data-at="6" data-q="3">Apply</button>' : "<span>Apply</span>"}</div></div>`;
 
 const app = `<div class="ui app"><header><b>Order 2047</b><span>Counter 3</span></header><div class="lines"><div class="rows"><div>${rows(1)}</div></div><div class="add">Add an item</div><div class="fly">${sheet(1)}</div></div><aside><h4>Order summary</h4><p><span>6 items</span><span>$300.00</span></p><p class="cut"><span>Markdown</span><span>−$10.00</span></p><p class="sum-t"><span>Total</span><span>${roll("$290.00", "$300.00")}</span></p><button class="place" data-at="6" data-q="4"><span>Place order</span><span>Order placed</span></button></aside></div>`;
 const todo = `<div class="todo">${STEPS.map((s, i) => `<button data-at="1" data-q="${i}"><i>${i + 1}</i>${s}</button>`).join("")}</div>`;
@@ -88,7 +88,7 @@ const JOBS = {
     { html: second, d: hold([3, [1500, -75, 1, 1]], [2, [360, -75, 1, 1]], [1, [360, 0, 1, 1, 0, IN]], [2, [360, 0, 1, 1, 0, { k: 1, d: 1 }]]), m: hold([3, [500, -180, .44, 1]], [2, [0, -180, .44, 1]], [1, [0, -150, .44, 1, 0, IN]], [2, [0, -150, .44, 1, 0, { k: 1, d: 1 }]]) },
     { html: '<div class="beam"></div>', d: hold([3, [360, 150, 1, 0]], [1, [360, 240, 1, 1]], [4, [360, 340, 1, 0]]), m: hold([3, [0, -70, .44, 0]], [1, [0, -32, .44, 1]], [4, [0, 5, .44, 0]]) },
   ],
-  4: [{ html: panel, d: hold([2, [0, 130, 1, 1]]), m: hold([2, [0, 60, .97, 1]]) }, { html: sheet(), d: [[-60, 190, 1, 1, -1.5], [-60, 1100, .9, 1, 9]], m: [[0, 130, .66, 1, -2], [0, 900, .66, 1, 10]] }],
+  4: [{ html: panel, d: hold([3, [0, 130, 1, 1]]), m: hold([3, [0, 60, .97, 1]]) }, { html: sheet(), d: [[-60, 190, 1, 1, -1.5, IN], [-60, 1100, .9, 1, 9, IN], [-60, 190, 1, 1, -1.5]], m: [[0, 130, .66, 1, -2, IN], [0, 900, .66, 1, 10, IN], [0, 130, .66, 1, -2]] }],
   6: [{ html: path, d: hold([6, [0, -406, 1, 1]]), m: hold([6, [0, -335, 1, 1]]) }, { html: app, d: hold([6, [0, -60, 1, 1]]), m: hold([6, [0, -62, 1, 1]]) }],
 };
 
@@ -203,10 +203,11 @@ let after = 0;
 // One press of a job. The last old step sends the reader on; the last new one leaves the result to look at.
 function work(n, byKey) {
   done[n]++; pose(n); pin.classList.add("warm"); draw(calm.matches ? place : here()); if (byKey) setTimeout(focusNext, 60);
-  clearTimeout(after); after = setTimeout(() => { pin.classList.remove("warm"); if (n < 6 && done[n] === LEN[n] && Math.round(here()) === n) go(n + 1, () => byKey && focusNext()); }, n === 4 ? 1900 : done[n] === LEN[n] ? 750 : 450);
+  if (n === 4) setTimeout(() => { if (done[4] === 1) { done[4] = 2; pose(4); } }, 1250); // reopened, and blank
+  clearTimeout(after); after = setTimeout(() => { pin.classList.remove("warm"); if (n < 6 && done[n] >= LEN[n] && Math.round(here()) === n) go(n + 1, () => byKey && focusNext()); }, n === 4 ? 3000 : done[n] === LEN[n] ? 750 : 450);
 }
 function press(ev, b) {
-  if (moving) return;
+  if (moving && Math.round(here()) !== target) return; // a second click on the way out
   if (b.dataset.act) return ACTS[b.dataset.act](b);
   const byKey = ev.detail === 0; // someone on a keyboard keeps their place: focus moves to the next thing to press
   if (b.dataset.q) { if (b.dataset.q === "2" && b.dataset.at === "6") jobs[6].e.querySelectorAll(".grid button").forEach((c) => c.classList.toggle("chosen", c === b)); return work(+b.dataset.at, byKey); }
