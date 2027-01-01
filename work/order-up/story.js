@@ -88,7 +88,7 @@ const JOBS = {
     { html: second, d: hold([3, [1500, -75, 1, 1]], [2, [360, -75, 1, 1]], [1, [360, 0, 1, 1, 0, IN]], [2, [360, 0, 1, 1, 0, { k: 1, d: 1 }]]), m: hold([3, [500, -180, .44, 1]], [2, [0, -180, .44, 1]], [1, [0, -150, .44, 1, 0, IN]], [2, [0, -150, .44, 1, 0, { k: 1, d: 1 }]]) },
     { html: '<div class="beam"></div>', d: hold([3, [360, 150, 1, 0]], [1, [360, 240, 1, 1]], [4, [360, 340, 1, 0]]), m: hold([3, [0, -70, .44, 0]], [1, [0, -32, .44, 1]], [4, [0, 5, .44, 0]]) },
   ],
-  4: [{ html: panel, d: hold([3, [0, 130, 1, 1]]), m: hold([3, [0, 60, .97, 1]]) }, { html: sheet(), d: [[-60, 190, 1, 1, -1.5, IN], [-60, 1100, .9, 1, 9, IN], [-60, 190, 1, 1, -1.5]], m: [[0, 130, .66, 1, -2, IN], [0, 900, .66, 1, 10, IN], [0, 130, .66, 1, -2]] }],
+  4: [{ html: panel, d: hold([3, [0, 130, 1, 1]]), m: hold([3, [0, 60, .97, 1]]) }, { html: sheet(), d: [[-235, 172, 1, 1, -1.5, IN], [-235, 1100, .9, 1, 9, IN], [-235, 172, 1, 1, -1.5]], m: [[0, 130, .66, 1, -2, IN], [0, 900, .66, 1, 10, IN], [0, 130, .66, 1, -2]] }],
   6: [{ html: path, d: hold([6, [0, -406, 1, 1]]), m: hold([6, [0, -335, 1, 1]]) }, { html: app, d: hold([6, [0, -60, 1, 1]]), m: hold([6, [0, -62, 1, 1]]) }],
 };
 
@@ -214,7 +214,22 @@ function press(ev, b) {
   go(step1(1), () => byKey && focusNext());
 }
 next.onclick = (ev) => press(ev, next);
-for (const e of ["wheel", "touchstart"]) addEventListener(e, () => moving && stop(), { passive: true });
+addEventListener("touchstart", () => moving && stop(), { passive: true });
+// A wheel notch is too small to get past the snapping by itself, so one notch or one trackpad flick moves one screen.
+let rolled = 0, lastRoll = 0, lastSize = 0, turned = 0;
+addEventListener("wheel", (e) => {
+  const d = e.deltaY * (e.deltaMode ? 40 : 1), p = here(), now = performance.now();
+  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(d)) return;
+  if (!moving && p > N - .02 && (d > 0 || p > N + .02)) return; // the ending scrolls like any page
+  e.preventDefault();
+  if (moving && target === (d > 0 ? N : 0)) return; // already on the way to the end
+  const fresh = now - lastRoll > 160, size = Math.abs(d), again = now - turned > 650 && (size >= 100 || size > lastSize * 1.3);
+  if (fresh) { rolled = 0; turned = 0; }
+  lastRoll = now; lastSize = size;
+  if (turned && !again) return; // what's left of the same flick
+  rolled += d;
+  if (Math.abs(rolled) >= 24) { go(step1(Math.sign(rolled))); rolled = 0; turned = now; }
+}, { passive: false });
 addEventListener("keydown", (e) => {
   const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, " ": 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
   if (!d || e.altKey || e.ctrlKey || e.metaKey || here() > N - .5 || e.target.matches("input") || (e.key === " " && e.target.closest("button, a"))) return;
