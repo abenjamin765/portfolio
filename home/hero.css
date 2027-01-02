@@ -57,13 +57,20 @@ body{background:#f2f1eb}
 .code{right:-10px;bottom:-8px;padding:11px 14px 12px;border-radius:9px;background:#22252a;box-shadow:0 12px 24px -10px #0007;color:#e8ece9;font:500 10.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
 .code *{position:static;color:#7fd1a0}.code u{text-decoration:none;color:#f0b489}
 
-/* 4. An object map: what a song is, what it belongs to, and what it becomes on screen */
-.map{width:368px;height:216px;right:0;inset-block:0;margin-block:auto}
-.map svg{inset:0;width:100%;height:100%}.map path{fill:none;stroke:#b9b6a9;stroke-width:1.5}.map circle{fill:#f8f7f3;stroke:#9a978a;stroke-width:1.5}
-.node{width:86px;padding:11px 12px 12px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #dddbd1,0 5px 12px -7px #3b362438;font-size:13px;font-weight:620;line-height:1;color:#2b2b29}
+/* 4. An object map: what a song is, what it belongs to, and what it becomes on screen. The player’s own sunset fills the tile, and the sentence keeps to the dark end */
+.h-dusk,.h-dusk:hover{background:radial-gradient(70% 120% at 104% -12%,#f0925c 0,#e27a62b3 34%,#e27a6200 72%),linear-gradient(97deg,#21156f 0,#26167f 18%,#331990 34%,#4a1f98 48%,#692699 63%,#8f2e90 81%,#b53884 100%);box-shadow:inset 0 0 0 1px #ffffff24,0 1px 2px #3b36240a}
+.h-tile.h-dusk h2{background:#ffffff26;color:#fff}.h-tile.h-dusk p{color:#fff}
+.map{width:368px;height:216px;right:0;inset-block:0;margin-block:auto;color:#fff}
+.map>svg{z-index:1;inset:0;width:100%;height:100%}.map .draw{fill:none;stroke:#ffffffa6;stroke-width:1.5}.map circle{fill:#fff}
+.node,.made{background:#170b4470;box-shadow:inset 0 0 0 1px #ffffff42,0 10px 22px -12px #10063a8c}
+.node{width:86px;padding:11px 12px 12px;border-radius:10px;font-size:13px;font-weight:620;line-height:1}
 .node.main{left:118px;top:18px;width:108px;height:178px;padding:13px 12px}
-.node *{position:static}.node dl{margin:11px 0 0}.node dt{padding-top:8px;border-top:1px solid #eceae2;font-size:10.5px;font-weight:480;line-height:1.2;color:#77756b}.node dd{margin:1px 0 8px;font-size:12px;font-weight:580;line-height:1.25;letter-spacing:-.01em}
-.made{left:254px;top:39px;width:114px;height:auto;border-radius:13px;box-shadow:0 14px 26px -12px #2a159080}
+.node *{position:static}.node dl{margin:11px 0 0}.node dt{padding-top:8px;border-top:1px solid #ffffff2e;font-size:10.5px;font-weight:480;line-height:1.2;color:#ffffffc7}.node dd{margin:1px 0 8px;font-size:12px;font-weight:580;line-height:1.25;letter-spacing:-.01em}
+.made{left:248px;top:28px;width:120px;height:158px;border-radius:16px;font-family:Inter,Arial,sans-serif}
+.made img{left:6px;top:6px;width:108px;height:88px;border-radius:11px;object-fit:cover;object-position:50% 40%}
+.made b{left:12px;top:104px;font-size:11.5px;font-weight:640;line-height:1;letter-spacing:-.02em;white-space:nowrap}.made small{left:12px;top:119px;font-size:10px;font-weight:450;line-height:1;letter-spacing:-.005em;color:#ffffffc7;white-space:nowrap}
+.made i{right:11px;top:104px;width:24px;height:24px;border-radius:50%;background:#fff}.made i svg{left:4.5px;top:4px;width:16px;height:16px;fill:#161617}
+.made u{left:12px;right:12px;top:141px;height:3px;border-radius:2px;background:linear-gradient(90deg,#fff 38%,#ffffff57 0)}.made u::after{content:"";position:absolute;left:38%;top:-3px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff}
 
 /* 5. Three needs become one program. The dots are its real team counts */
 .join{width:372px;height:216px;right:0;inset-block:0;margin-block:auto}
@@ -119,6 +126,7 @@ body{background:#f2f1eb}
 .h-tile:not(.slim-t) .h-say{width:auto;max-width:none}.h-tile p{font-size:19px}
 .pic{flex:none;height:246px;margin-top:20px}
 .fit:not(.win,.app,.code,.beta){right:auto;left:50%;translate:-50% 0}
+.h-dusk,.h-dusk:hover{background:radial-gradient(90% 62% at 106% 104%,#f0925c 0,#e27a62b3 36%,#e27a6200 76%),linear-gradient(168deg,#21156f 0,#26167f 20%,#331990 38%,#4a1f98 52%,#692699 67%,#8f2e90 84%,#b53884 100%)}
 .pic.p-win{height:150px;margin-top:10px}.pic.p-app{height:212px;margin-bottom:-22px}.p-app .app{right:0}.p-app .code{bottom:16px}.pic.p-map,.pic.p-join{height:216px}
 }
 @media(max-width:419px){.h-tile{--k:.84}.win,.app,.code,.beta{zoom:1}.pic{height:222px}.pic.p-map,.pic.p-join{height:182px}}
