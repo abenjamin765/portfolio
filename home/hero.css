@@ -22,72 +22,56 @@ body{background:#f2f1eb}
 
 /* Tiles */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(30px,4.6svh,44px)}
-.h-tile{--k:1;position:relative;display:flex;grid-column:span 6;min-height:286px;padding:26px;border-radius:20px;overflow:hidden;background:#f8f7f3;box-shadow:inset 0 0 0 1px #dddbd1,0 1px 2px #3b36240a;transition:background .3s,translate .45s var(--ease),box-shadow .45s}
+.h-tile{--k:1;position:relative;display:flex;grid-column:span 6;min-height:300px;padding:32px;border-radius:22px;overflow:hidden;background:#fbfaf7;transition:translate .45s var(--ease),box-shadow .45s}
 .h-tile.slim-t{grid-column:span 3;flex-direction:column}
-.h-tile.h-low{min-height:268px}
-.h-tile h2{width:max-content;padding:9px 11px 9px;border-radius:99px;background:#e9e6db;font-size:14.5px;font-weight:560;line-height:1;letter-spacing:-.008em;text-box:trim-both cap alphabetic;color:#2b2b29}
-.h-tile p{margin-top:13px;font-size:20px;font-weight:470;line-height:1.32;letter-spacing:-.016em;color:#1d1d1c;text-wrap:pretty}
+.h-tile h2{font-size:14.5px;font-weight:520;line-height:1;letter-spacing:-.005em;color:#706e66}
+.h-tile p{margin-top:13px;font-size:20px;font-weight:470;line-height:1.32;letter-spacing:-.016em;color:#1d1d1c;text-wrap:balance}
 .h-tile .h-say{position:relative;z-index:2;flex:none}
-.h-tile:not(.slim-t) .h-say{width:38%;max-width:250px}
+.h-tile:not(.slim-t) .h-say{width:36%;max-width:236px}
 .pic{position:relative;flex:1;pointer-events:none}
 .fit{position:absolute;zoom:var(--k)}
 .fit *{position:absolute}
-@media(hover:hover){.h-tile:hover{translate:0 -3px;background:#fbfaf7;box-shadow:inset 0 0 0 1px #d3d0c4,0 18px 34px -20px #3b362447}}
+@media(hover:hover){.h-tile:hover{translate:0 -3px;box-shadow:0 18px 34px -20px #3b362447}}
 
-/* 1. Aaron’s picture in three layers, so the tablet, the order card and the checklist can arrive one by one */
-.scene{width:384px;height:251px;right:-8px;inset-block:0;margin-block:auto}.scene img{display:block;height:auto}
-.count{right:-4px;bottom:-9px;padding:12px 15px 11px;border-radius:11px;background:#fdebdc;box-shadow:inset 0 0 0 1px #eab68d,0 10px 20px -10px #8a4a1c59;color:#8f3f0c;text-align:center}
-.count *{position:static;display:block}.count b{font-size:25px;font-weight:680;line-height:1;letter-spacing:-.025em}.count small{margin-top:5px;font-size:12px;font-weight:620;line-height:1;letter-spacing:.02em}
+/* One picture to a tile, and nothing in it that the sentence already says */
+/* 1. Aaron’s picture: the tablet, its map and the store */
+.scene{width:344px;height:211px;right:0;inset-block:0;margin-block:auto}.scene img{display:block;width:100%;height:auto}
 
-/* 2. Results. Level, then a step up when the switch goes to Sponsored. An idea, not measured data */
+/* 2. Results. Level, then a step up. An idea, not measured data */
 @property --up{syntax:"<integer>";inherits:true;initial-value:15}
-.win{inset:auto 0 0;height:146px}
-.win svg{left:0;top:2px;width:100%;height:96px;overflow:visible}
-.win .h-num{left:-3px;top:13px;font-size:58px;font-weight:690;line-height:1;letter-spacing:-.045em;color:#bd5430;font-variant-numeric:tabular-nums}
+.win{inset:auto 0 0;height:132px}
+.win svg{left:0;bottom:0;width:100%;height:84px;overflow:visible}
+.win .h-num{left:-3px;top:0;font-size:64px;font-weight:680;line-height:1;letter-spacing:-.045em;color:#bd5430;font-variant-numeric:tabular-nums}
 .win .h-num::before{counter-reset:n var(--up);content:"+" counter(n) "%"}
-/* Like Indeed's own fields and buttons: Noto Sans, a dark hairline, 8px corners, #2557a7 */
-.h-pick{left:0;right:0;bottom:0;display:flex;height:38px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #767676;font:500 14px/38px Noto,Arial,sans-serif;letter-spacing:0;text-align:center}
-.h-pick *{position:relative;flex:1;color:#2d2d2d}.h-pick .on{flex:1.25;border-radius:0 8px 8px 0;background:#2557a7;color:#fff;font-weight:700}
 
-/* 3. Green Loom, with the code that runs it */
-.app{left:0;right:-4px;top:22px;height:190px;border-radius:12px 12px 0 0;background:#fff;box-shadow:0 0 0 1px #dddbd1,0 16px 34px -16px #3b36244d;overflow:hidden}
-.app .h-dots{left:12px;top:12px;display:flex;gap:5px;padding:0;background:none}.app .h-dots u{position:static;width:7px;height:7px;border-radius:50%;background:#d6d4cb}
-.app .logo{left:12px;top:32px;width:16px;height:16px}
-.app nav{left:0;top:0;bottom:0;width:78px;background:#f3f5f0;border-right:1px solid #e6e5dd}
-.app nav em{left:8px;right:8px;padding:5px 5px 6px;border-radius:5px;font-size:10.5px;font-weight:540;font-style:normal;line-height:1;color:#5d675f}
-.app nav em.on{background:#dcebdd;color:#14492f}
-.app .hero-p{left:78px;right:0;top:0;height:86px;width:calc(100% - 78px);object-fit:cover;object-position:50% 46%}
-.app strong{left:90px;top:96px;font-size:12.5px;font-weight:650;line-height:1.2;letter-spacing:-.015em;color:#14392a;white-space:nowrap}.app .cost{top:113px;font-weight:520;color:#56675c}
-.beta{right:-10px;top:10px;padding:8px 11px;border-radius:99px;background:#dd6f26;color:#fff;font-size:12px;font-weight:680;line-height:1;letter-spacing:.05em;text-box:trim-both cap alphabetic;box-shadow:0 6px 14px -6px #8a4a1c99}
-.code{right:-10px;bottom:-8px;padding:11px 14px 12px;border-radius:9px;background:#22252a;box-shadow:0 12px 24px -10px #0007;color:#e8ece9;font:500 10.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
-.code *{position:static;color:#7fd1a0}.code u{text-decoration:none;color:#f0b489}
+/* 3. A product page from the Green Loom store, rising from the bottom edge */
+.app{left:0;right:0;top:26px;bottom:-32px;border-radius:14px 14px 0 0;background:#fff;box-shadow:0 14px 40px -14px #3b362433;overflow:hidden}
+.app img{left:0;top:0;width:100%;height:calc(100% - 46px);object-fit:cover;object-position:50% 46%}
+.app strong,.app span{bottom:16px;font-size:14px;line-height:1;letter-spacing:-.015em;color:#14392a;white-space:nowrap}.app strong{left:16px;font-weight:620}.app span{right:16px;color:#56675c}
 
-/* 4. An object map: what a song is, what it belongs to, and what it becomes on screen. The player’s own sunset fills the tile, and the sentence keeps to the dark end */
-.h-dusk,.h-dusk:hover{background:radial-gradient(70% 120% at 104% -12%,#f0925c 0,#e27a62b3 34%,#e27a6200 72%),linear-gradient(97deg,#21156f 0,#26167f 18%,#331990 34%,#4a1f98 48%,#692699 63%,#8f2e90 81%,#b53884 100%);box-shadow:inset 0 0 0 1px #ffffff24,0 1px 2px #3b36240a}
-.h-tile.h-dusk h2{background:#ffffff26;color:#fff}.h-tile.h-dusk p{color:#fff}
-.map{width:368px;height:216px;right:0;inset-block:0;margin-block:auto;color:#fff}
+/* 4. An object map: what a song is, and what it becomes on screen. The player’s own sunset fills the tile, and the sentence keeps to the dark end */
+.h-dusk,.h-dusk:hover{background:radial-gradient(70% 120% at 104% -12%,#f0925c 0,#e27a62b3 34%,#e27a6200 72%),linear-gradient(97deg,#21156f 0,#26167f 18%,#331990 34%,#4a1f98 48%,#692699 63%,#8f2e90 81%,#b53884 100%)}
+.h-tile.h-dusk h2{color:#ffffffbf}.h-tile.h-dusk p{color:#fff}
+.map{width:320px;height:210px;right:0;inset-block:0;margin-block:auto;color:#fff}
 .map>svg{z-index:1;inset:0;width:100%;height:100%}.map .draw{fill:none;stroke:#ffffffa6;stroke-width:1.5}.map circle{fill:#fff}
-.node,.made{background:#170b4470;box-shadow:inset 0 0 0 1px #ffffff42,0 10px 22px -12px #10063a8c}
-.node{width:86px;padding:11px 12px 12px;border-radius:10px;font-size:13px;font-weight:620;line-height:1}
-.node.main{left:118px;top:18px;width:108px;height:178px;padding:13px 12px}
-.node *{position:static}.node dl{margin:11px 0 0}.node dt{padding-top:8px;border-top:1px solid #ffffff2e;font-size:10.5px;font-weight:480;line-height:1.2;color:#ffffffc7}.node dd{margin:1px 0 8px;font-size:12px;font-weight:580;line-height:1.25;letter-spacing:-.01em}
-.made{left:248px;top:28px;width:120px;height:158px;border-radius:16px;font-family:Inter,Arial,sans-serif}
+.node,.made{background:#170b4470;box-shadow:inset 0 0 0 1px #ffffff38,0 10px 22px -12px #10063a8c}
+.node{left:0;top:10px;width:132px;height:190px;padding:16px;border-radius:16px;font-size:15px;font-weight:620;line-height:1}
+.node *{position:static}.node dl{margin:12px 0 0}.node dt{padding-top:8px;border-top:1px solid #ffffff2e;font-size:11px;font-weight:480;line-height:1.2;color:#ffffffc7}.node dd{margin:1px 0 7px;font-size:13px;font-weight:580;line-height:1.25;letter-spacing:-.01em}
+.made{zoom:1.1667;left:154.3px;top:11px;width:120px;height:158px;border-radius:15px;font-family:Inter,Arial,sans-serif}
 .made img{left:6px;top:6px;width:108px;height:88px;border-radius:11px;object-fit:cover;object-position:50% 40%}
 .made b{left:12px;top:104px;font-size:11.5px;font-weight:640;line-height:1;letter-spacing:-.02em;white-space:nowrap}.made small{left:12px;top:119px;font-size:10px;font-weight:450;line-height:1;letter-spacing:-.005em;color:#ffffffc7;white-space:nowrap}
 .made i{right:11px;top:104px;width:24px;height:24px;border-radius:50%;background:#fff}.made i svg{left:4.5px;top:4px;width:16px;height:16px;fill:#161617}
 .made u{left:12px;right:12px;top:141px;height:3px;border-radius:2px;background:linear-gradient(90deg,#fff 38%,#ffffff57 0)}.made u::after{content:"";position:absolute;left:38%;top:-3px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff}
 
-/* 5. Three needs become one program. The dots are its real team counts */
-.join{width:372px;height:216px;right:0;inset-block:0;margin-block:auto}
-.join svg{inset:0;width:100%;height:100%}.join path{fill:none;stroke:#b0ad9f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.need{left:0;width:122px;padding:10px 0;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #d5d2c6;font-size:13px;font-weight:560;line-height:1;text-align:center;color:#2b2b29;text-box:trim-both cap alphabetic}
-.teams{display:grid;gap:6px;bottom:42px}.teams u{position:static;width:20px;height:20px;border-radius:6px;background:#2f6b52}
-.teams.h-six{left:198px;grid-template-columns:repeat(2,20px)}.teams.h-six u{background:#9dbfae}.teams.all{left:274px;grid-template-columns:repeat(4,20px);direction:ltr}
-.join small{bottom:14px;font-size:13px;font-weight:560;line-height:1;color:#4a4a47;white-space:nowrap}
+/* 5. Three needs become one program. The squares are its real team counts: 6, then 16 */
+.join{width:340px;height:210px;right:0;inset-block:0;margin-block:auto}
+.join svg{inset:0;width:100%;height:100%}.join path{fill:none;stroke:#c4c1b4;stroke-width:1.5;stroke-linecap:round}
+.need{left:0;font-size:14px;font-weight:500;line-height:18px;letter-spacing:-.01em;white-space:nowrap;color:#4a4a47}
+.teams{display:grid;gap:7px;left:212px;top:28px;grid-template-columns:repeat(4,26.750px)}.teams u{position:static;height:26.750px;border-radius:7px;background:#b9d0c4}.teams .first{background:#2f6b52}
+.join small{left:212px;top:174px;font-size:14px;font-weight:500;line-height:1;letter-spacing:-.01em;color:#4a4a47;white-space:nowrap}
 
 /* The scenes assemble once, when their tile comes into view. Everything to read is there from the start */
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
-@keyframes land{from{opacity:0;translate:0 -34px}}
 @keyframes lift{from{opacity:0;translate:0 26px}}
 @keyframes pop{from{opacity:0;scale:.5}}
 @keyframes draw{from{stroke-dashoffset:1}}
@@ -96,22 +80,16 @@ body{background:#f2f1eb}
 @keyframes along{from{transform:scaleX(0)}}
 @keyframes slide{from{opacity:0;translate:-16px 0}}
 .js .h-tile:not(.seen) *{animation-play-state:paused!important}
-.s-tablet,.app{animation:lift .8s var(--ease) .1s backwards}
-.s-card{animation:slide .7s var(--ease) .5s backwards}.s-panel{animation:land .7s var(--ease) .68s backwards}
-.count,.beta{animation:pop .5s cubic-bezier(.3,1.5,.5,1) 1.15s backwards}.beta{animation-delay:.8s}
+.scene,.app{animation:lift .8s var(--ease) .1s backwards}
 .h-num{animation:count 1s cubic-bezier(.2,.7,.2,1) .2s backwards}
-.draw{stroke-dasharray:1;animation:draw .9s cubic-bezier(.4,0,.2,1) .25s backwards}
-.sweep{animation:wipe .9s cubic-bezier(.4,0,.2,1) .25s backwards}
-.win .head{animation:pop .3s ease-out 1.05s backwards;transform-box:fill-box;transform-origin:50% 50%}
-.code{animation:lift .6s var(--ease) .62s backwards}
-.node{animation:lift .6s var(--ease) calc(.1s + var(--i,0)*.08s) backwards}.node.main{--i:4}.map .draw{animation-delay:.5s}.map circle{animation:pop .3s .5s backwards}.made{animation:slide .7s var(--ease) 1s backwards}
-.need{animation:slide .5s var(--ease) calc(.1s + var(--i,0)*.09s) backwards}.join .draw{animation-delay:.42s;animation-duration:.6s}
-.teams u{animation:pop .36s cubic-bezier(.3,1.5,.5,1) calc(.9s + var(--i)*.035s) backwards}.teams.all u{animation-delay:calc(1.2s + var(--i)*.045s)}
-.join .head{animation:pop .3s .95s backwards;transform-box:fill-box;transform-origin:50% 50%}.join small{animation:pop .3s .9s backwards}.join small:last-child{animation-delay:1.2s}
+.draw{stroke-dasharray:1;animation:draw .7s cubic-bezier(.4,0,.2,1) .3s backwards}
+.sweep{animation:wipe .9s cubic-bezier(.4,0,.2,1) .25s backwards}.win .head{animation:pop .3s ease-out 1.05s backwards;transform-box:fill-box;transform-origin:50% 50%}
+.node{animation:lift .6s var(--ease) .1s backwards}.map circle{animation:pop .3s .5s backwards}.map .draw{animation:draw .35s ease-out .6s backwards}.made{animation:slide .7s var(--ease) .8s backwards}
+.need{animation:slide .5s var(--ease) calc(.1s + var(--i,0)*.09s) backwards}.teams u{animation:pop .36s cubic-bezier(.3,1.5,.5,1) calc(.85s + var(--i)*.04s) backwards}
 .time li+li i::before{animation:along .2s linear calc(.1s + var(--at,0)*.2s) backwards}.time li:nth-child(3){--at:1}.time li:nth-child(4){--at:2}.time li:nth-child(5){--at:3}.time li:nth-child(6){--at:4}
 
-@media(min-width:1080px) and (max-width:1379px){.h-tile{--k:.84}.h-tile p{font-size:18px}.win,.app,.code,.beta{zoom:1}.win .h-num{font-size:46px;top:20px}}
-@media(min-width:1080px) and (max-width:1199px){.h-tile{--k:.7;padding:22px}.h-tile.h-low{min-height:214px}.app nav{display:none}.app .hero-p{left:0;width:100%}.app strong{left:14px}.h-tile p{font-size:17px}}
+@media(min-width:1080px) and (max-width:1379px){.h-tile{--k:.84;min-height:280px;padding:26px}.h-tile p{font-size:18px}.win,.app{zoom:1}.app{bottom:-26px}.win .h-num{font-size:54px;top:8px}}
+@media(min-width:1080px) and (max-width:1199px){.h-tile{--k:.78}.h-tile p{font-size:17px}}
 @media(max-width:1079px){
 .h-tile{grid-column:1/-1}.h-tile.slim-t{grid-column:span 6}
 .time{--s:.74}.time b{height:32px;gap:5px}.time span{white-space:normal;text-wrap:balance;max-width:8.5em;margin-inline:auto;min-height:2.7em}
@@ -127,12 +105,12 @@ body{background:#f2f1eb}
 .time .now time{margin:-6px -9px -6px 0;padding:5px 9px}
 @keyframes along{from{transform:scaleY(0)}}
 .bento{margin-top:28px;gap:12px}
-.h-tile,.h-tile.slim-t{grid-column:1/-1;flex-direction:column;min-height:0;padding:22px 20px;border-radius:20px}
+.h-tile,.h-tile.slim-t{grid-column:1/-1;flex-direction:column;min-height:0;padding:26px 24px;border-radius:20px}
 .h-tile:not(.slim-t) .h-say{width:auto;max-width:none}.h-tile p{font-size:19px}
-.pic{flex:none;height:246px;margin-top:20px}
-.fit:not(.win,.app,.code,.beta){right:auto;left:50%;translate:-50% 0}
+.pic{flex:none;height:226px;margin-top:22px}
+.fit:not(.win,.app){right:auto;left:50%;translate:-50% 0}
 .h-dusk,.h-dusk:hover{background:radial-gradient(90% 62% at 106% 104%,#f0925c 0,#e27a62b3 36%,#e27a6200 76%),linear-gradient(168deg,#21156f 0,#26167f 20%,#331990 38%,#4a1f98 52%,#692699 67%,#8f2e90 84%,#b53884 100%)}
-.pic.p-win{height:150px;margin-top:10px}.pic.p-app{height:212px;margin-bottom:-22px}.p-app .app{right:0}.p-app .code{bottom:16px}.pic.p-map,.pic.p-join{height:216px}
+.pic.p-win{height:136px;margin-top:20px}.pic.p-app{height:200px;margin:22px 0 -26px}.p-app .app{top:0;bottom:0}
 }
-@media(max-width:419px){.h-tile{--k:.84}.win,.app,.code,.beta{zoom:1}.pic{height:222px}.pic.p-map,.pic.p-join{height:182px}}
-@media(max-width:374px){.h-tile{--k:.76}.time span{display:none}.pic{height:200px}.pic.p-map,.pic.p-join{height:166px}}
+@media(max-width:419px){.h-tile{--k:.88}.win,.app{zoom:1}.pic{height:200px}}
+@media(max-width:374px){.h-tile{--k:.8}.time span{display:none}.pic{height:182px}}
