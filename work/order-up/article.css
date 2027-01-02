@@ -14,7 +14,6 @@
 .text h2{font-size:clamp(38px,4.5vw,66px);font-weight:655;line-height:1.02;letter-spacing:-.032em;text-wrap:balance}
 .text p{font-size:clamp(19px,1.7vw,24px);font-weight:450;line-height:1.56;letter-spacing:-.006em;text-wrap:pretty}
 .text h2+p{margin-top:clamp(22px,2.4vw,36px)}.text p+p{margin-top:1.05em}
-.text .no{margin-bottom:12px!important;font-size:clamp(17px,1.4vw,20px);font-weight:600;letter-spacing:-.01em;line-height:1.2;color:var(--deep)}
 
 .act{position:relative;width:min(100%,1500px);margin:0 auto;aspect-ratio:var(--d)}.act.bleed{width:100%}
 .js .act .pin{position:absolute;inset:0;height:auto;touch-action:auto;background:none!important}
@@ -27,8 +26,6 @@ html:not(.js) .act{display:none}
 .chapter{padding-top:clamp(96px,13vw,200px)}
 .chapter .act+.text{margin-top:clamp(36px,4vw,60px)}.chapter .text+.act{margin-top:clamp(48px,6vw,88px)}
 .chapter .act.bleed+.text,.chapter .act.fade+.text{margin-top:clamp(44px,5vw,72px)}
-.again{margin-top:clamp(30px,3.4vw,52px);font-size:clamp(17px,1.5vw,21px);font-weight:600}.again a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.28em}
-.again a:hover{color:var(--deep)}
 
 @media(max-width:700px){
   .act{aspect-ratio:var(--m)}.fade .pin{mask:linear-gradient(#000 calc(100% - 50px),#0000)}
