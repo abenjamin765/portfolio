@@ -1,0 +1,99 @@
+/* ---------- About: employee badges ----------
+   Five badges hang from a full-width rule under the header and sway once as they settle.
+   --x and --w place each badge in the row; --pin is where its lanyard leaves the rule. */
+.site-head:has(~ main .badges),
+.site-head:has(~ main .badges) nav {
+  border-bottom: 0;
+}
+.badges {
+  position: relative;
+  border-top: 1px solid var(--rule);
+}
+.badges ul {
+  position: relative;
+  width: min(100%, 1760px);
+  aspect-ratio: 3369 / 1130;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  /* Clip at the rule only, so a swinging badge is never cut at the sides. */
+  clip-path: inset(0 -100vw -80px);
+}
+.badges li {
+  position: absolute;
+  left: var(--x);
+  width: var(--w);
+  margin: 0;
+  /* Start above the rule, so no cut end of a lanyard shows mid-swing. */
+  top: 0;
+  translate: 0 -7%;
+  transform-origin: var(--pin) -12%;
+}
+.badges img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.badges + .about-spread {
+  padding-top: clamp(56px, 6vw, 96px);
+}
+
+/* Phones and small tablets: the same rail at a readable size, slid sideways. */
+@media (max-width: 860px) {
+  .badges ul {
+    display: flex;
+    gap: 14px;
+    width: auto;
+    aspect-ratio: auto;
+    padding: 0 max(24px, 4vw) 12px;
+    overflow: auto hidden;
+    clip-path: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: max(24px, 4vw);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .badges ul::-webkit-scrollbar {
+    display: none;
+  }
+  .badges li {
+    position: static;
+    flex: 0 0 clamp(214px, 30vw, 240px);
+    width: auto;
+    /* Shorter lanyards, so the headline stays close. */
+    margin-block: -44px 0;
+    translate: none;
+    scroll-snap-align: start;
+  }
+  .badges:has(ul:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .badges ul:focus-visible {
+    outline: 0;
+  }
+  /* Five portraits already; go straight to the headline. */
+  .badges + .about-spread {
+    grid-template-columns: 1fr;
+    padding-top: 40px;
+  }
+  .badges + .about-spread .about-portrait {
+    display: none;
+  }
+}
+
+/* One nudge from rest, then each swing smaller than the last. Under five seconds in all. */
+@media (prefers-reduced-motion: no-preference) {
+  .badges.is-ready li {
+    animation: badge-settle 4.2s calc(var(--i) * 70ms) linear;
+  }
+}
+@keyframes badge-settle {
+  0% { transform: rotate(0); animation-timing-function: cubic-bezier(.35, 0, .4, 1); }
+  15% { transform: rotate(-3.2deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  35% { transform: rotate(2.2deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  54% { transform: rotate(-1.3deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  72% { transform: rotate(.7deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  88% { transform: rotate(-.25deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  100% { transform: rotate(0); }
+}
