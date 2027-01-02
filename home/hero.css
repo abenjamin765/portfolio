@@ -22,9 +22,9 @@ body{background:#f2f1eb}
 
 /* Tiles */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(30px,4.6svh,44px)}
-.h-tile{--k:1;position:relative;display:flex;grid-column:span 6;min-height:300px;padding:32px;border-radius:22px;overflow:hidden;background:#fbfaf7;transition:translate .45s var(--ease),box-shadow .45s}
+.h-tile{--k:1;position:relative;display:flex;grid-column:span 6;min-height:314px;padding:32px;border-radius:22px;overflow:hidden;background:#fbfaf7;transition:translate .45s var(--ease),box-shadow .45s}
 .h-tile.slim-t{grid-column:span 3;flex-direction:column}
-.h-tile h2{font-size:14.5px;font-weight:520;line-height:1;letter-spacing:-.005em;color:#706e66}
+.h-tile h2{width:max-content;padding:8.5px 11px;border-radius:99px;background:#f1efe8;font-size:14px;font-weight:520;line-height:1;letter-spacing:-.005em;text-box:trim-both cap alphabetic;color:#625f57}
 .h-tile p{margin-top:13px;font-size:20px;font-weight:470;line-height:1.32;letter-spacing:-.016em;color:#1d1d1c;text-wrap:balance}
 .h-tile .h-say{position:relative;z-index:2;flex:none}
 .h-tile:not(.slim-t) .h-say{width:36%;max-width:236px}
@@ -51,7 +51,7 @@ body{background:#f2f1eb}
 
 /* 4. An object map: what a song is, and what it becomes on screen. The player’s own sunset fills the tile, and the sentence keeps to the dark end */
 .h-dusk,.h-dusk:hover{background:radial-gradient(70% 120% at 104% -12%,#f0925c 0,#e27a62b3 34%,#e27a6200 72%),linear-gradient(97deg,#21156f 0,#26167f 18%,#331990 34%,#4a1f98 48%,#692699 63%,#8f2e90 81%,#b53884 100%)}
-.h-tile.h-dusk h2{color:#ffffffbf}.h-tile.h-dusk p{color:#fff}
+.h-tile.h-dusk h2{background:#ffffff1c;color:#ffffffe0}.h-tile.h-dusk p{color:#fff}
 .map{width:320px;height:210px;right:0;inset-block:0;margin-block:auto;color:#fff}
 .map>svg{z-index:1;inset:0;width:100%;height:100%}.map .draw{fill:none;stroke:#ffffffa6;stroke-width:1.5}.map circle{fill:#fff}
 .node,.made{background:#170b4470;box-shadow:inset 0 0 0 1px #ffffff38,0 10px 22px -12px #10063a8c}
@@ -97,7 +97,7 @@ body{background:#f2f1eb}
 .made svg{animation:show .2s ease-out 1.92s backwards}.made u{animation:show .2s ease-out 1.92s backwards,scrub .6s cubic-bezier(.4,0,.2,1) 2.02s backwards}
 .time li+li i::before{animation:along .2s linear calc(.1s + var(--at,0)*.2s) backwards}.time li:nth-child(3){--at:1}.time li:nth-child(4){--at:2}.time li:nth-child(5){--at:3}.time li:nth-child(6){--at:4}
 
-@media(min-width:1080px) and (max-width:1379px){.h-tile{--k:.84;min-height:280px;padding:26px}.h-tile p{font-size:18px}.app{zoom:1;bottom:-26px}}
+@media(min-width:1080px) and (max-width:1379px){.h-tile{--k:.84;min-height:294px;padding:26px}.h-tile p{font-size:18px}.app{zoom:1;bottom:-26px}}
 @media(min-width:1080px) and (max-width:1199px){.h-tile{--k:.78}.h-tile p{font-size:17px}.up{width:180px;height:58px;border-radius:16px}.up span{font-size:21px}.h-cur{left:calc(50% + 54px);top:calc(50% + 1px)}}
 @media(max-width:1079px){
 .h-tile{grid-column:1/-1}.h-tile.slim-t{grid-column:span 6}
