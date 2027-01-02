@@ -40,9 +40,9 @@ body{background:#f2f1eb}
 .win svg{left:0;top:2px;width:100%;height:96px;overflow:visible}
 .win .h-num{left:-3px;top:13px;font-size:58px;font-weight:690;line-height:1;letter-spacing:-.045em;color:#bd5430;font-variant-numeric:tabular-nums}
 .win .h-num::before{counter-reset:n var(--up);content:"+" counter(n) "%"}
-.h-pick{left:0;right:0;bottom:0;display:flex;padding:3px;border-radius:11px;background:#e9e6db;font-size:13.5px;font-weight:560;line-height:1;text-align:center}
-.h-pick *{position:relative;flex:1;padding:9px 4px 10px;border-radius:8.500px;color:#6a685f}.h-pick .on{flex:1.25;color:#1d1d1c}
-.h-pick .on::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#fff;box-shadow:0 1px 3px #3b36242e}.h-pick .on{z-index:0}
+/* Like Indeed's own fields and buttons: Noto Sans, a dark hairline, 8px corners, #2557a7 */
+.h-pick{left:0;right:0;bottom:0;display:flex;height:38px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #767676;font:500 14px/38px Noto,Arial,sans-serif;letter-spacing:0;text-align:center}
+.h-pick *{position:relative;flex:1;color:#2d2d2d}.h-pick .on{flex:1.25;border-radius:0 8px 8px 0;background:#2557a7;color:#fff;font-weight:700}
 
 /* 3. Green Loom, with the code that runs it */
 .app{left:0;right:-4px;top:22px;height:190px;border-radius:12px 12px 0 0;background:#fff;box-shadow:0 0 0 1px #dddbd1,0 16px 34px -16px #3b36244d;overflow:hidden}
